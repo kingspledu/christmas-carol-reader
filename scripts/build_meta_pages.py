@@ -159,7 +159,7 @@ const search = document.getElementById("searchInput");
 
 function buildSheetPrompt(c) {
   const firstState = Object.values(c.costumeStates)[0];
-  return `Character reference turnaround sheet (2x2 grid in left 86% of 16:9 canvas, right 14% solid pure white #FFFFFF margin for watermark isolation, crisp white divider lines between panels). Top-left: front portrait close-up. Top-right: 3/4 profile view. Bottom-left: full-body front standing pose. Bottom-right: full-body side silhouette. SUBJECT: ${c.name} (${c.age}, height ${c.heightCm}cm, ${c.build}). FACE LOCK: ${c.faceLock}. COSTUME: ${firstState}. STYLE: ${DATA.meta.styleLock}. Neutral grey studio backdrop, soft rim light, zero text, zero labels, zero watermark inside panels.`;
+  return `Seamless borderless 16:9 horizontal editorial photorealistic live-action CHARACTER TURNAROUND SHEET on a single continuous smooth neutral mid-grey studio backdrop with soft even studio lighting (NO grid lines, NO white dividers, NO frames, NO text, NO labels, NO expression grid, NO color swatches, NO watermarks). LEFT (~40% width): large chest-up front portrait (slight natural 3/4 angle) with ultra-sharp facial detail. CENTER-LEFT (smaller): clean side-profile bust facing right (nose, jaw, ear, back-of-head hair silhouette). CENTER-RIGHT: full-body FRONT standing pose (head to shoe tips completely visible, simpler face). FAR RIGHT: full-body BACK standing pose (head to shoe tips completely visible, identical rear coat, hair, and shoes). SUBJECT: ${c.name} (${c.age}, height ${c.heightCm}cm, ${c.build}). FACE LOCK: ${c.faceLock}. COSTUME: ${firstState}. STYLE: Photorealistic 35mm Kodak film photography, natural skin pores, zero CGI/3D/illustration look.`;
 }
 
 function render() {
@@ -221,8 +221,8 @@ function render() {
       </div>
       <div class="drift"><strong>⚠ Anti-Drift Rule:</strong> ${c.antiDrift}</div>
       <div class="prompt-box">
-        <button class="btn-copy" onclick="copyText(this, ${JSON.stringify(prompt).replace(/"/g,'&quot;')})">Copy 2×2 Sheet Prompt</button>
-        <div class="sec-label" style="margin:0">Flow Nano Banana 3 Reference Prompt</div>
+        <button class="btn-copy" onclick="copyText(this, ${JSON.stringify(prompt).replace(/"/g,'&quot;')})">Copy 16:9 Ref Sheet Prompt</button>
+        <div class="sec-label" style="margin:0">Seamless 16:9 Reference Sheet Prompt (Meta Spec)</div>
         <pre>${prompt}</pre>
       </div>
     </article>`;
