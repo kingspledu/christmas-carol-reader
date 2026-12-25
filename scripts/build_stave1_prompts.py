@@ -24,14 +24,30 @@ for blk in stave1["blocks"]:
         sents.extend(blk["sentences"])
 
 ANGLES = [
-    "low-angle dramatic hero shot looking upward",
-    "extreme tight macro close-up with shallow depth of field",
-    "cinematic over-the-shoulder shot framing depth into the room",
-    "high bird's-eye top-down angle emphasizing isolation",
-    "dynamic side-profile tracking shot across foreground shadows",
-    "subtle Dutch-tilt suspense angle with dramatic chiaroscuro",
-    "wide atmospheric establishing shot centered on key architecture",
-    "silhouette backlight shot through dense freezing fog and candlelight",
+    "extreme worm's-eye low-angle shot looking sharply upward with towering vertical lines",
+    "dramatic 22-degree Dutch-tilt suspense angle with deep chiaroscuro shadows",
+    "tight cinematic macro close-up with razor-shallow 35mm anamorphic depth of field",
+    "over-the-shoulder foreground framing pulling deep into the atmospheric room",
+    "vertiginous high bird's-eye top-down angle emphasizing stark Victorian isolation",
+    "dynamic diagonal side-profile tracking shot cutting past blurred foreground objects",
+    "high-contrast silhouette backlight shot glowing through dense freezing London fog",
+    "wide sweeping 24mm anamorphic establishing shot with dramatic perspective lines",
+    "intimate candle-flame foreground bokeh shot with warm flickering rim light on face",
+    "voyeuristic frosted window-pane framing looking in from the icy dark street",
+    "steep downward high-angle three-quarter shot compressing character against floorboards",
+    "urgent handheld push-in medium close-up capturing raw micro-expression",
+    "deep-focus split-diopter style composition linking foreground prop and rear figure",
+    "low-slung floor-level angle skimming across worn oak boards and creeping shadows",
+    "tight profile silhouette framed by dark Georgian doorway arch",
+    "dramatic upward stairwell vantage spiraling into pitch-black darkness",
+    "off-center rule-of-thirds negative-space composition swallowed by fog and gloom",
+    "crisp three-quarter reverse-angle reaction shot lit by single trembling tallow flame",
+    "dynamic whip-angle diagonal composition from below desk/table level",
+    "atmospheric keyhole/threshold perspective peering into dim candlelit chamber",
+    "imposing heroic low three-quarter angle with stark rim lighting",
+    "cinematic telephoto compression shot stacking misty Victorian rooflines and streetlamps",
+    "tight hand-and-prop insert angle (quill, coin, iron knocker, chain link, brass key)",
+    "sweeping dramatic crane-down angle settling over snow-frosted cobblestones",
 ]
 
 # Track Stave 1 spatial arc cleanly by narrative cues so location NEVER jumps randomly
