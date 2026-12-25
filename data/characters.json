@@ -3,14 +3,20 @@
     "title": "A Christmas Carol (1843) — Character Consistency Bible",
     "styleLock": "Photorealistic 1843 Victorian London live-action cinema film still, shot on 35mm film grain, ARRI Alexa Mini LF anamorphic look, natural candle/gaslight/fog lighting, zero CGI sheen, zero modern objects",
     "antiSameFacePolicy": "EVERY character is locked to a radically distinct cranial bone structure, nose geometry, jaw width, eye spacing, skin age/texture, body build, posture, and signature color palette. Do NOT blend faces or use generic handsome AI defaults. No celebrity names in generation prompts (avoid policy refusals and likeness drift).",
-    "totalCharacters": 18
+    "totalCharacters": 26
   },
   "characters": [
     {
       "id": "CHAR-01",
       "name": "Ebenezer Scrooge",
       "role": "Protagonist (Miser turned Penitent)",
-      "staves": [1, 2, 3, 4, 5],
+      "staves": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "age": "Late 60s (68)",
       "heightCm": 172,
       "build": "Wiry, gaunt, slightly stooped forward at the shoulders, bony hands with prominent knuckles",
@@ -20,15 +26,30 @@
         "nightclothes": "Long faded cream flannel nightshirt, dark burgundy wool dressing gown tied loosely with a frayed cord, tall pointed white cotton nightcap with tassel, bare bony ankles and worn leather slippers",
         "redemption": "Same coat brushed clean, warm scarf, joyful upright posture, glowing ruddy color returning to cheeks"
       },
-      "palette": ["#1c1d20", "#4a4640", "#d8d0c2", "#6d2929"],
-      "props": ["brass candlestick", "iron cashbox key", "quill pen & heavy leather ledger", "snuffing-cap"],
+      "palette": [
+        "#1c1d20",
+        "#4a4640",
+        "#d8d0c2",
+        "#6d2929"
+      ],
+      "props": [
+        "brass candlestick",
+        "iron cashbox key",
+        "quill pen & heavy leather ledger",
+        "snuffing-cap"
+      ],
       "antiDrift": "Never make him plump, handsome, soft-jawed, bearded, or wearing round modern glasses; always keep his sharp pointed nose, sunken cheeks, and cold narrow eyes."
     },
     {
       "id": "CHAR-02",
       "name": "Bob Cratchit",
       "role": "Scrooge's Clerk",
-      "staves": [1, 3, 4, 5],
+      "staves": [
+        1,
+        3,
+        4,
+        5
+      ],
       "age": "Late 30s (38)",
       "heightCm": 166,
       "build": "Slight, narrow-shouldered, humble slightly bowed posture from decades at a high desk",
@@ -37,15 +58,29 @@
         "office": "Patch-darned navy-brown wool coat too thin for winter, LONG worn mustard-and-burgundy striped knit wool comforter scarf wrapped twice around neck with ends dangling below waist (no greatcoat), ink-stained linen cuffs",
         "home": "Threadbare dark tweed coat brushed neatly, clean patched white shirt collar, same familiar eyes and warm smile"
       },
-      "palette": ["#3f4a59", "#6a4d3b", "#b8893a", "#7f2d2b"],
-      "props": ["long striped comforter scarf", "ink-stained quill", "single small candle", "wooden crutch (when carrying Tiny Tim)"],
+      "palette": [
+        "#3f4a59",
+        "#6a4d3b",
+        "#b8893a",
+        "#7f2d2b"
+      ],
+      "props": [
+        "long striped comforter scarf",
+        "ink-stained quill",
+        "single small candle",
+        "wooden crutch (when carrying Tiny Tim)"
+      ],
       "antiDrift": "Distinct from Fred: Bob is older, narrower, slightly worn, rounded softer nose, drooping eyes, wearing the iconic long dangling scarf; never tall or prosperous."
     },
     {
       "id": "CHAR-03",
       "name": "Fred (Scrooge's Nephew)",
       "role": "Joyful Young Gentleman",
-      "staves": [1, 3, 5],
+      "staves": [
+        1,
+        3,
+        5
+      ],
       "age": "Late 20s (28)",
       "heightCm": 182,
       "build": "Tall, athletic upright Victorian gentleman, broad shoulders, energetic forward stride",
@@ -54,15 +89,26 @@
         "street": "Well-tailored forest-green wool greatcoat with brass buttons, burgundy silk neckerchief, leather gloves, tall dark beaver top hat",
         "parlor": "Tailored navy waistcoat, crisp white linen shirt with cravat, warm amber fireside glow"
       },
-      "palette": ["#243d30", "#7b2626", "#f0e8da", "#3a2a20"],
-      "props": ["beaver top hat", "leather gloves", "walking cane"],
+      "palette": [
+        "#243d30",
+        "#7b2626",
+        "#f0e8da",
+        "#3a2a20"
+      ],
+      "props": [
+        "beaver top hat",
+        "leather gloves",
+        "walking cane"
+      ],
       "antiDrift": "Clearly taller (182cm) and broader than Bob (166cm) and radically younger/warmer than Scrooge (172cm gaunt)."
     },
     {
       "id": "CHAR-04",
       "name": "Jacob Marley (Ghost)",
       "role": "Bound Apparition of Scrooge's Late Partner",
-      "staves": [1],
+      "staves": [
+        1
+      ],
       "age": "Dead 7 years (appeared late 60s)",
       "heightCm": 176,
       "build": "Gaunt, rigid, hovering slightly off the floor, weighed down heavily by wrapped chains",
@@ -70,15 +116,29 @@
       "costumeStates": {
         "apparition": "Old-fashioned 1830s faded grey-blue tailcoat with brass buttons, tattered waistcoat, tight breeches and tasseled boots — **heavily wrapped around waist and torso in rusted iron chains fitted with padlocks, cash-boxes, iron keys, steel purses, and heavy ledgers**; faint cold spectral inner glow revealing fireplace behind him"
       },
-      "palette": ["#6e7f88", "#2d353b", "#c9ced1", "#5a4636"],
-      "props": ["iron chains", "brass padlocks", "tin cash-boxes", "heavy iron keys", "white jaw-bandage"],
+      "palette": [
+        "#6e7f88",
+        "#2d353b",
+        "#c9ced1",
+        "#5a4636"
+      ],
+      "props": [
+        "iron chains",
+        "brass padlocks",
+        "tin cash-boxes",
+        "heavy iron keys",
+        "white jaw-bandage"
+      ],
       "antiDrift": "ALWAYS keep the white folded jaw-bandage knotted under chin & over head AND the heavy chains of cash-boxes/ledgers/keys. Never a generic bedsheet ghost."
     },
     {
       "id": "CHAR-05",
       "name": "Portly Gentlemen (Two Charity Collectors)",
       "role": "Benevolent Victorian Philanthropists",
-      "staves": [1, 5],
+      "staves": [
+        1,
+        5
+      ],
       "age": "Late 50s (56 & 59)",
       "heightCm": 174,
       "build": "Stout, barrel-chested, dignified prosperous posture",
@@ -86,15 +146,26 @@
       "costumeStates": {
         "winter": "Heavy dark wool Chesterfield overcoats with velvet collars, silk top hats, brass watch chains across waistcoats, wool scarves"
       },
-      "palette": ["#2b2d34", "#5c4a38", "#b9944d", "#dfd6c7"],
-      "props": ["leather subscription book", "silver pocket pencil", "brass-headed cane"],
+      "palette": [
+        "#2b2d34",
+        "#5c4a38",
+        "#b9944d",
+        "#dfd6c7"
+      ],
+      "props": [
+        "leather subscription book",
+        "silver pocket pencil",
+        "brass-headed cane"
+      ],
       "antiDrift": "Never merge them into twins; keep distinct heights, silhouettes, and facial hair."
     },
     {
       "id": "CHAR-06",
       "name": "Ghost of Christmas Past",
       "role": "First of the Three Spirits",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "age": "Ageless (simultaneously childlike & ancient)",
       "heightCm": 162,
       "build": "Slender, ethereal, floating softly with delicate effortless poise",
@@ -102,15 +173,26 @@
       "costumeStates": {
         "spirit": "Radiant pure ivory-white tunic gathered at the waist with a shimmering golden belt, summer flowers blooming subtly on the dress, winter holly branch held in hand, carrying a **large pointed brass/iron extinguisher cap** under the other arm"
       },
-      "palette": ["#f7f3e8", "#e8c468", "#d4e4f4", "#2c5e3b"],
-      "props": ["holly branch", "tall metal extinguisher cap", "crown flame light"],
+      "palette": [
+        "#f7f3e8",
+        "#e8c468",
+        "#d4e4f4",
+        "#2c5e3b"
+      ],
+      "props": [
+        "holly branch",
+        "tall metal extinguisher cap",
+        "crown flame light"
+      ],
       "antiDrift": "Never an old bearded wizard or winged angel; keep the iconic white tunic, white hair, crown flame, and metal extinguisher cap."
     },
     {
       "id": "CHAR-07",
       "name": "Ghost of Christmas Present",
       "role": "Second of the Three Spirits",
-      "staves": [3],
+      "staves": [
+        3
+      ],
       "age": "Robust middle-aged giant (45–50 appearance)",
       "heightCm": 212,
       "build": "Towering, broad-chested, jovial jolly giant sitting comfortably on a throne of feasts",
@@ -118,15 +200,26 @@
       "costumeStates": {
         "spirit": "Voluminous **deep emerald-green wool robe bordered with thick white fur**, worn loosely open across a broad bare chest, **rusty antique scabbard at waist with NO sword inside**, bare feet beneath the hem"
       },
-      "palette": ["#1e5c33", "#f2eee6", "#8c5228", "#b32424"],
-      "props": ["glowing brass-and-wood torch (horn of plenty)", "holly wreath with icicles", "empty rusty scabbard"],
+      "palette": [
+        "#1e5c33",
+        "#f2eee6",
+        "#8c5228",
+        "#b32424"
+      ],
+      "props": [
+        "glowing brass-and-wood torch (horn of plenty)",
+        "holly wreath with icicles",
+        "empty rusty scabbard"
+      ],
       "antiDrift": "ALWAYS towering (212cm), dark brown curly beard (NOT white Santa beard!), deep green fur-trimmed robe, open chest, empty scabbard."
     },
     {
       "id": "CHAR-08",
       "name": "Ghost of Christmas Yet to Come",
       "role": "Third of the Three Spirits",
-      "staves": [4],
+      "staves": [
+        4
+      ],
       "age": "Unknown (Silent Phantom)",
       "heightCm": 205,
       "build": "Tall, ominous, shrouded drifting silhouette leaning forward slightly",
@@ -134,15 +227,24 @@
       "costumeStates": {
         "phantom": "Deep matte-black heavy wool mourning cloak and hood draping completely to the ground, absorbing all nearby candlelight and fog"
       },
-      "palette": ["#08090c", "#1a1c22", "#3a404a", "#9aa0a6"],
-      "props": ["outstretched pointing hand"],
+      "palette": [
+        "#08090c",
+        "#1a1c22",
+        "#3a404a",
+        "#9aa0a6"
+      ],
+      "props": [
+        "outstretched pointing hand"
+      ],
       "antiDrift": "Never show a skull face, glowing red eyes, or scythe — strictly Dickens' silent faceless hooded phantom with one pointing hand."
     },
     {
       "id": "CHAR-09",
       "name": "Young Ebenezer Scrooge",
       "role": "Scrooge as Boy & Young Man",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "age": "Boy (10) & Apprentice/Young Man (20–26)",
       "heightCm": 172,
       "build": "Slender, slightly tense posture matching older Scrooge's exact frame",
@@ -151,15 +253,25 @@
         "schoolboy": "Worn dark wool school jacket, white collar, holding leather-bound storybook",
         "apprentice": "Neat brown-grey clerk coat, cravat, brass waistcoat buttons (softer than old Scrooge, hardening slightly during Belle scene)"
       },
-      "palette": ["#3e3a36", "#6b5d4d", "#d8d0c2", "#282c33"],
-      "props": ["worn schoolbook", "ledger"],
+      "palette": [
+        "#3e3a36",
+        "#6b5d4d",
+        "#d8d0c2",
+        "#282c33"
+      ],
+      "props": [
+        "worn schoolbook",
+        "ledger"
+      ],
       "antiDrift": "Must visibly share Scrooge's sharp nose and pale grey eyes so viewers immediately recognize him as younger Scrooge."
     },
     {
       "id": "CHAR-10",
       "name": "Fan (Scrooge's Little Sister)",
       "role": "Scrooge's Devoted Younger Sister",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "age": "11",
       "heightCm": 134,
       "build": "Petite, delicate, bounding with warmth and affection",
@@ -167,15 +279,25 @@
       "costumeStates": {
         "winter": "Dark crimson wool pelisse cloak with fur collar, cream knit bonnet, laced boots"
       },
-      "palette": ["#7c2428", "#e8dfd2", "#4a3222", "#d8c4a0"],
-      "props": ["dark red ribbon", "wool muff"],
+      "palette": [
+        "#7c2428",
+        "#e8dfd2",
+        "#4a3222",
+        "#d8c4a0"
+      ],
+      "props": [
+        "dark red ribbon",
+        "wool muff"
+      ],
       "antiDrift": "Keep her visibly smaller (134cm) and warmer/brighter in expression than solitary Young Scrooge."
     },
     {
       "id": "CHAR-11",
       "name": "Mr. Fezziwig",
       "role": "Generous Former Master",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "age": "Late 50s (58)",
       "heightCm": 168,
       "build": "Rotund, nimble, joyful barrel-shaped old gentleman dancing energetically",
@@ -183,15 +305,25 @@
       "costumeStates": {
         "ball": "Warm burgundy-brown velvet tailcoat, patterned brocade waistcoat, silk stockings, buckled dancing shoes"
       },
-      "palette": ["#6e2c26", "#c8a256", "#efe6d8", "#2d221c"],
-      "props": ["powdered Welsh wig", "buckled dancing shoes"],
+      "palette": [
+        "#6e2c26",
+        "#c8a256",
+        "#efe6d8",
+        "#2d221c"
+      ],
+      "props": [
+        "powdered Welsh wig",
+        "buckled dancing shoes"
+      ],
       "antiDrift": "Radiantly generous and plump — the visual opposite of old Scrooge."
     },
     {
       "id": "CHAR-12",
       "name": "Mrs. Fezziwig",
       "role": "Fezziwig's Joyful Wife",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "age": "Mid 50s (54)",
       "heightCm": 163,
       "build": "Plump, lively, radiant, matching Fezziwig's beaming warmth",
@@ -199,15 +331,25 @@
       "costumeStates": {
         "ball": "Rich plum-and-gold silk Victorian gown with ivory lace fichu collar and shawl"
       },
-      "palette": ["#572b47", "#d9b878", "#f4ece0", "#3a2520"],
-      "props": ["lace cap", "embroidered silk shawl"],
+      "palette": [
+        "#572b47",
+        "#d9b878",
+        "#f4ece0",
+        "#3a2520"
+      ],
+      "props": [
+        "lace cap",
+        "embroidered silk shawl"
+      ],
       "antiDrift": "Never confuse with Mrs. Cratchit (poor, thinner, worn cotton dress)."
     },
     {
       "id": "CHAR-13",
       "name": "Belle",
       "role": "Young Scrooge's Fiancée",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "age": "Early 20s (22) / Later Mid 30s",
       "heightCm": 165,
       "build": "Graceful, upright, composed emotional strength",
@@ -216,15 +358,25 @@
         "parting": "Simple deep slate-blue wool dress with modest ivory lace collar, mourning-soft simplicity",
         "laterHome": "Warm domestic olive-brown wool dress, gentle motherly composure surrounded by firelight"
       },
-      "palette": ["#3e5062", "#f0e8dc", "#4b382c", "#7c6854"],
-      "props": ["gold engagement band"],
+      "palette": [
+        "#3e5062",
+        "#f0e8dc",
+        "#4b382c",
+        "#7c6854"
+      ],
+      "props": [
+        "gold engagement band"
+      ],
       "antiDrift": "Quiet dignified sorrow, never dramatic melodrama or glamour-model makeup."
     },
     {
       "id": "CHAR-14",
       "name": "Mrs. Cratchit",
       "role": "Bob Cratchit's Devoted Wife",
-      "staves": [3, 4],
+      "staves": [
+        3,
+        4
+      ],
       "age": "Late 30s (37)",
       "heightCm": 160,
       "build": "Slim, energetic, hardworking hands, brisk warm posture",
@@ -232,15 +384,27 @@
       "costumeStates": {
         "christmas": "Twice-turned dark navy/brown wool gown brightened cheerfully with **cheap red silk ribbons**, clean coarse white linen apron"
       },
-      "palette": ["#323846", "#b22e2e", "#e5ddd0", "#5a4234"],
-      "props": ["two-pronged carving fork", "coarse apron", "steaming pudding cloth"],
+      "palette": [
+        "#323846",
+        "#b22e2e",
+        "#e5ddd0",
+        "#5a4234"
+      ],
+      "props": [
+        "two-pronged carving fork",
+        "coarse apron",
+        "steaming pudding cloth"
+      ],
       "antiDrift": "Keep her wearing the twice-turned dress with red ribbons; visibly poorer and more careworn than Mrs. Fezziwig."
     },
     {
       "id": "CHAR-15",
       "name": "Tiny Tim Cratchit",
       "role": "Bob's Frail Youngest Son",
-      "staves": [3, 4],
+      "staves": [
+        3,
+        4
+      ],
       "age": "6–7",
       "heightCm": 108,
       "build": "Very small, thin, frail little boy walking slowly on a **small wooden crutch with iron leg frame**",
@@ -248,15 +412,26 @@
       "costumeStates": {
         "winter": "Patched oversized wool hand-me-down coat, small knit scarf, iron leg-brace visible below trousers"
       },
-      "palette": ["#584e42", "#9e3b33", "#e2d6c4", "#726455"],
-      "props": ["small wooden crutch", "iron leg frame"],
+      "palette": [
+        "#584e42",
+        "#9e3b33",
+        "#e2d6c4",
+        "#726455"
+      ],
+      "props": [
+        "small wooden crutch",
+        "iron leg frame"
+      ],
       "antiDrift": "ALWAYS frail, petite (108cm), carrying his wooden crutch; sweet hopeful gaze."
     },
     {
       "id": "CHAR-16",
       "name": "Peter, Martha & Younger Cratchits",
       "role": "Cratchit Children",
-      "staves": [3, 4],
+      "staves": [
+        3,
+        4
+      ],
       "age": "Martha (17), Peter (14), Belinda (11), two young ones (8 & 5)",
       "heightCm": 162,
       "build": "Distinct ages & heights stepping clearly downward",
@@ -264,15 +439,26 @@
       "costumeStates": {
         "christmas": "Cleanly brushed patched hand-me-downs brightened with scraps of red ribbon"
       },
-      "palette": ["#4c463e", "#9e3330", "#ded4c5", "#6a5a4a"],
-      "props": ["oversized starched shirt collar (Peter)", "wooden spoons", "sage-and-onion bowl"],
+      "palette": [
+        "#4c463e",
+        "#9e3330",
+        "#ded4c5",
+        "#6a5a4a"
+      ],
+      "props": [
+        "oversized starched shirt collar (Peter)",
+        "wooden spoons",
+        "sage-and-onion bowl"
+      ],
       "antiDrift": "Never duplicate faces across siblings; keep age hierarchy crystal clear."
     },
     {
       "id": "CHAR-17",
       "name": "Ignorance & Want",
       "role": "Two Wretched Allegorical Children",
-      "staves": [3],
+      "staves": [
+        3
+      ],
       "age": "Appearing 8–10 (prematurely aged)",
       "heightCm": 122,
       "build": "Emaciated, hunched, claw-like fingers clutching the Ghost's robe",
@@ -280,15 +466,24 @@
       "costumeStates": {
         "rags": "Tattered filthy grey-brown wool rags exposing bruised bony shoulders and bare cold feet"
       },
-      "palette": ["#4f4a40", "#2f2c27", "#7d725c", "#1e2024"],
-      "props": ["clutched folds of emerald robe"],
+      "palette": [
+        "#4f4a40",
+        "#2f2c27",
+        "#7d725c",
+        "#1e2024"
+      ],
+      "props": [
+        "clutched folds of emerald robe"
+      ],
       "antiDrift": "Strictly Dickens' unsettling starved wolfish realism — NOT cute street urchins."
     },
     {
       "id": "CHAR-18",
       "name": "Old Joe, Mrs. Dilber & Laundress",
       "role": "London Slum Pawnshop Figures",
-      "staves": [4],
+      "staves": [
+        4
+      ],
       "age": "Old Joe (70s), Mrs. Dilber (50s), Laundress (40s)",
       "heightCm": 168,
       "build": "Crooked, grasping, hunched over a grease-stained table",
@@ -296,9 +491,260 @@
       "costumeStates": {
         "slum": "Grimy tattered 1840s soot-stained shawls, patched aprons, soiled wool coats in dim candlelit rag-and-bone den"
       },
-      "palette": ["#2d2620", "#4d4338", "#6d5f4d", "#141210"],
-      "props": ["smoking pipe", "bundle of stolen bed-curtains", "brass scales"],
+      "palette": [
+        "#2d2620",
+        "#4d4338",
+        "#6d5f4d",
+        "#141210"
+      ],
+      "props": [
+        "smoking pipe",
+        "bundle of stolen bed-curtains",
+        "brass scales"
+      ],
       "antiDrift": "Keep all three radically distinct in silhouette, nose shape, and age."
+    },
+    {
+      "id": "CHAR-19",
+      "name": "Dick Wilkins",
+      "role": "Young Scrooge's Fellow Apprentice",
+      "staves": [
+        2
+      ],
+      "age": "Early 20s (21)",
+      "heightCm": 176,
+      "build": "Lean, upbeat, relaxed cheerful posture",
+      "faceLock": "Open friendly oblong face, warm bright brown eyes, slightly broad nose, easy candid smile, tousled light-brown hair, clean-shaven cheeks",
+      "costumeStates": {
+        "ball": "Neat dark-olive clerk tailcoat, buff waistcoat, white cravat, leather dancing shoes"
+      },
+      "palette": [
+        "#4f5a44",
+        "#c9b489",
+        "#f0e9db",
+        "#382f28"
+      ],
+      "props": [
+        "warehouse ledger",
+        "white gloves"
+      ],
+      "antiDrift": "Clearly warmer and softer-featured than Young Scrooge (CHAR-09) — never confuse the two apprentices."
+    },
+    {
+      "id": "CHAR-20",
+      "name": "Fezziwig's Fiddler",
+      "role": "Merry Christmas Eve Musician",
+      "staves": [
+        2
+      ],
+      "age": "Mid 50s (55)",
+      "heightCm": 167,
+      "build": "Compact, energetic, swaying rhythmically on his high wooden platform",
+      "faceLock": "Weathered cheerful face, squinting twinkling eyes, ruddy wide nose, bushy grey-brown eyebrows, broad toothy grin, thinning grizzled hair",
+      "costumeStates": {
+        "ball": "Patched warm-brown frock coat, red-checked waistcoat, rolled shirt cuffs, brass spectacles low on nose"
+      },
+      "palette": [
+        "#5e3c28",
+        "#9c3a2b",
+        "#e6dac8",
+        "#33241c"
+      ],
+      "props": [
+        "worn wooden fiddle & bow",
+        "tankard of porter"
+      ],
+      "antiDrift": "Keep him perched on the high desk playing enthusiastically, distinct from rotund Mr. Fezziwig."
+    },
+    {
+      "id": "CHAR-21",
+      "name": "Fred's Wife (Scrooge's Niece)",
+      "role": "Graceful Hostess of Christmas Party",
+      "staves": [
+        3,
+        5
+      ],
+      "age": "Mid 20s (25)",
+      "heightCm": 164,
+      "build": "Slender, poised, warm luminous presence",
+      "faceLock": "Exceedingly pretty heart-shaped face, large sparkling dark-violet-brown eyes, delicate dimpled smile, rosebud mouth, glossy dark-chestnut hair styled in soft 1840s ringlets framing ears",
+      "costumeStates": {
+        "parlor": "Deep burgundy-and-cream silk Victorian evening gown with lace bertha collar and modest satin sash"
+      },
+      "palette": [
+        "#6f2536",
+        "#f2e8db",
+        "#3e2b24",
+        "#c9a66b"
+      ],
+      "props": [
+        "Victorian harp / piano sheet music",
+        "holly sprig"
+      ],
+      "antiDrift": "Bright joyful hostess distinct from dignified sorrowful Belle (CHAR-13) and careworn Mrs. Cratchit (CHAR-14)."
+    },
+    {
+      "id": "CHAR-22",
+      "name": "Topper",
+      "role": "Fred's Mischievous Bachelor Friend",
+      "staves": [
+        3,
+        5
+      ],
+      "age": "Late 20s (29)",
+      "heightCm": 179,
+      "build": "Lanky, agile, theatrical swagger with playful sideways grin",
+      "faceLock": "Long witty face, mischievous twinkling dark eyes, prominent slightly crooked aquiline nose, wide cheeky smirk, thick curly dark-black hair and neat side-whiskers",
+      "costumeStates": {
+        "parlor": "Dapper midnight-blue wool evening coat, cream patterned silk waistcoat, jaunty silk cravat"
+      },
+      "palette": [
+        "#1e2a42",
+        "#e8dfd1",
+        "#7c5338",
+        "#2a221d"
+      ],
+      "props": [
+        "blindfold handkerchief (Blindman's Bluff)"
+      ],
+      "antiDrift": "Distinctly sharper/more roguish and darker-haired than clean-cut auburn-haired Fred (CHAR-03)."
+    },
+    {
+      "id": "CHAR-23",
+      "name": "The Plump Sister (in Lace Tucker)",
+      "role": "Fred's Wife's Charming Sister",
+      "staves": [
+        3,
+        5
+      ],
+      "age": "Early 20s (23)",
+      "heightCm": 161,
+      "build": "Petite, soft plump youthful figure, giggling lively energy",
+      "faceLock": "Round rosy dimpled cheeks, bright laughing hazel eyes, tiny upturned button nose, curly golden-brown hair pinned with small satin ribbons",
+      "costumeStates": {
+        "parlor": "Soft sage-green silk evening dress trimmed with crisp white lace tucker collar and ribbon sash"
+      },
+      "palette": [
+        "#5d725c",
+        "#f5f0e6",
+        "#8d5b3c",
+        "#c8a96e"
+      ],
+      "props": [
+        "lace tucker collar",
+        "ribboned fan"
+      ],
+      "antiDrift": "Noticeably plumper and lighter-haired than Fred's slender dark-haired wife (CHAR-21)."
+    },
+    {
+      "id": "CHAR-24",
+      "name": "Undertaker's Man",
+      "role": "Third Seller at Old Joe's Shop",
+      "staves": [
+        4
+      ],
+      "age": "Mid 40s (44)",
+      "heightCm": 174,
+      "build": "Thin, stiff, grimly shabby and furtive posture",
+      "faceLock": "Sallow hollow face, narrow shifty dark eyes, long pinched nose, thin tight-lipped smirk, limp greasy black hair plastered to temples",
+      "costumeStates": {
+        "slum": "Faded rusty-black mourning coat, soiled silk hatband, worn frayed grey gloves, battered black hat"
+      },
+      "palette": [
+        "#222224",
+        "#4d4a44",
+        "#7a7368",
+        "#141416"
+      ],
+      "props": [
+        "bundle of two calico shirts & seals",
+        "small silver sleeve-buttons"
+      ],
+      "antiDrift": "Keep him grim and angular, clearly distinct from bearded Old Joe and the two women (CHAR-18)."
+    },
+    {
+      "id": "CHAR-25",
+      "name": "Caroline & Her Husband",
+      "role": "Impoverished Debtor Couple",
+      "staves": [
+        4
+      ],
+      "age": "Early 30s (31 & 34)",
+      "heightCm": 163,
+      "build": "Slender, exhausted from worry, hunched tightly together in quiet relief",
+      "faceLock": "Caroline: pale delicate oval face, tired dark eyes glistening with sudden relief, soft brown hair tucked modestly under wool shawl. Husband: lean earnest jaw, shadowed anxious eyes, worn short brown beard, careworn brow",
+      "costumeStates": {
+        "home": "Modest threadbare 1840s dark wool dress with plain shawl (Caroline); patched brown waistcoat and rolled sleeves (Husband)"
+      },
+      "palette": [
+        "#4e4841",
+        "#2c3038",
+        "#d9cbb8",
+        "#6e5847"
+      ],
+      "props": [
+        "single brass candlestick",
+        "account debt notice paper"
+      ],
+      "antiDrift": "Keep them clearly poorer and more exhausted than Fred's family, yet cleaner and gentler than Old Joe's slum den."
+    },
+    {
+      "id": "CHAR-26",
+      "name": "Turkey Boy & Poulterer",
+      "role": "Christmas Morning Errand Figures",
+      "staves": [
+        5
+      ],
+      "age": "Boy (10) & Poulterer (50s)",
+      "heightCm": 138,
+      "build": "Boy: small, nimble, bright-eyed street urchin in Sunday best. Poulterer: sturdy aproned butcher",
+      "faceLock": "Boy: bright freckled cheeky face, wide curious blue eyes, tousled sandy hair under cap. Poulterer: broad hearty red-cheeked face, bushy brown moustache, jolly smile",
+      "costumeStates": {
+        "morning": "Boy: brushed dark Sunday wool jacket & flat cap. Poulterer: thick white canvas apron over heavy wool coat"
+      },
+      "palette": [
+        "#3c434d",
+        "#e8e2d5",
+        "#8a392b",
+        "#5d4a3a"
+      ],
+      "props": [
+        "gigantic prize Christmas turkey",
+        "half-crown silver coin"
+      ],
+      "antiDrift": "Keep the Boy healthy and cheeky — distinct from frail crippled Tiny Tim (CHAR-15)."
+    }
+  ],
+  "mentionedOnlyExclusions": [
+    {
+      "name": "Ali Baba",
+      "stave": 2,
+      "note": "Storybook figure ONLY recalled from Young Scrooge's childhood reading — NEVER depict unless explicitly showing an imaginary daydream silhouette."
+    },
+    {
+      "name": "Valentine & Orson",
+      "stave": 2,
+      "note": "Storybook characters ONLY mentioned in Young Scrooge's imagination — do NOT render as physical room occupants."
+    },
+    {
+      "name": "Robinson Crusoe",
+      "stave": 2,
+      "note": "Literary allusion only — do NOT depict."
+    },
+    {
+      "name": "Hamlet & Hamlet's Father",
+      "stave": 1,
+      "note": "Shakespeare comparison in opening paragraph — do NOT depict."
+    },
+    {
+      "name": "Saint Dunstan",
+      "stave": 1,
+      "note": "Folklore allusion in Stave 1 fog description — do NOT depict."
+    },
+    {
+      "name": "Cain / Pharaoh",
+      "stave": 1,
+      "note": "Rhetorical allusion only — do NOT depict."
     }
   ]
 }

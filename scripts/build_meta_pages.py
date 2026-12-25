@@ -84,8 +84,8 @@ CHAR_HTML = r"""<!DOCTYPE html>
   </div>
   <nav>
     <a href="../index.html">← Web Reader</a>
-    <a href="index.html" class="active">Characters (18)</a>
-    <a href="../locations/index.html">Locations (16)</a>
+    <a href="index.html" class="active">Characters (26)</a>
+    <a href="../locations/index.html">Locations (20)</a>
   </nav>
 </header>
 <main>
@@ -114,6 +114,11 @@ CHAR_HTML = r"""<!DOCTYPE html>
   </div>
 
   <div class="grid" id="charGrid"></div>
+  <div class="lineup-card" style="margin-top:28px;border-color:rgba(181,58,58,.45)">
+    <h2 style="color:#f0a8a8">🚫 Mentioned-Only Exclusion List (Do NOT Render in Scene)</h2>
+    <p style="font-size:13.5px;color:#cbd2e0;margin:0 0 12px">원문에 비유·독서·대사로만 언급되는 인물들입니다. 이미지 생성 시 장면에 실제 등장시키지 않도록 명시적으로 차단합니다.</p>
+    <div id="exclList" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px"></div>
+  </div>
 </main>
 <script>
 const DATA = __CHARS_JSON__;
@@ -179,6 +184,11 @@ function render() {
           ${c.staves.map(s => `<span class="pill stave">S${s}</span>`).join("")}
         </div>
       </div>
+      <div style="background:#101218;border:1px dashed #333a4e;border-radius:10px;padding:8px;text-align:center">
+        <img src="sheets/${c.id}.jpg" alt="${c.name} sheet" style="width:100%;border-radius:7px;display:block"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
+        <div style="display:none;font-size:11.5px;color:#7f899e;padding:12px 6px">⏳ Reference Sheet Pending → <code>characters/sheets/${c.id}.jpg</code></div>
+      </div>
       <div>
         <div class="sec-label">Anti-Same-Face Cranial &amp; Facial Lock</div>
         <p class="sec-text">${c.faceLock}</p>
@@ -221,9 +231,27 @@ document.querySelectorAll(".chip").forEach(btn => {
     btn.classList.add("active");
     activeStave = btn.dataset.stave;
     render();
+const exclEl = document.getElementById("exclList");
+if (exclEl && DATA.mentionedOnlyExclusions) {
+  exclEl.innerHTML = DATA.mentionedOnlyExclusions.map(x =>
+    `<div style="background:#13151d;border:1px solid #3c272c;border-radius:10px;padding:10px 12px">
+      <div style="font-size:12px;color:#f08c8c;font-weight:700">${x.name} <span style="opacity:.7">· Stave ${x.stave}</span></div>
+      <div style="font-size:12.5px;color:#c9cedb;margin-top:4px">${x.note}</div>
+    </div>`
+  ).join("");
+}
   });
 });
 render();
+const exclEl = document.getElementById("exclList");
+if (exclEl && DATA.mentionedOnlyExclusions) {
+  exclEl.innerHTML = DATA.mentionedOnlyExclusions.map(x =>
+    `<div style="background:#13151d;border:1px solid #3c272c;border-radius:10px;padding:10px 12px">
+      <div style="font-size:12px;color:#f08c8c;font-weight:700">${x.name} <span style="opacity:.7">· Stave ${x.stave}</span></div>
+      <div style="font-size:12.5px;color:#c9cedb;margin-top:4px">${x.note}</div>
+    </div>`
+  ).join("");
+}
 </script>
 </body>
 </html>
@@ -292,8 +320,8 @@ LOC_HTML = r"""<!DOCTYPE html>
   </div>
   <nav>
     <a href="../index.html">← Web Reader</a>
-    <a href="../characters/index.html">Characters (18)</a>
-    <a href="index.html" class="active">Locations (16)</a>
+    <a href="../characters/index.html">Characters (26)</a>
+    <a href="index.html" class="active">Locations (20)</a>
   </nav>
 </header>
 <main>
@@ -363,9 +391,27 @@ document.querySelectorAll(".chip").forEach(btn => {
     btn.classList.add("active");
     activeStave = btn.dataset.stave;
     render();
+const exclEl = document.getElementById("exclList");
+if (exclEl && DATA.mentionedOnlyExclusions) {
+  exclEl.innerHTML = DATA.mentionedOnlyExclusions.map(x =>
+    `<div style="background:#13151d;border:1px solid #3c272c;border-radius:10px;padding:10px 12px">
+      <div style="font-size:12px;color:#f08c8c;font-weight:700">${x.name} <span style="opacity:.7">· Stave ${x.stave}</span></div>
+      <div style="font-size:12.5px;color:#c9cedb;margin-top:4px">${x.note}</div>
+    </div>`
+  ).join("");
+}
   });
 });
 render();
+const exclEl = document.getElementById("exclList");
+if (exclEl && DATA.mentionedOnlyExclusions) {
+  exclEl.innerHTML = DATA.mentionedOnlyExclusions.map(x =>
+    `<div style="background:#13151d;border:1px solid #3c272c;border-radius:10px;padding:10px 12px">
+      <div style="font-size:12px;color:#f08c8c;font-weight:700">${x.name} <span style="opacity:.7">· Stave ${x.stave}</span></div>
+      <div style="font-size:12.5px;color:#c9cedb;margin-top:4px">${x.note}</div>
+    </div>`
+  ).join("");
+}
 </script>
 </body>
 </html>

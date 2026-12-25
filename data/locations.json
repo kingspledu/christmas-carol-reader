@@ -2,184 +2,378 @@
   "meta": {
     "title": "A Christmas Carol (1843) — Location Consistency Bible",
     "purpose": "Guarantees zero background jumping and exact architectural, lighting, and prop continuity across consecutive sentences.",
-    "totalLocations": 16
+    "totalLocations": 20
   },
   "locations": [
     {
       "id": "LOC-01",
       "name": "Scrooge & Marley's Counting-House",
-      "staves": [1, 5],
+      "staves": [
+        1,
+        5
+      ],
       "type": "Interior — Victorian Commercial Office",
       "timeWeather": "Mid-afternoon, thick freezing yellow-grey London fog outside frosted paned windows",
       "lighting": "Dim cold blue-grey window daylight (#6b7e91) fighting weak tiny coal-fire embers & single fluttering tallow candle amber (#f0a850)",
       "layout": "Left wall: tall soot-stained multi-pane window looking onto dark fogged alley. Center: Scrooge's massive oak desk with iron cashbox, ledger & small coal fire grate beside him. Right rear (separated by a thin wooden glass-partitioned 'tank' doorway): Bob Cratchit's cramped icy cubicle with high sloped desk, stool, and ONE tiny single-coal box.",
-      "fixedProps": ["Scrooge's heavy oak desk", "high clerk's stool", "tiny iron coal grate", "wooden partition door", "faded 'SCROOGE & MARLEY' sign visible through frost", "tallow candles in brass holders"],
+      "fixedProps": [
+        "Scrooge's heavy oak desk",
+        "high clerk's stool",
+        "tiny iron coal grate",
+        "wooden partition door",
+        "faded 'SCROOGE & MARLEY' sign visible through frost",
+        "tallow candles in brass holders"
+      ],
       "banned": "No bright modern lamps, no roaring luxurious fireplace, no clean polished marble, no modern office chairs."
     },
     {
       "id": "LOC-02",
       "name": "Cornhill Alley & Scrooge's Court Exterior",
-      "staves": [1, 4, 5],
+      "staves": [
+        1,
+        4,
+        5
+      ],
       "type": "Exterior — Narrow Cobblestone Alley",
       "timeWeather": "Bitter winter twilight / night, dense freezing pea-soup fog, frosty cobblestones",
       "lighting": "Dim gas street-lamp haloes (#e5b268) diffusing sharply inside thick cold slate-blue fog (#384552)",
       "layout": "Narrow curving 1843 brick alley flanked by dark timbered shopfronts, steam rising from bakeries, hanging creaking iron signboards, uneven wet cobblestones glistening with frost.",
-      "fixedProps": ["Victorian cast-iron gas lamps", "frosted brick shopfronts", "wooden barrels", "iron railings", "hanging 'SCROOGE & MARLEY' painted wooden board"],
+      "fixedProps": [
+        "Victorian cast-iron gas lamps",
+        "frosted brick shopfronts",
+        "wooden barrels",
+        "iron railings",
+        "hanging 'SCROOGE & MARLEY' painted wooden board"
+      ],
       "banned": "No modern tarmac, no automobiles, no electric neon signs, no clear sunny blue sky."
     },
     {
       "id": "LOC-03",
       "name": "Scrooge's Chambers — Front Door & Knocker",
-      "staves": [1],
+      "staves": [
+        1
+      ],
       "type": "Exterior — Gloomy Old Courtyard Doorway",
       "timeWeather": "Dark freezing night, swirling London fog & sleet",
       "lighting": "Cold moonless indigo shadow (#1b222c) punctuated only by a single weak flickering lantern cone",
       "layout": "Up three worn stone steps at the dead-end of a desolate paved courtyard once used for trade offices; massive dark heavy oak door set into soot-blackened Georgian brick arch.",
-      "fixedProps": ["heavy **iron door knocker** (large ornate ring)", "worn stone entrance steps", "dark iron boot-scraper", "flanking soot-stained brick pillars"],
+      "fixedProps": [
+        "heavy **iron door knocker** (large ornate ring)",
+        "worn stone entrance steps",
+        "dark iron boot-scraper",
+        "flanking soot-stained brick pillars"
+      ],
       "banned": "No cozy Christmas wreath on Scrooge's door, no warm porch lights, no neighbors' bright windows."
     },
     {
       "id": "LOC-04",
       "name": "Scrooge's Dark Staircase & Hallway",
-      "staves": [1],
+      "staves": [
+        1
+      ],
       "type": "Interior — Cavernous Empty Stone/Wood Hall",
       "timeWeather": "Late night, freezing draft",
       "lighting": "Near-pitch darkness pierced only by Scrooge's tiny shaking brass candlestick pool of amber light (#e69a45)",
       "layout": "Extraordinarily wide echoing wooden staircase with heavy dark carved balusters rising into darkness; cracked plaster walls, peeling dark wainscoting, dust sheets in recesses.",
-      "fixedProps": ["massive carved oak banister", "drafty tall shadow arches", "creaking wide oak floorboards"],
+      "fixedProps": [
+        "massive carved oak banister",
+        "drafty tall shadow arches",
+        "creaking wide oak floorboards"
+      ],
       "banned": "No grand crystal chandelier, no lush red carpets, no other people."
     },
     {
       "id": "LOC-05",
       "name": "Scrooge's Sitting-Room & Bedchamber",
-      "staves": [1, 2, 3, 5],
+      "staves": [
+        1,
+        2,
+        3,
+        5
+      ],
       "type": "Interior — Sparse High-Ceilinged Georgian Chamber",
       "timeWeather": "Christmas Eve midnight through Christmas morning",
       "lighting": "Stave 1: dying coal fire embers + tallow candle + eerie blue spectral glow when Marley enters. Stave 3: blazing warm golden-orange feast firelight. Stave 5: crisp bright frosty winter morning sun pouring through frosted glass.",
       "layout": "Left wall: **distinctive Dutch blue-and-white biblical tile fireplace** with small iron fender and iron hob (small gruel saucepan sits here). Center: heavy worn leather wingback chair & small wooden side-table. Right: **massive dark four-poster bed with heavy drawn damask curtains** and faded threadbare canopy. Rear wall: tall double-hung sash window with heavy dark shutters.",
-      "fixedProps": ["Dutch biblical tile fireplace", "small gruel saucepan on hob", "four-poster bed with thick curtains", "iron fender", "heavy oak door with double-lock & cellar bell hanging near ceiling"],
+      "fixedProps": [
+        "Dutch biblical tile fireplace",
+        "small gruel saucepan on hob",
+        "four-poster bed with thick curtains",
+        "iron fender",
+        "heavy oak door with double-lock & cellar bell hanging near ceiling"
+      ],
       "banned": "Never move the Dutch-tile fireplace or change the four-poster bed into a modern iron bed; keep exact room geometry in Staves 1, 2, 3, and 5."
     },
     {
       "id": "LOC-06",
       "name": "Country Road & Boarding School",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "type": "Exterior & Interior — Rural Winter Country",
       "timeWeather": "Bright crisp clear winter day, sparkling white snowfields",
       "lighting": "Cool clean wintry daylight (#c8daec) through tall leaded schoolroom windows",
       "layout": "Exterior: open snowy lane, distant village spire, weathered red-brick Georgian mansion behind iron gates. Interior: long bare cold schoolroom with rows of scarred wooden desks, cracked whitewash walls, tiny grate, empty silence.",
-      "fixedProps": ["scarred wooden school desks", "tall frosted multi-pane windows", "iron school gates", "stone bridge"],
+      "fixedProps": [
+        "scarred wooden school desks",
+        "tall frosted multi-pane windows",
+        "iron school gates",
+        "stone bridge"
+      ],
       "banned": "No urban London fog here — keep it distinctly bright, crisp, rural, and snowy."
     },
     {
       "id": "LOC-07",
       "name": "Fezziwig's Warehouse (Christmas Eve Ball)",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "type": "Interior — Converted Timber Merchant Warehouse",
       "timeWeather": "Winter night outside, bursting warmth inside",
       "lighting": "Rich glowing golden lamplight, dozens of tallow candles, blazing wide brick fireplace (#ffae42)",
       "layout": "Spacious high-timbered warehouse with bales cleared against walls, swept polished plank floor gleaming like a ballroom, wooden fiddler's platform at far end topped with holly & mistletoe boughs, heavy shuttered street doors.",
-      "fixedProps": ["wooden fiddler's desk/platform", "hanging mistletoe & evergreen garlands", "long supper table laden with roast beef, mince pies & pitchers of negus", "stacked wool bales along sides"],
+      "fixedProps": [
+        "wooden fiddler's desk/platform",
+        "hanging mistletoe & evergreen garlands",
+        "long supper table laden with roast beef, mince pies & pitchers of negus",
+        "stacked wool bales along sides"
+      ],
       "banned": "No modern disco lights, no Victorian royal palace chandelier — keep authentic warm working-class merchant charm."
     },
     {
       "id": "LOC-08",
       "name": "Belle's Later Family Parlor",
-      "staves": [2],
+      "staves": [
+        2
+      ],
       "type": "Interior — Warm Middle-Class Victorian Parlor",
       "timeWeather": "Winter evening",
       "lighting": "Soft amber hearth firelight & gentle lamp glow (#e89f52)",
       "layout": "Intimate paneled living room with warm rugs, cheerful roaring hearth, cluttered cozy toys on floorboards, framed portraits, glowing bay window with snow outside.",
-      "fixedProps": ["warm hearth", "plush patterned rug", "children's wooden toys", "Christmas ribbons"],
+      "fixedProps": [
+        "warm hearth",
+        "plush patterned rug",
+        "children's wooden toys",
+        "Christmas ribbons"
+      ],
       "banned": "Never make it cold/sparse like Scrooge's chamber or cramped like Cratchit's kitchen."
     },
     {
       "id": "LOC-09",
       "name": "Christmas Morning London Market Streets",
-      "staves": [3, 5],
+      "staves": [
+        3,
+        5
+      ],
       "type": "Exterior — Bustling Snow-Dusted Market Street",
       "timeWeather": "Bright frosty Christmas morning, crisp snow on awnings & gables",
       "lighting": "Crisp cool golden-pale winter sun (#f5e6c8) contrasting with dark timber roofs & warm glowing shop windows",
       "layout": "Crowded Victorian poulterers, grocers & fruiterers spilling onto snowy cobbled street; Pyramids of rosy apples, hanging prize turkeys, bunches of holly & mistletoe, cheerful townsfolk hurrying to bakers' ovens.",
-      "fixedProps": ["hanging prize geese/turkeys", "baskets of oranges & chestnuts", "brick church tower in background", "steaming bakers' doorway"],
+      "fixedProps": [
+        "hanging prize geese/turkeys",
+        "baskets of oranges & chestnuts",
+        "brick church tower in background",
+        "steaming bakers' doorway"
+      ],
       "banned": "No bleak Stave 1 fog here — Stave 3 & 5 mornings are lively, crisp, snowy, and bustling."
     },
     {
       "id": "LOC-10",
       "name": "Bob Cratchit's Humble Dwelling (Camden Town)",
-      "staves": [3, 4],
+      "staves": [
+        3,
+        4
+      ],
       "type": "Interior — Cramped Four-Roomed Worker's Cottage Kitchen/Parlor",
       "timeWeather": "Christmas afternoon (Stave 3: bustling warm steam); Future evening (Stave 4: hushed solemn dusk)",
       "lighting": "Stave 3: warm steamy amber hearth glow (#eb9846). Stave 4: dim somber cool blue-grey twilight + single candle.",
       "layout": "Tiny low-ceilinged brick-and-plaster room with worn wooden floorboards, narrow scrubbed wooden dinner table centered before a small stone hearth (pot of bubbling potatoes & steaming copper wash-copper on side), simple wooden stools/mismatched chairs, steep narrow wooden staircase behind.",
-      "fixedProps": ["scrubbed narrow wooden table", "small stone hearth & copper boiler", "mismatched wooden chairs", "two mismatched tumblers & custard-cup without handle", "Tiny Tim's tiny wooden stool by the fender"],
+      "fixedProps": [
+        "scrubbed narrow wooden table",
+        "small stone hearth & copper boiler",
+        "mismatched wooden chairs",
+        "two mismatched tumblers & custard-cup without handle",
+        "Tiny Tim's tiny wooden stool by the fender"
+      ],
       "banned": "No grand dining table, no crystal stemware, no tall vaulted ceilings."
     },
     {
       "id": "LOC-11",
       "name": "Bleak Moor Miners' Cottage",
-      "staves": [3],
+      "staves": [
+        3
+      ],
       "type": "Interior/Exterior — Desolate Granite Moor",
       "timeWeather": "Harsh freezing night wind over barren dark hills",
       "lighting": "Stark moonlight & blowing snow outside; glowing deep crimson peat fire inside",
       "layout": "Low rough-stone miner's hut hunkered on bleak treeless moor; tiny glowing window inside revealing multigenerational family singing around a warm peat hearth.",
-      "fixedProps": ["rough granite walls", "glowing peat fire", "simple wooden benches"],
+      "fixedProps": [
+        "rough granite walls",
+        "glowing peat fire",
+        "simple wooden benches"
+      ],
       "banned": "No London brick streets here."
     },
     {
       "id": "LOC-12",
       "name": "Solitary Lighthouse & Stormy Ship",
-      "staves": [3],
+      "staves": [
+        3
+      ],
       "type": "Exterior — Jagged Sea Reef & Open Ocean",
       "timeWeather": "Roaring winter storm at night, foaming black waves",
       "lighting": "Piercing rotating white lighthouse beam cutting black storm clouds; dim ship's mast lantern",
       "layout": "Wave-lashed solitary stone reef lighthouse rising out of black gale-driven Atlantic waves; nearby rolling wooden sailing ship pitching under reefed sails.",
-      "fixedProps": ["stone lighthouse tower", "crashing white sea-spray", "wooden ship deck & lantern"],
+      "fixedProps": [
+        "stone lighthouse tower",
+        "crashing white sea-spray",
+        "wooden ship deck & lantern"
+      ],
       "banned": "No modern steel vessels or diesel smoke."
     },
     {
       "id": "LOC-13",
       "name": "Fred's Festive Drawing Room",
-      "staves": [3],
+      "staves": [
+        3
+      ],
       "type": "Interior — Bright Elegant Victorian Parlor",
       "timeWeather": "Christmas night, glowing cozy sanctuary",
       "lighting": "Bright sparkling warm golden candlelight & hearth firelight (#ffb75e)",
       "layout": "Well-proportioned Georgian drawing room with rich wallpaper, roaring marble fireplace, rosewood piano/harp, plush damask sofas, evergreen garlands, space in center for Blindman's Bluff.",
-      "fixedProps": ["marble fireplace", "Victorian harp/piano", "festive mistletoe & holly", "warm carpets"],
+      "fixedProps": [
+        "marble fireplace",
+        "Victorian harp/piano",
+        "festive mistletoe & holly",
+        "warm carpets"
+      ],
       "banned": "No sparse squalor or cramped cottage beams."
     },
     {
       "id": "LOC-14",
       "name": "The Royal Exchange & Merchants' Street",
-      "staves": [4],
+      "staves": [
+        4
+      ],
       "type": "Exterior — Foggy Financial Courtyard",
       "timeWeather": "Dark overcast freezing winter morning",
       "lighting": "Cold desaturated slate-grey diffused daylight (#5e6873)",
       "layout": "Imposing dark neoclassical stone porticoes, soot-darkened columns, knots of sober top-hatted Victorian businessmen huddled in cold conversation, flicking gold snuffboxes.",
-      "fixedProps": ["tall stone pillars", "sooty wet flagstones", "iron gates"],
+      "fixedProps": [
+        "tall stone pillars",
+        "sooty wet flagstones",
+        "iron gates"
+      ],
       "banned": "No bright Christmas garlands or warm holiday smiles."
     },
     {
       "id": "LOC-15",
       "name": "Old Joe's Rag-and-Bone Slum Shop",
-      "staves": [4],
+      "staves": [
+        4
+      ],
       "type": "Interior — Filthy Dark London Back-Alley Den",
       "timeWeather": "Deep oppressive foggy night",
       "lighting": "Low grimy cellar shadow pierced by one smoky red-orange tallow candle & dying brick stove",
       "layout": "Narrow foul-smelling cellar parlor crammed floor-to-ceiling with heaps of rusted iron, old rags, tarnished pewter, bottles, and bones; grease-stained low wooden table centered under sagging soot-blackened beams.",
-      "fixedProps": ["heaps of scrap iron & old rags", "grease-stained deal table", "smoking small iron stove", "hanging iron scales"],
+      "fixedProps": [
+        "heaps of scrap iron & old rags",
+        "grease-stained deal table",
+        "smoking small iron stove",
+        "hanging iron scales"
+      ],
       "banned": "No clean tidy antique shop; it must feel claustrophobic, filthy, and shadowy."
     },
     {
       "id": "LOC-16",
       "name": "Overgrown Victorian Churchyard",
-      "staves": [4],
+      "staves": [
+        4
+      ],
       "type": "Exterior — Bleak Walled Graveyard",
       "timeWeather": "Cold dead winter twilight, frozen weeds & bare twisted trees",
       "lighting": "Stark monochromatic indigo-slate dusk (#2d3540) with faint silver haze breaking over iron railings",
       "layout": "Sunken walled churchyard choked with crooked weathered lichen-covered headstones, dead frozen grass, bare gnarled branches, heavy cast-iron perimeter fence against dark brick city tenements; in the center stands **one neglected flat gravestone engraved 'EBENEZER SCROOGE'**.",
-      "fixedProps": ["weathered crooked gravestones", "bare dead winter trees", "tall iron fence", "neglected flat gravestone ('EBENEZER SCROOGE')"],
+      "fixedProps": [
+        "weathered crooked gravestones",
+        "bare dead winter trees",
+        "tall iron fence",
+        "neglected flat gravestone ('EBENEZER SCROOGE')"
+      ],
       "banned": "No sunny park lawn, no cheerful bright flowers, no modern polished granite tombs."
+    },
+    {
+      "id": "LOC-17",
+      "name": "Scrooge's Melancholy Tavern",
+      "staves": [
+        1
+      ],
+      "type": "Interior — Dim 1843 London Chop-House",
+      "timeWeather": "Cold foggy Christmas Eve dusk/evening",
+      "lighting": "Low smoky tallow-candle pools (#d99448) fighting dingy shadowed wood booths",
+      "layout": "Narrow darkened tavern booth with high scarred mahogany dividers, sawdust-sprinkled plank floor, stained newspaper folded beside a single pewter mug and plain plate.",
+      "fixedProps": [
+        "scarred wood tavern booth",
+        "folded damp newspaper",
+        "single pewter tankard",
+        "tallow candle stub"
+      ],
+      "banned": "No festive Christmas garlands, no lively crowded celebration, no bright modern pub lights."
+    },
+    {
+      "id": "LOC-18",
+      "name": "Caroline's Humble Debtor Room",
+      "staves": [
+        4
+      ],
+      "type": "Interior — Modest Threadbare Apartment",
+      "timeWeather": "Cold grim winter night",
+      "lighting": "Single pale wavering candle flame (#e0a35a) with deep cool blue-grey shadows along bare plaster walls",
+      "layout": "Small sparsely furnished upper room with bare deal table centered, worn wooden chairs, faded patched curtains over frosted sash window, small quiet hearth.",
+      "fixedProps": [
+        "bare wooden table",
+        "single brass candlestick",
+        "plain wool shawl",
+        "folded debt ledger paper"
+      ],
+      "banned": "No luxury rugs, no filthy scrap-iron heaps (distinct from Old Joe's LOC-15)."
+    },
+    {
+      "id": "LOC-19",
+      "name": "Christmas Morning Church & Steeple",
+      "staves": [
+        3,
+        5
+      ],
+      "type": "Exterior — Snow-Dusted Victorian Parish Church",
+      "timeWeather": "Bright crisp sunny Christmas morning, fresh frost on stone",
+      "lighting": "Radiant golden-pale winter morning sun (#f4e6c6) against cool slate-blue clear sky",
+      "layout": "Weathered Gothic stone parish church with towering bell steeple rising above snow-lined brick roofs; cheerful townsfolk in winter coats walking through iron gates toward arched oak doorway.",
+      "fixedProps": [
+        "stone bell steeple",
+        "arched oak church door",
+        "iron churchyard gate",
+        "frosty cobblestones"
+      ],
+      "banned": "No bleak dark fog or crumbling overgrown gravestones (distinct from LOC-16)."
+    },
+    {
+      "id": "LOC-20",
+      "name": "Victorian Almshouse, Hospital & Jail",
+      "staves": [
+        3
+      ],
+      "type": "Interior — Bleak Institutional Montage",
+      "timeWeather": "Cold grey winter day",
+      "lighting": "Cool desaturated window daylight (#707c8a) pierced by tiny warm candle/hearth hope",
+      "layout": "Sparse stone-and-whitewash institutional wards with simple wooden cots, barred high windows, or narrow benches where lonely inmates briefly brighten with quiet Christmas kindness.",
+      "fixedProps": [
+        "high barred institutional window",
+        "plain iron/wood cot",
+        "wooden bench",
+        "small holly sprig"
+      ],
+      "banned": "No modern stainless-steel hospital beds or fluorescent tubes."
     }
   ]
 }
