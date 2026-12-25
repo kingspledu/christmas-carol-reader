@@ -3,7 +3,8 @@
     "title": "A Christmas Carol (1843) — Character Consistency Bible",
     "styleLock": "Photorealistic 1843 Victorian London live-action cinema film still, shot on 35mm film grain, ARRI Alexa Mini LF anamorphic look, natural candle/gaslight/fog lighting, zero CGI sheen, zero modern objects",
     "antiSameFacePolicy": "EVERY character is locked to a radically distinct cranial bone structure, nose geometry, jaw width, eye spacing, skin age/texture, body build, posture, and signature color palette. Do NOT blend faces or use generic handsome AI defaults. No celebrity names in generation prompts (avoid policy refusals and likeness drift).",
-    "totalCharacters": 26
+    "totalCharacters": 26,
+    "castNote": "Dream casting locked with MCU / Avengers & Hollywood box-office actors for extreme visual differentiation (0% Same-Face). Portraits sourced from Wikimedia Commons (free license). Actual Flow/Nano Banana generation uses equivalent facial anatomy descriptors to avoid celebrity policy refusals."
   },
   "characters": [
     {
@@ -38,7 +39,13 @@
         "quill pen & heavy leather ledger",
         "snuffing-cap"
       ],
-      "antiDrift": "Never make him plump, handsome, soft-jawed, bearded, or wearing round modern glasses; always keep his sharp pointed nose, sunken cheeks, and cold narrow eyes."
+      "antiDrift": "Never make him plump, handsome, soft-jawed, bearded, or wearing round modern glasses; always keep his sharp pointed nose, sunken cheeks, and cold narrow eyes.",
+      "dreamCast": {
+        "actor": "Willem Dafoe",
+        "knownFor": "Spider-Man (Green Goblin)",
+        "portrait": "cast/CHAR-01.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-02",
@@ -70,7 +77,13 @@
         "single small candle",
         "wooden crutch (when carrying Tiny Tim)"
       ],
-      "antiDrift": "Distinct from Fred: Bob is older, narrower, slightly worn, rounded softer nose, drooping eyes, wearing the iconic long dangling scarf; never tall or prosperous."
+      "antiDrift": "Distinct from Fred: Bob is older, narrower, slightly worn, rounded softer nose, drooping eyes, wearing the iconic long dangling scarf; never tall or prosperous.",
+      "dreamCast": {
+        "actor": "Martin Freeman",
+        "knownFor": "Black Panther · Sherlock · The Hobbit",
+        "portrait": "cast/CHAR-02.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-03",
@@ -100,7 +113,13 @@
         "leather gloves",
         "walking cane"
       ],
-      "antiDrift": "Clearly taller (182cm) and broader than Bob (166cm) and radically younger/warmer than Scrooge (172cm gaunt)."
+      "antiDrift": "Clearly taller (182cm) and broader than Bob (166cm) and radically younger/warmer than Scrooge (172cm gaunt).",
+      "dreamCast": {
+        "actor": "Tom Holland",
+        "knownFor": "Spider-Man (MCU)",
+        "portrait": "cast/CHAR-03.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-04",
@@ -129,7 +148,13 @@
         "heavy iron keys",
         "white jaw-bandage"
       ],
-      "antiDrift": "ALWAYS keep the white folded jaw-bandage knotted under chin & over head AND the heavy chains of cash-boxes/ledgers/keys. Never a generic bedsheet ghost."
+      "antiDrift": "ALWAYS keep the white folded jaw-bandage knotted under chin & over head AND the heavy chains of cash-boxes/ledgers/keys. Never a generic bedsheet ghost.",
+      "dreamCast": {
+        "actor": "Benedict Cumberbatch",
+        "knownFor": "Doctor Strange (MCU)",
+        "portrait": "cast/CHAR-04.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-05",
@@ -157,7 +182,13 @@
         "silver pocket pencil",
         "brass-headed cane"
       ],
-      "antiDrift": "Never merge them into twins; keep distinct heights, silhouettes, and facial hair."
+      "antiDrift": "Never merge them into twins; keep distinct heights, silhouettes, and facial hair.",
+      "dreamCast": {
+        "actor": "Russell Crowe & Alfred Molina",
+        "knownFor": "Thor (Zeus) · Spider-Man (Doc Ock)",
+        "portrait": "cast/CHAR-05.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-06",
@@ -184,7 +215,13 @@
         "tall metal extinguisher cap",
         "crown flame light"
       ],
-      "antiDrift": "Never an old bearded wizard or winged angel; keep the iconic white tunic, white hair, crown flame, and metal extinguisher cap."
+      "antiDrift": "Never an old bearded wizard or winged angel; keep the iconic white tunic, white hair, crown flame, and metal extinguisher cap.",
+      "dreamCast": {
+        "actor": "Tilda Swinton",
+        "knownFor": "Doctor Strange (Ancient One)",
+        "portrait": "cast/CHAR-06.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-07",
@@ -211,7 +248,13 @@
         "holly wreath with icicles",
         "empty rusty scabbard"
       ],
-      "antiDrift": "ALWAYS towering (212cm), dark brown curly beard (NOT white Santa beard!), deep green fur-trimmed robe, open chest, empty scabbard."
+      "antiDrift": "ALWAYS towering (212cm), dark brown curly beard (NOT white Santa beard!), deep green fur-trimmed robe, open chest, empty scabbard.",
+      "dreamCast": {
+        "actor": "Chris Hemsworth",
+        "knownFor": "Thor (MCU)",
+        "portrait": "cast/CHAR-07.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-08",
@@ -236,7 +279,13 @@
       "props": [
         "outstretched pointing hand"
       ],
-      "antiDrift": "Never show a skull face, glowing red eyes, or scythe — strictly Dickens' silent faceless hooded phantom with one pointing hand."
+      "antiDrift": "Never show a skull face, glowing red eyes, or scythe — strictly Dickens' silent faceless hooded phantom with one pointing hand.",
+      "dreamCast": {
+        "actor": "Josh Brolin (Silhouette Archetype)",
+        "knownFor": "Avengers (Thanos)",
+        "portrait": "cast/CHAR-08.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-09",
@@ -263,7 +312,13 @@
         "worn schoolbook",
         "ledger"
       ],
-      "antiDrift": "Must visibly share Scrooge's sharp nose and pale grey eyes so viewers immediately recognize him as younger Scrooge."
+      "antiDrift": "Must visibly share Scrooge's sharp nose and pale grey eyes so viewers immediately recognize him as younger Scrooge.",
+      "dreamCast": {
+        "actor": "Timothée Chalamet",
+        "knownFor": "Dune · Wonka",
+        "portrait": "cast/CHAR-09.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-10",
@@ -289,7 +344,13 @@
         "dark red ribbon",
         "wool muff"
       ],
-      "antiDrift": "Keep her visibly smaller (134cm) and warmer/brighter in expression than solitary Young Scrooge."
+      "antiDrift": "Keep her visibly smaller (134cm) and warmer/brighter in expression than solitary Young Scrooge.",
+      "dreamCast": {
+        "actor": "Mckenna Grace",
+        "knownFor": "Captain Marvel · Ghostbusters",
+        "portrait": "cast/CHAR-10.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-11",
@@ -315,7 +376,13 @@
         "powdered Welsh wig",
         "buckled dancing shoes"
       ],
-      "antiDrift": "Radiantly generous and plump — the visual opposite of old Scrooge."
+      "antiDrift": "Radiantly generous and plump — the visual opposite of old Scrooge.",
+      "dreamCast": {
+        "actor": "Jack Black",
+        "knownFor": "Kung Fu Panda · Jumanji",
+        "portrait": "cast/CHAR-11.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-12",
@@ -341,7 +408,13 @@
         "lace cap",
         "embroidered silk shawl"
       ],
-      "antiDrift": "Never confuse with Mrs. Cratchit (poor, thinner, worn cotton dress)."
+      "antiDrift": "Never confuse with Mrs. Cratchit (poor, thinner, worn cotton dress).",
+      "dreamCast": {
+        "actor": "Olivia Colman",
+        "knownFor": "Secret Invasion · Wonka",
+        "portrait": "cast/CHAR-12.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-13",
@@ -367,7 +440,13 @@
       "props": [
         "gold engagement band"
       ],
-      "antiDrift": "Quiet dignified sorrow, never dramatic melodrama or glamour-model makeup."
+      "antiDrift": "Quiet dignified sorrow, never dramatic melodrama or glamour-model makeup.",
+      "dreamCast": {
+        "actor": "Elizabeth Olsen",
+        "knownFor": "Scarlet Witch (MCU)",
+        "portrait": "cast/CHAR-13.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-14",
@@ -395,7 +474,13 @@
         "coarse apron",
         "steaming pudding cloth"
       ],
-      "antiDrift": "Keep her wearing the twice-turned dress with red ribbons; visibly poorer and more careworn than Mrs. Fezziwig."
+      "antiDrift": "Keep her wearing the twice-turned dress with red ribbons; visibly poorer and more careworn than Mrs. Fezziwig.",
+      "dreamCast": {
+        "actor": "Rachel McAdams",
+        "knownFor": "Doctor Strange (MCU)",
+        "portrait": "cast/CHAR-14.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-15",
@@ -422,7 +507,13 @@
         "small wooden crutch",
         "iron leg frame"
       ],
-      "antiDrift": "ALWAYS frail, petite (108cm), carrying his wooden crutch; sweet hopeful gaze."
+      "antiDrift": "ALWAYS frail, petite (108cm), carrying his wooden crutch; sweet hopeful gaze.",
+      "dreamCast": {
+        "actor": "Jacob Tremblay (Young Archetype)",
+        "knownFor": "Wonder · Room",
+        "portrait": "cast/CHAR-15.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-16",
@@ -450,7 +541,13 @@
         "wooden spoons",
         "sage-and-onion bowl"
       ],
-      "antiDrift": "Never duplicate faces across siblings; keep age hierarchy crystal clear."
+      "antiDrift": "Never duplicate faces across siblings; keep age hierarchy crystal clear.",
+      "dreamCast": {
+        "actor": "Walker Scobell & Millie Bobby Brown",
+        "knownFor": "Percy Jackson · Stranger Things",
+        "portrait": "cast/CHAR-16.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-17",
@@ -475,7 +572,13 @@
       "props": [
         "clutched folds of emerald robe"
       ],
-      "antiDrift": "Strictly Dickens' unsettling starved wolfish realism — NOT cute street urchins."
+      "antiDrift": "Strictly Dickens' unsettling starved wolfish realism — NOT cute street urchins.",
+      "dreamCast": {
+        "actor": "Original Victorian Realism",
+        "knownFor": "No celebrity casting (gritty Dickensian)",
+        "portrait": null,
+        "source": null
+      }
     },
     {
       "id": "CHAR-18",
@@ -502,7 +605,13 @@
         "bundle of stolen bed-curtains",
         "brass scales"
       ],
-      "antiDrift": "Keep all three radically distinct in silhouette, nose shape, and age."
+      "antiDrift": "Keep all three radically distinct in silhouette, nose shape, and age.",
+      "dreamCast": {
+        "actor": "Ian McShane · Imelda Staunton · Kathy Bates",
+        "knownFor": "John Wick · Harry Potter · Misery",
+        "portrait": "cast/CHAR-18.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-19",
@@ -528,7 +637,13 @@
         "warehouse ledger",
         "white gloves"
       ],
-      "antiDrift": "Clearly warmer and softer-featured than Young Scrooge (CHAR-09) — never confuse the two apprentices."
+      "antiDrift": "Clearly warmer and softer-featured than Young Scrooge (CHAR-09) — never confuse the two apprentices.",
+      "dreamCast": {
+        "actor": "Andrew Garfield",
+        "knownFor": "The Amazing Spider-Man",
+        "portrait": "cast/CHAR-19.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-20",
@@ -554,7 +669,13 @@
         "worn wooden fiddle & bow",
         "tankard of porter"
       ],
-      "antiDrift": "Keep him perched on the high desk playing enthusiastically, distinct from rotund Mr. Fezziwig."
+      "antiDrift": "Keep him perched on the high desk playing enthusiastically, distinct from rotund Mr. Fezziwig.",
+      "dreamCast": {
+        "actor": "Paul Giamatti",
+        "knownFor": "The Amazing Spider-Man 2",
+        "portrait": "cast/CHAR-20.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-21",
@@ -581,7 +702,13 @@
         "Victorian harp / piano sheet music",
         "holly sprig"
       ],
-      "antiDrift": "Bright joyful hostess distinct from dignified sorrowful Belle (CHAR-13) and careworn Mrs. Cratchit (CHAR-14)."
+      "antiDrift": "Bright joyful hostess distinct from dignified sorrowful Belle (CHAR-13) and careworn Mrs. Cratchit (CHAR-14).",
+      "dreamCast": {
+        "actor": "Florence Pugh",
+        "knownFor": "Black Widow · Thunderbolts",
+        "portrait": "cast/CHAR-21.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-22",
@@ -607,7 +734,13 @@
       "props": [
         "blindfold handkerchief (Blindman's Bluff)"
       ],
-      "antiDrift": "Distinctly sharper/more roguish and darker-haired than clean-cut auburn-haired Fred (CHAR-03)."
+      "antiDrift": "Distinctly sharper/more roguish and darker-haired than clean-cut auburn-haired Fred (CHAR-03).",
+      "dreamCast": {
+        "actor": "Tom Hiddleston",
+        "knownFor": "Loki (MCU)",
+        "portrait": "cast/CHAR-22.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-23",
@@ -634,7 +767,13 @@
         "lace tucker collar",
         "ribboned fan"
       ],
-      "antiDrift": "Noticeably plumper and lighter-haired than Fred's slender dark-haired wife (CHAR-21)."
+      "antiDrift": "Noticeably plumper and lighter-haired than Fred's slender dark-haired wife (CHAR-21).",
+      "dreamCast": {
+        "actor": "Nicola Coughlan",
+        "knownFor": "Bridgerton",
+        "portrait": "cast/CHAR-23.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-24",
@@ -660,7 +799,13 @@
         "bundle of two calico shirts & seals",
         "small silver sleeve-buttons"
       ],
-      "antiDrift": "Keep him grim and angular, clearly distinct from bearded Old Joe and the two women (CHAR-18)."
+      "antiDrift": "Keep him grim and angular, clearly distinct from bearded Old Joe and the two women (CHAR-18).",
+      "dreamCast": {
+        "actor": "Steve Buscemi",
+        "knownFor": "Fargo · Reservoir Dogs",
+        "portrait": "cast/CHAR-24.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-25",
@@ -686,7 +831,13 @@
         "single brass candlestick",
         "account debt notice paper"
       ],
-      "antiDrift": "Keep them clearly poorer and more exhausted than Fred's family, yet cleaner and gentler than Old Joe's slum den."
+      "antiDrift": "Keep them clearly poorer and more exhausted than Fred's family, yet cleaner and gentler than Old Joe's slum den.",
+      "dreamCast": {
+        "actor": "Carey Mulligan & Sebastian Stan",
+        "knownFor": "Winter Soldier (MCU) · Drive",
+        "portrait": "cast/CHAR-25.jpg",
+        "source": "Wikimedia Commons"
+      }
     },
     {
       "id": "CHAR-26",
@@ -712,7 +863,13 @@
         "gigantic prize Christmas turkey",
         "half-crown silver coin"
       ],
-      "antiDrift": "Keep the Boy healthy and cheeky — distinct from frail crippled Tiny Tim (CHAR-15)."
+      "antiDrift": "Keep the Boy healthy and cheeky — distinct from frail crippled Tiny Tim (CHAR-15).",
+      "dreamCast": {
+        "actor": "Roman Griffin Davis & Nick Frost",
+        "knownFor": "Jojo Rabbit · Shaun of the Dead",
+        "portrait": "cast/CHAR-26.jpg",
+        "source": "Wikimedia Commons"
+      }
     }
   ],
   "mentionedOnlyExclusions": [

@@ -173,7 +173,16 @@ function render() {
     const prompt = buildSheetPrompt(c);
     const costumes = Object.entries(c.costumeStates).map(([k,v]) => `<li><strong>${k}:</strong> ${v}</li>`).join("");
     const swatches = c.palette.map(hex => `<span class="swatch" style="background:${hex}" title="${hex}"></span><span class="swatch-code">${hex}</span>`).join(" ");
-    return `<article class="card">
+    const castBox = c.dreamCast ? `<div style="display:flex;gap:12px;align-items:center;background:#131620;border:1px solid #353b50;border-radius:10px;padding:9px 11px">
+        ${c.dreamCast.portrait ? `<img src="${c.dreamCast.portrait}" alt="${c.dreamCast.actor}" style="width:54px;height:68px;object-fit:cover;object-position:top;border-radius:7px;border:1px solid rgba(212,163,89,.45);flex-shrink:0" loading="lazy"/>` : `<div style="width:54px;height:68px;border-radius:7px;background:#1e2230;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0">🎭</div>`}
+        <div style="min-width:0">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.08em;color:#d4a359;text-transform:uppercase">Dream Cast Reference</div>
+          <div style="font-size:13.5px;font-weight:700;color:#f3f5f9">${c.dreamCast.actor}</div>
+          <div style="font-size:11.5px;color:#9ba3b4">${c.dreamCast.knownFor}</div>
+          ${c.dreamCast.source ? `<div style="font-size:9.5px;color:#6e778c;margin-top:2px">Portrait: ${c.dreamCast.source}</div>` : ``}
+        </div>
+      </div>` : "";
+  return `<article class="card">
       <div class="card-head">
         <div>
           <div class="char-id">${c.id} · ${c.heightCm} CM · ${c.age}</div>
@@ -184,6 +193,7 @@ function render() {
           ${c.staves.map(s => `<span class="pill stave">S${s}</span>`).join("")}
         </div>
       </div>
+      ${castBox}
       <div style="background:#101218;border:1px dashed #333a4e;border-radius:10px;padding:8px;text-align:center">
         <img src="sheets/${c.id}.jpg" alt="${c.name} sheet" style="width:100%;border-radius:7px;display:block"
              onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
