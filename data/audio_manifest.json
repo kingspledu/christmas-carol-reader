@@ -1,0 +1,33 @@
+{
+  "source": "LibriVox — A Christmas Carol (Dramatic Reading, Full Cast)",
+  "narrator": "Elizabeth Klett & Full Cast",
+  "archiveId": "christmascarol_1104_librivox",
+  "license": "Public Domain",
+  "staves": {
+    "1": {
+      "title": "Marley's Ghost",
+      "url": "https://archive.org/download/christmascarol_1104_librivox/christmascarol_1_dickens.mp3",
+      "durationSec": 2668.06
+    },
+    "2": {
+      "title": "The First of the Three Spirits",
+      "url": "https://archive.org/download/christmascarol_1104_librivox/christmascarol_2_dickens.mp3",
+      "durationSec": 2341.06
+    },
+    "3": {
+      "title": "The Second of the Three Spirits",
+      "url": "https://archive.org/download/christmascarol_1104_librivox/christmascarol_3_dickens.mp3",
+      "durationSec": 3014.06
+    },
+    "4": {
+      "title": "The Last of the Spirits",
+      "url": "https://archive.org/download/christmascarol_1104_librivox/christmascarol_4_dickens.mp3",
+      "durationSec": 1987.05
+    },
+    "5": {
+      "title": "The End of It",
+      "url": "https://archive.org/download/christmascarol_1104_librivox/christmascarol_5_dickens.mp3",
+      "durationSec": 882.07
+    }
+  }
+}

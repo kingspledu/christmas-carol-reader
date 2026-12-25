@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Location Consistency Bible — A Christmas Carol (1843)</title>
+<style>
+  :root {
+    --bg: #0e1116; --surface: #151a22; --card: #1b212c; --border: #2a3344;
+    --ink: #eef1f6; --muted: #98a3b6; --accent: #7ec4cf; --gold: #d4a359;
+    --crimson: #b84444; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.55; }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(14,17,22,0.92);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 14px 24px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .badge { background: linear-gradient(135deg, #2b6777, #1d4350); color: #e8f8fb;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 13px; margin-left: 16px;
+    padding: 6px 10px; border-radius: 8px; transition: .15s; }
+  nav a:hover, nav a.active { color: var(--ink); background: var(--card); }
+  main { max-width: 1320px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 34px); }
+  .sub { color: var(--muted); margin: 0 0 22px; max-width: 880px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .controls input { flex: 1; min-width: 220px; background: var(--surface); border: 1px solid var(--border);
+    color: var(--ink); padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+  .chip { background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .chip.active, .chip:hover { background: var(--accent); color: #0b1116; border-color: var(--accent); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 18px; }
+  @media (max-width: 480px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; display: flex; flex-direction: column; gap: 11px; }
+  .loc-id { font-family: ui-monospace, monospace; font-size: 11px; color: var(--accent); }
+  .card h3 { margin: 2px 0; font-size: 19px; }
+  .type { font-size: 13px; color: var(--gold); }
+  .sec-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--accent); margin-bottom: 3px; }
+  .sec-text { font-size: 13.5px; color: #dfe4ee; margin: 0; }
+  .meta-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #263042; color: #d8e1f0; }
+  .pill.stave { background: rgba(212,163,89,.16); color: var(--gold); }
+  .ban { background: rgba(184,68,68,.12); border-left: 3px solid var(--crimson);
+    padding: 8px 11px; border-radius: 6px; font-size: 12.5px; color: #f2cfcf; }
+  .prompt-box { background: #0d1118; border: 1px solid #293244; border-radius: 10px; padding: 10px 12px; }
+  .prompt-box pre { margin: 4px 0 0; white-space: pre-wrap; font-family: ui-monospace, monospace;
+    font-size: 11.5px; color: #b5c4d8; line-height: 1.45; }
+  .btn-copy { background: #253042; border: 1px solid #394861; color: var(--ink);
+    padding: 5px 10px; border-radius: 7px; font-size: 11.5px; cursor: pointer; float: right; }
+  .btn-copy:hover { background: var(--accent); color: #0c1218; }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="badge">SPATIAL ANCHOR LOCK</span>
+    <strong>Location Consistency Bible</strong>
+  </div>
+  <nav>
+    <a href="../index.html">← Web Reader</a>
+    <a href="../characters/index.html">Characters (18)</a>
+    <a href="index.html" class="active">Locations (16)</a>
+  </nav>
+</header>
+<main>
+  <h1>A Christmas Carol — Location Consistency Meta Page</h1>
+  <p class="sub">문장이 넘어갈 때 <strong>배경이 갑자기 바뀌거나 방 구조가 뒤집히는 현상</strong>을 막기 위해, 전편 16개 장소의 좌·우·중앙 공간 배치(Architectural Anchor), 조명 색온도, 고정 소품, 금지 요소를 고정한 기준표입니다.</p>
+
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="Search location, prop, lighting (e.g., Dutch tile, fog, hearth, graveyard)..." />
+    <button class="chip active" data-stave="all">All Staves</button>
+    <button class="chip" data-stave="1">Stave I</button>
+    <button class="chip" data-stave="2">Stave II</button>
+    <button class="chip" data-stave="3">Stave III</button>
+    <button class="chip" data-stave="4">Stave IV</button>
+    <button class="chip" data-stave="5">Stave V</button>
+  </div>
+  <div class="grid" id="locGrid"></div>
+</main>
+<script>
+const DATA = {"meta": {"title": "A Christmas Carol (1843) — Location Consistency Bible", "purpose": "Guarantees zero background jumping and exact architectural, lighting, and prop continuity across consecutive sentences.", "totalLocations": 16}, "locations": [{"id": "LOC-01", "name": "Scrooge & Marley's Counting-House", "staves": [1, 5], "type": "Interior — Victorian Commercial Office", "timeWeather": "Mid-afternoon, thick freezing yellow-grey London fog outside frosted paned windows", "lighting": "Dim cold blue-grey window daylight (#6b7e91) fighting weak tiny coal-fire embers & single fluttering tallow candle amber (#f0a850)", "layout": "Left wall: tall soot-stained multi-pane window looking onto dark fogged alley. Center: Scrooge's massive oak desk with iron cashbox, ledger & small coal fire grate beside him. Right rear (separated by a thin wooden glass-partitioned 'tank' doorway): Bob Cratchit's cramped icy cubicle with high sloped desk, stool, and ONE tiny single-coal box.", "fixedProps": ["Scrooge's heavy oak desk", "high clerk's stool", "tiny iron coal grate", "wooden partition door", "faded 'SCROOGE & MARLEY' sign visible through frost", "tallow candles in brass holders"], "banned": "No bright modern lamps, no roaring luxurious fireplace, no clean polished marble, no modern office chairs."}, {"id": "LOC-02", "name": "Cornhill Alley & Scrooge's Court Exterior", "staves": [1, 4, 5], "type": "Exterior — Narrow Cobblestone Alley", "timeWeather": "Bitter winter twilight / night, dense freezing pea-soup fog, frosty cobblestones", "lighting": "Dim gas street-lamp haloes (#e5b268) diffusing sharply inside thick cold slate-blue fog (#384552)", "layout": "Narrow curving 1843 brick alley flanked by dark timbered shopfronts, steam rising from bakeries, hanging creaking iron signboards, uneven wet cobblestones glistening with frost.", "fixedProps": ["Victorian cast-iron gas lamps", "frosted brick shopfronts", "wooden barrels", "iron railings", "hanging 'SCROOGE & MARLEY' painted wooden board"], "banned": "No modern tarmac, no automobiles, no electric neon signs, no clear sunny blue sky."}, {"id": "LOC-03", "name": "Scrooge's Chambers — Front Door & Knocker", "staves": [1], "type": "Exterior — Gloomy Old Courtyard Doorway", "timeWeather": "Dark freezing night, swirling London fog & sleet", "lighting": "Cold moonless indigo shadow (#1b222c) punctuated only by a single weak flickering lantern cone", "layout": "Up three worn stone steps at the dead-end of a desolate paved courtyard once used for trade offices; massive dark heavy oak door set into soot-blackened Georgian brick arch.", "fixedProps": ["heavy **iron door knocker** (large ornate ring)", "worn stone entrance steps", "dark iron boot-scraper", "flanking soot-stained brick pillars"], "banned": "No cozy Christmas wreath on Scrooge's door, no warm porch lights, no neighbors' bright windows."}, {"id": "LOC-04", "name": "Scrooge's Dark Staircase & Hallway", "staves": [1], "type": "Interior — Cavernous Empty Stone/Wood Hall", "timeWeather": "Late night, freezing draft", "lighting": "Near-pitch darkness pierced only by Scrooge's tiny shaking brass candlestick pool of amber light (#e69a45)", "layout": "Extraordinarily wide echoing wooden staircase with heavy dark carved balusters rising into darkness; cracked plaster walls, peeling dark wainscoting, dust sheets in recesses.", "fixedProps": ["massive carved oak banister", "drafty tall shadow arches", "creaking wide oak floorboards"], "banned": "No grand crystal chandelier, no lush red carpets, no other people."}, {"id": "LOC-05", "name": "Scrooge's Sitting-Room & Bedchamber", "staves": [1, 2, 3, 5], "type": "Interior — Sparse High-Ceilinged Georgian Chamber", "timeWeather": "Christmas Eve midnight through Christmas morning", "lighting": "Stave 1: dying coal fire embers + tallow candle + eerie blue spectral glow when Marley enters. Stave 3: blazing warm golden-orange feast firelight. Stave 5: crisp bright frosty winter morning sun pouring through frosted glass.", "layout": "Left wall: **distinctive Dutch blue-and-white biblical tile fireplace** with small iron fender and iron hob (small gruel saucepan sits here). Center: heavy worn leather wingback chair & small wooden side-table. Right: **massive dark four-poster bed with heavy drawn damask curtains** and faded threadbare canopy. Rear wall: tall double-hung sash window with heavy dark shutters.", "fixedProps": ["Dutch biblical tile fireplace", "small gruel saucepan on hob", "four-poster bed with thick curtains", "iron fender", "heavy oak door with double-lock & cellar bell hanging near ceiling"], "banned": "Never move the Dutch-tile fireplace or change the four-poster bed into a modern iron bed; keep exact room geometry in Staves 1, 2, 3, and 5."}, {"id": "LOC-06", "name": "Country Road & Boarding School", "staves": [2], "type": "Exterior & Interior — Rural Winter Country", "timeWeather": "Bright crisp clear winter day, sparkling white snowfields", "lighting": "Cool clean wintry daylight (#c8daec) through tall leaded schoolroom windows", "layout": "Exterior: open snowy lane, distant village spire, weathered red-brick Georgian mansion behind iron gates. Interior: long bare cold schoolroom with rows of scarred wooden desks, cracked whitewash walls, tiny grate, empty silence.", "fixedProps": ["scarred wooden school desks", "tall frosted multi-pane windows", "iron school gates", "stone bridge"], "banned": "No urban London fog here — keep it distinctly bright, crisp, rural, and snowy."}, {"id": "LOC-07", "name": "Fezziwig's Warehouse (Christmas Eve Ball)", "staves": [2], "type": "Interior — Converted Timber Merchant Warehouse", "timeWeather": "Winter night outside, bursting warmth inside", "lighting": "Rich glowing golden lamplight, dozens of tallow candles, blazing wide brick fireplace (#ffae42)", "layout": "Spacious high-timbered warehouse with bales cleared against walls, swept polished plank floor gleaming like a ballroom, wooden fiddler's platform at far end topped with holly & mistletoe boughs, heavy shuttered street doors.", "fixedProps": ["wooden fiddler's desk/platform", "hanging mistletoe & evergreen garlands", "long supper table laden with roast beef, mince pies & pitchers of negus", "stacked wool bales along sides"], "banned": "No modern disco lights, no Victorian royal palace chandelier — keep authentic warm working-class merchant charm."}, {"id": "LOC-08", "name": "Belle's Later Family Parlor", "staves": [2], "type": "Interior — Warm Middle-Class Victorian Parlor", "timeWeather": "Winter evening", "lighting": "Soft amber hearth firelight & gentle lamp glow (#e89f52)", "layout": "Intimate paneled living room with warm rugs, cheerful roaring hearth, cluttered cozy toys on floorboards, framed portraits, glowing bay window with snow outside.", "fixedProps": ["warm hearth", "plush patterned rug", "children's wooden toys", "Christmas ribbons"], "banned": "Never make it cold/sparse like Scrooge's chamber or cramped like Cratchit's kitchen."}, {"id": "LOC-09", "name": "Christmas Morning London Market Streets", "staves": [3, 5], "type": "Exterior — Bustling Snow-Dusted Market Street", "timeWeather": "Bright frosty Christmas morning, crisp snow on awnings & gables", "lighting": "Crisp cool golden-pale winter sun (#f5e6c8) contrasting with dark timber roofs & warm glowing shop windows", "layout": "Crowded Victorian poulterers, grocers & fruiterers spilling onto snowy cobbled street; Pyramids of rosy apples, hanging prize turkeys, bunches of holly & mistletoe, cheerful townsfolk hurrying to bakers' ovens.", "fixedProps": ["hanging prize geese/turkeys", "baskets of oranges & chestnuts", "brick church tower in background", "steaming bakers' doorway"], "banned": "No bleak Stave 1 fog here — Stave 3 & 5 mornings are lively, crisp, snowy, and bustling."}, {"id": "LOC-10", "name": "Bob Cratchit's Humble Dwelling (Camden Town)", "staves": [3, 4], "type": "Interior — Cramped Four-Roomed Worker's Cottage Kitchen/Parlor", "timeWeather": "Christmas afternoon (Stave 3: bustling warm steam); Future evening (Stave 4: hushed solemn dusk)", "lighting": "Stave 3: warm steamy amber hearth glow (#eb9846). Stave 4: dim somber cool blue-grey twilight + single candle.", "layout": "Tiny low-ceilinged brick-and-plaster room with worn wooden floorboards, narrow scrubbed wooden dinner table centered before a small stone hearth (pot of bubbling potatoes & steaming copper wash-copper on side), simple wooden stools/mismatched chairs, steep narrow wooden staircase behind.", "fixedProps": ["scrubbed narrow wooden table", "small stone hearth & copper boiler", "mismatched wooden chairs", "two mismatched tumblers & custard-cup without handle", "Tiny Tim's tiny wooden stool by the fender"], "banned": "No grand dining table, no crystal stemware, no tall vaulted ceilings."}, {"id": "LOC-11", "name": "Bleak Moor Miners' Cottage", "staves": [3], "type": "Interior/Exterior — Desolate Granite Moor", "timeWeather": "Harsh freezing night wind over barren dark hills", "lighting": "Stark moonlight & blowing snow outside; glowing deep crimson peat fire inside", "layout": "Low rough-stone miner's hut hunkered on bleak treeless moor; tiny glowing window inside revealing multigenerational family singing around a warm peat hearth.", "fixedProps": ["rough granite walls", "glowing peat fire", "simple wooden benches"], "banned": "No London brick streets here."}, {"id": "LOC-12", "name": "Solitary Lighthouse & Stormy Ship", "staves": [3], "type": "Exterior — Jagged Sea Reef & Open Ocean", "timeWeather": "Roaring winter storm at night, foaming black waves", "lighting": "Piercing rotating white lighthouse beam cutting black storm clouds; dim ship's mast lantern", "layout": "Wave-lashed solitary stone reef lighthouse rising out of black gale-driven Atlantic waves; nearby rolling wooden sailing ship pitching under reefed sails.", "fixedProps": ["stone lighthouse tower", "crashing white sea-spray", "wooden ship deck & lantern"], "banned": "No modern steel vessels or diesel smoke."}, {"id": "LOC-13", "name": "Fred's Festive Drawing Room", "staves": [3], "type": "Interior — Bright Elegant Victorian Parlor", "timeWeather": "Christmas night, glowing cozy sanctuary", "lighting": "Bright sparkling warm golden candlelight & hearth firelight (#ffb75e)", "layout": "Well-proportioned Georgian drawing room with rich wallpaper, roaring marble fireplace, rosewood piano/harp, plush damask sofas, evergreen garlands, space in center for Blindman's Bluff.", "fixedProps": ["marble fireplace", "Victorian harp/piano", "festive mistletoe & holly", "warm carpets"], "banned": "No sparse squalor or cramped cottage beams."}, {"id": "LOC-14", "name": "The Royal Exchange & Merchants' Street", "staves": [4], "type": "Exterior — Foggy Financial Courtyard", "timeWeather": "Dark overcast freezing winter morning", "lighting": "Cold desaturated slate-grey diffused daylight (#5e6873)", "layout": "Imposing dark neoclassical stone porticoes, soot-darkened columns, knots of sober top-hatted Victorian businessmen huddled in cold conversation, flicking gold snuffboxes.", "fixedProps": ["tall stone pillars", "sooty wet flagstones", "iron gates"], "banned": "No bright Christmas garlands or warm holiday smiles."}, {"id": "LOC-15", "name": "Old Joe's Rag-and-Bone Slum Shop", "staves": [4], "type": "Interior — Filthy Dark London Back-Alley Den", "timeWeather": "Deep oppressive foggy night", "lighting": "Low grimy cellar shadow pierced by one smoky red-orange tallow candle & dying brick stove", "layout": "Narrow foul-smelling cellar parlor crammed floor-to-ceiling with heaps of rusted iron, old rags, tarnished pewter, bottles, and bones; grease-stained low wooden table centered under sagging soot-blackened beams.", "fixedProps": ["heaps of scrap iron & old rags", "grease-stained deal table", "smoking small iron stove", "hanging iron scales"], "banned": "No clean tidy antique shop; it must feel claustrophobic, filthy, and shadowy."}, {"id": "LOC-16", "name": "Overgrown Victorian Churchyard", "staves": [4], "type": "Exterior — Bleak Walled Graveyard", "timeWeather": "Cold dead winter twilight, frozen weeds & bare twisted trees", "lighting": "Stark monochromatic indigo-slate dusk (#2d3540) with faint silver haze breaking over iron railings", "layout": "Sunken walled churchyard choked with crooked weathered lichen-covered headstones, dead frozen grass, bare gnarled branches, heavy cast-iron perimeter fence against dark brick city tenements; in the center stands **one neglected flat gravestone engraved 'EBENEZER SCROOGE'**.", "fixedProps": ["weathered crooked gravestones", "bare dead winter trees", "tall iron fence", "neglected flat gravestone ('EBENEZER SCROOGE')"], "banned": "No sunny park lawn, no cheerful bright flowers, no modern polished granite tombs."}]};
+let activeStave = "all";
+const grid = document.getElementById("locGrid");
+const search = document.getElementById("searchInput");
+
+function buildLocPrompt(l) {
+  return `Photorealistic 1843 Victorian London cinema establishing shot, 35mm film grain, centered 1:1 safe composition, EMPTY SET (no characters). LOCATION: ${l.name} (${l.type}). TIME & WEATHER: ${l.timeWeather}. LIGHTING: ${l.lighting}. FIXED SPATIAL LAYOUT: ${l.layout}. HERO PROPS: ${l.fixedProps.join(", ")}. AVOID: ${l.banned}. Zero modern objects, zero text, zero watermark.`;
+}
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+  const filtered = DATA.locations.filter(l => {
+    const matchStave = activeStave === "all" || l.staves.includes(Number(activeStave));
+    return matchStave && (!q || JSON.stringify(l).toLowerCase().includes(q));
+  });
+  grid.innerHTML = filtered.map(l => {
+    const prompt = buildLocPrompt(l);
+    return `<article class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <div>
+          <div class="loc-id">${l.id}</div>
+          <h3>${l.name}</h3>
+          <div class="type">${l.type}</div>
+        </div>
+        <div class="meta-pills">${l.staves.map(s => `<span class="pill stave">S${s}</span>`).join("")}</div>
+      </div>
+      <div><div class="sec-label">Time &amp; Weather</div><p class="sec-text">${l.timeWeather}</p></div>
+      <div><div class="sec-label">Lighting &amp; Color Temperature</div><p class="sec-text">${l.lighting}</p></div>
+      <div><div class="sec-label">Fixed Spatial Layout (Never Flip Walls)</div><p class="sec-text">${l.layout}</p></div>
+      <div><div class="sec-label">Anchored Hero Props</div><div class="meta-pills">${l.fixedProps.map(p => `<span class="pill">${p}</span>`).join("")}</div></div>
+      <div class="ban"><strong>🚫 Banned Mismatches:</strong> ${l.banned}</div>
+      <div class="prompt-box">
+        <button class="btn-copy" onclick="copyText(this, ${JSON.stringify(prompt).replace(/"/g,'&quot;')})">Copy Establishing Prompt</button>
+        <div class="sec-label" style="margin:0">Flow Establishing Shot Prompt</div>
+        <pre>${prompt}</pre>
+      </div>
+    </article>`;
+  }).join("");
+}
+window.copyText = (btn, text) => {
+  navigator.clipboard.writeText(text);
+  const old = btn.textContent; btn.textContent = "Copied ✓";
+  setTimeout(() => btn.textContent = old, 1400);
+};
+search.addEventListener("input", render);
+document.querySelectorAll(".chip").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeStave = btn.dataset.stave;
+    render();
+  });
+});
+render();
+</script>
+</body>
+</html>

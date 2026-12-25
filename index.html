@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>A Christmas Carol (1843) — Word-Sync Karaoke Reader</title>
+<style>
+  :root {
+    --bg: #0c0d11; --panel: #14161c; --border: #252935;
+    --ink: #ebe8e1; --muted: #8f96a8; --accent: #d4a359;
+    --karaoke: #ffd166; --karaoke-bg: rgba(255, 209, 102, 0.22);
+    --crimson: #a83232; --font-pt: 22px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif; overflow: hidden; }
+  /* Top control bar (auto-hidden in fullscreen) */
+  header {
+    height: 54px; background: rgba(16,18,24,0.96); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 0 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    transition: transform .25s ease, opacity .25s ease; z-index: 30; position: relative;
+  }
+  body.fs-mode header { position: fixed; top: 0; left: 0; right: 0; transform: translateY(-100%); opacity: 0; }
+  body.fs-mode.show-hud header { transform: translateY(0); opacity: 1; }
+  .bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  select, button, .nav-link {
+    background: #1d202b; border: 1px solid #303546; color: var(--ink);
+    padding: 6px 10px; border-radius: 8px; font-size: 12.5px; cursor: pointer;
+    text-decoration: none; white-space: nowrap;
+  }
+  button:hover, .nav-link:hover, button.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 600; }
+  .brand { font-weight: 700; font-size: 14px; color: var(--accent); margin-right: 4px; white-space: nowrap; }
+  /* Split Landscape Layout */
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(320px, 50vw) 1fr;
+    height: calc(100vh - 110px);
+    width: 100vw;
+  }
+  body.fs-mode .stage { height: calc(100vh - 54px); }
+  @media (orientation: portrait) and (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; grid-template-rows: 46vw 1fr; }
+  }
+  /* Left 1:1 Image Pane with Pinch/Wheel Zoom (1x-4x) & Pan */
+  .img-pane {
+    position: relative; background: #07080b; border-right: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+    touch-action: none; user-select: none;
+  }
+  .sq-frame {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .sq-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    transform-origin: center center; transition: opacity .35s ease; will-change: transform;
+  }
+  .scene-hud {
+    position: absolute; left: 10px; right: 10px; bottom: 10px;
+    background: linear-gradient(transparent, rgba(0,0,0,.82));
+    padding: 18px 12px 10px; border-radius: 0 0 10px 10px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px; color: #dcdcdc; display: flex; flex-wrap: wrap; gap: 6px;
+    align-items: center; justify-content: space-between; pointer-events: none;
+  }
+  .hud-pill {
+    background: rgba(20,22,28,0.82); border: 1px solid rgba(212,163,89,.4);
+    color: var(--accent); padding: 2px 8px; border-radius: 999px; font-weight: 600;
+  }
+  .zoom-badge {
+    position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,.65);
+    color: #fff; font-family: ui-monospace, monospace; font-size: 11px;
+    padding: 3px 8px; border-radius: 999px; pointer-events: none; opacity: 0; transition: opacity .2s;
+  }
+  .zoom-badge.visible { opacity: 1; }
+  /* Right Independent-Scroll Text Pane */
+  .text-pane {
+    overflow-y: auto; padding: 34px clamp(20px, 4vw, 56px) 120px;
+    scroll-behavior: smooth; background: var(--panel);
+  }
+  .stave-head {
+    color: var(--accent); font-size: 13px; letter-spacing: .16em; text-transform: uppercase;
+    margin: 0 0 4px; font-family: -apple-system, sans-serif;
+  }
+  .stave-title { margin: 0 0 28px; font-size: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--border); padding-bottom: 14px; }
+  .para {
+    font-size: var(--font-pt); line-height: 1.65; margin: 0 0 1.05em; color: #cbc7be;
+  }
+  .sent { border-radius: 6px; padding: 2px 0; transition: background .2s, color .2s; }
+  .sent.active { color: #fffaf0; }
+  .sent.qr-flash { background: rgba(212, 163, 89, 0.25); box-shadow: 0 0 0 4px rgba(212, 163, 89, 0.18); }
+  .ps-tag {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: 0.56em; color: #7e8596; vertical-align: middle;
+    margin-right: 3px; user-select: none; letter-spacing: -.01em;
+  }
+  .jump-input {
+    width: 118px; background: #1d202b; border: 1px solid #303546; color: var(--ink);
+    padding: 5px 8px; border-radius: 8px; font-size: 12px; font-family: ui-monospace, monospace;
+  }
+  .w {
+    cursor: pointer; border-radius: 4px; padding: 0 1px; transition: background .08s, color .08s;
+  }
+  .w:hover { background: rgba(255,255,255,.08); }
+  .w.active {
+    background: var(--karaoke-bg); color: var(--karaoke);
+    box-shadow: 0 2px 0 var(--karaoke);
+  }
+  /* Bottom Audio Dock */
+  footer.audio-dock {
+    height: 56px; background: #101218; border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px; padding: 0 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px;
+    position: relative; z-index: 30;
+  }
+  .seek { flex: 1; accent-color: var(--accent); cursor: pointer; }
+  .time { font-family: ui-monospace, monospace; color: var(--muted); min-width: 96px; text-align: center; }
+  .sync-pill {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px;
+    background: rgba(62,163,116,.16); color: #67d49e; white-space: nowrap;
+  }
+  .sync-pill.est { background: rgba(212,163,89,.16); color: var(--accent); }
+</style>
+</head>
+<body>
+<header id="topBar">
+  <div class="bar-group">
+    <span class="brand">🎄 A Christmas Carol</span>
+    <select id="staveSelect" aria-label="Select Stave">
+      <option value="1">Stave I — Marley's Ghost</option>
+      <option value="2">Stave II — First Spirit</option>
+      <option value="3">Stave III — Second Spirit</option>
+      <option value="4">Stave IV — Last Spirit</option>
+      <option value="5">Stave V — The End of It</option>
+    </select>
+    <button id="fontMinus" title="Smaller text">A−</button>
+    <button id="fontPlus" title="Larger text (up to 70pt)">A+</button>
+    <input class="jump-input" id="jumpInput" placeholder="e.g. P12-S38" title="Jump to Paragraph/Sentence (e.g. P12-S38 or S2-P4-S9)" />
+  </div>
+  <div class="bar-group">
+    <a class="nav-link" href="characters/index.html">Characters (18)</a>
+    <a class="nav-link" href="locations/index.html">Locations (16)</a>
+    <button id="fsBtn">⛶ Landscape Fullscreen</button>
+  </div>
+</header>
+
+<div class="stage">
+  <section class="img-pane" id="imgPane" title="Scroll/pinch to zoom 1x–4x, drag to pan, double-click to reset">
+    <div class="sq-frame">
+      <img id="sceneImg" src="assets/enhanced/bookcover.jpg" alt="Scene illustration" />
+    </div>
+    <div class="zoom-badge" id="zoomBadge">1.0×</div>
+    <div class="scene-hud">
+      <span class="hud-pill" id="hudScene">READY</span>
+      <span class="hud-pill" id="hudLoc">1843 First Edition</span>
+      <span id="hudAngle" style="opacity:.85">Click Play to start LibriVox Dramatic Reading</span>
+    </div>
+  </section>
+
+  <main class="text-pane" id="textPane">
+    <div class="stave-head" id="staveHead">STAVE I</div>
+    <h1 class="stave-title" id="staveTitle">Loading…</h1>
+    <div id="textContent"></div>
+  </main>
+</div>
+
+<footer class="audio-dock">
+  <button id="playBtn" style="min-width:74px;background:var(--crimson);border-color:var(--crimson);color:#fff;font-weight:700">▶ Play</button>
+  <span class="time" id="timeLbl">00:00 / 00:00</span>
+  <input type="range" class="seek" id="seekBar" min="0" max="1000" value="0" />
+  <select id="speedSel" aria-label="Playback speed">
+    <option value="0.75">0.75×</option>
+    <option value="0.9">0.9×</option>
+    <option value="1" selected>1.0×</option>
+    <option value="1.15">1.15×</option>
+    <option value="1.25">1.25×</option>
+    <option value="1.5">1.5×</option>
+  </select>
+  <span class="sync-pill est" id="syncStatus">Proportional Sync</span>
+</footer>
+
+<audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
+
+<script>
+let book = null, audioManifest = null, stave1Scenes = {};
+let currentStave = 1, activeSentId = null, activeWordEl = null;
+let wordNodes = [], wordTimes = [];
+let fontPx = 22;
+
+const PLATE_FALLBACK = {
+  1: "assets/enhanced/01.jpg",
+  2: "assets/enhanced/03.jpg",
+  3: "assets/enhanced/05.jpg",
+  4: "assets/enhanced/07.jpg",
+  5: "assets/enhanced/08.jpg",
+};
+
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const seekBar = document.getElementById("seekBar");
+const timeLbl = document.getElementById("timeLbl");
+const sceneImg = document.getElementById("sceneImg");
+const hudScene = document.getElementById("hudScene");
+const hudLoc = document.getElementById("hudLoc");
+const hudAngle = document.getElementById("hudAngle");
+const textPane = document.getElementById("textPane");
+const textContent = document.getElementById("textContent");
+const syncStatus = document.getElementById("syncStatus");
+
+function fmt(sec) {
+  if (!isFinite(sec)) return "00:00";
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+}
+
+async function init() {
+  const [bRes, aRes] = await Promise.all([
+    fetch("data/book.json"), fetch("data/audio_manifest.json")
+  ]);
+  book = await bRes.json();
+  audioManifest = await aRes.json();
+  try {
+    const sRes = await fetch("flow/stave1/scenes.json");
+    if (sRes.ok) {
+      const sd = await sRes.json();
+      sd.scenes.forEach(sc => stave1Scenes[sc.id] = sc);
+    }
+  } catch (e) {}
+  await loadStave(1);
+  handleQueryJump();
+}
+
+function handleQueryJump() {
+  const params = new URLSearchParams(location.search);
+  const st = Number(params.get("stave"));
+  const p  = Number(params.get("p"));
+  const s  = Number(params.get("s"));
+  const pg = params.get("pg");
+  if (st >= 1 && st <= 5) {
+    loadStave(st).then(() => {
+      if (s > 0) jumpToRef(st, p, s, pg);
+      else if (p > 0) jumpToPara(st, p, pg);
+    });
+  }
+}
+
+function jumpToRef(stave, para, sent, pg) {
+  const target = sent > 0
+    ? textContent.querySelector(`.sent[data-stave-sent="${sent}"]`)
+    : textContent.querySelector(`.sent[data-stave-para="${para}"]`);
+  if (!target) return;
+  target.scrollIntoView({ block: "center", behavior: "smooth" });
+  target.classList.add("qr-flash");
+  setTimeout(() => target.classList.remove("qr-flash"), 2800);
+  const firstWord = target.querySelector(".w");
+  if (firstWord) {
+    const idx = wordNodes.indexOf(firstWord);
+    if (idx >= 0 && wordTimes[idx]) {
+      audio.currentTime = wordTimes[idx].start;
+      updateSync(wordTimes[idx].start);
+    }
+  }
+  if (pg) hudLoc.textContent = `Print p.${pg} · S${stave}-P${para || target.dataset.stavePara}-S${sent || target.dataset.staveSent}`;
+}
+function jumpToPara(stave, para, pg) { jumpToRef(stave, para, 0, pg); }
+
+document.getElementById("jumpInput").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  const raw = e.target.value.trim().toUpperCase();
+  const m = raw.match(/^(?:S(\d+)[-\s]*)?(?:P(\d+))?(?:[-\s]*S(\d+))?$/);
+  if (!m) return;
+  const st = m[1] ? Number(m[1]) : currentStave;
+  const p  = m[2] ? Number(m[2]) : 0;
+  const s  = m[3] ? Number(m[3]) : 0;
+  if (st !== currentStave) {
+    loadStave(st).then(() => jumpToRef(st, p, s));
+  } else {
+    jumpToRef(st, p, s);
+  }
+});
+
+function buildProportionalTimings(words, duration) {
+  // Fallback until exact Whisper alignment JSON is available
+  const lead = 12.0; // LibriVox intro announcement ~12s
+  const usable = Math.max(10, duration - lead - 8);
+  const weights = words.map(el => Math.max(2, el.textContent.replace(/[^a-zA-Z0-9]/g, "").length) + (/[.!?]/.test(el.textContent) ? 5 : /[,;:]/.test(el.textContent) ? 2.5 : 0));
+  const totalW = weights.reduce((a, b) => a + b, 0);
+  let t = lead;
+  return weights.map(w => {
+    const dt = (w / totalW) * usable;
+    const item = { start: t, end: t + dt };
+    t += dt;
+    return item;
+  });
+}
+
+function applyWhisperTimings(whisperWords, domWords) {
+  // Greedy fuzzy sequential alignment of Whisper tokens -> DOM words
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  let wi = 0;
+  const out = new Array(domWords.length);
+  for (let i = 0; i < domWords.length; i++) {
+    const target = norm(domWords[i].textContent);
+    let matched = null;
+    for (let k = wi; k < Math.min(whisperWords.length, wi + 8); k++) {
+      if (norm(whisperWords[k][2]) === target && target.length > 0) {
+        matched = whisperWords[k];
+        wi = k + 1;
+        break;
+      }
+    }
+    if (matched) {
+      out[i] = { start: matched[0], end: matched[1] };
+    } else if (i > 0 && out[i - 1]) {
+      out[i] = { start: out[i - 1].end, end: out[i - 1].end + 0.25 };
+    } else {
+      out[i] = { start: 0, end: 0.3 };
+    }
+  }
+  return out;
+}
+
+async function loadStave(num) {
+  currentStave = Number(num);
+  const st = book.staves.find(s => s.stave === currentStave);
+  document.getElementById("staveHead").textContent = st.heading;
+  document.getElementById("staveTitle").textContent = st.title;
+  document.getElementById("staveSelect").value = String(currentStave);
+
+  const aInfo = audioManifest.staves[String(currentStave)];
+  audio.src = aInfo.url;
+  sceneImg.src = PLATE_FALLBACK[currentStave] || "assets/enhanced/bookcover.jpg";
+
+  // Build clickable word DOM
+  wordNodes = [];
+  let html = "";
+  for (const blk of st.blocks) {
+    if (blk.type !== "paragraph") continue;
+    html += `<p class="para">`;
+    for (const s of blk.sentences) {
+      const pNo = s.stavePara || blk.stavePara || blk.paragraph;
+      const sNo = s.staveSent || s.index;
+      const tag = s.inlineTag || `P${pNo}-S${sNo}`;
+      html += `<span class="sent" data-sid="${s.id}" data-stave-para="${pNo}" data-stave-sent="${sNo}">`;
+      html += `<span class="ps-tag">[${tag}]</span>`;
+      for (const tok of s.text.split(/\s+/)) {
+        if (!tok) continue;
+        html += `<span class="w" data-sid="${s.id}">${tok.replace(/</g,"&lt;")}</span> `;
+      }
+      html += `</span>`;
+    }
+    html += `</p>`;
+  }
+  textContent.innerHTML = html;
+  wordNodes = Array.from(textContent.querySelectorAll(".w"));
+  wordTimes = buildProportionalTimings(wordNodes, aInfo.durationSec);
+  syncStatus.textContent = "Proportional Sync";
+  syncStatus.classList.add("est");
+
+  // Click any word to seek audio straight to it
+  wordNodes.forEach((el, idx) => {
+    el.addEventListener("click", () => {
+      audio.currentTime = wordTimes[idx].start;
+      updateSync(wordTimes[idx].start);
+      if (audio.paused) audio.play().catch(()=>{});
+    });
+  });
+
+  // Upgrade automatically if Whisper word-level JSON exists
+  try {
+    const wRes = await fetch(`data/sync_stave${currentStave}.json`);
+    if (wRes.ok) {
+      const wd = await wRes.json();
+      if (wd.words && wd.words.length > 50) {
+        wordTimes = applyWhisperTimings(wd.words, wordNodes);
+        syncStatus.textContent = "Whisper Word Sync ✓";
+        syncStatus.classList.remove("est");
+      }
+    }
+  } catch (e) {}
+
+  textPane.scrollTop = 0;
+  hudScene.textContent = `STAVE ${currentStave}`;
+  hudLoc.textContent = st.title;
+  hudAngle.textContent = "LibriVox Full-Cast Dramatic Reading";
+}
+
+function trySetSceneImage(sid) {
+  const sc = stave1Scenes[sid];
+  if (sc) {
+    hudScene.textContent = `${sid.toUpperCase()} · #${sc.sentenceIndex}`;
+    hudLoc.textContent = `${sc.locationId} ${sc.locationName}`;
+    hudAngle.textContent = sc.cameraAngle;
+    const probe = new Image();
+    probe.onload = () => { if (activeSentId === sid) sceneImg.src = probe.src; };
+    probe.src = sc.imageFile;
+  } else {
+    hudScene.textContent = sid.toUpperCase();
+  }
+}
+
+function updateSync(t) {
+  if (!wordTimes.length) return;
+  // Binary search active word
+  let lo = 0, hi = wordTimes.length - 1, found = 0;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (wordTimes[mid].start <= t) { found = mid; lo = mid + 1; }
+    else { hi = mid - 1; }
+  }
+  const el = wordNodes[found];
+  if (el !== activeWordEl) {
+    if (activeWordEl) activeWordEl.classList.remove("active");
+    el.classList.add("active");
+    activeWordEl = el;
+    // Keep active word comfortably visible
+    const rect = el.getBoundingClientRect();
+    const pr = textPane.getBoundingClientRect();
+    if (rect.top < pr.top + 80 || rect.bottom > pr.bottom - 100) {
+      el.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+    const sid = el.dataset.sid;
+    if (sid !== activeSentId) {
+      document.querySelectorAll(".sent.active").forEach(n => n.classList.remove("active"));
+      const sp = textContent.querySelector(`.sent[data-sid="${sid}"]`);
+      if (sp) sp.classList.add("active");
+      activeSentId = sid;
+      trySetSceneImage(sid);
+    }
+  }
+}
+
+audio.addEventListener("timeupdate", () => {
+  const dur = audio.duration || audioManifest.staves[String(currentStave)].durationSec;
+  timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+  seekBar.value = Math.round((audio.currentTime / dur) * 1000);
+  updateSync(audio.currentTime);
+});
+audio.addEventListener("play", () => playBtn.textContent = "⏸ Pause");
+audio.addEventListener("pause", () => playBtn.textContent = "▶ Play");
+playBtn.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+seekBar.addEventListener("input", () => {
+  const dur = audio.duration || audioManifest.staves[String(currentStave)].durationSec;
+  audio.currentTime = (seekBar.value / 1000) * dur;
+});
+document.getElementById("speedSel").addEventListener("change", e => audio.playbackRate = Number(e.target.value));
+document.getElementById("staveSelect").addEventListener("change", e => loadStave(e.target.value));
+
+// Font scaling (up to 70pt per landscape-reader-meta)
+function setFont(px) {
+  fontPx = Math.max(14, Math.min(93, px)); // 70pt ~ 93px
+  document.documentElement.style.setProperty("--font-pt", fontPx + "px");
+}
+document.getElementById("fontPlus").addEventListener("click", () => setFont(fontPx + 4));
+document.getElementById("fontMinus").addEventListener("click", () => setFont(fontPx - 4));
+
+// Landscape Fullscreen Mode (auto-hides top bar)
+document.getElementById("fsBtn").addEventListener("click", async () => {
+  if (!document.fullscreenElement) {
+    await document.documentElement.requestFullscreen().catch(()=>{});
+    document.body.classList.add("fs-mode");
+  } else {
+    await document.exitFullscreen().catch(()=>{});
+    document.body.classList.remove("fs-mode", "show-hud");
+  }
+});
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) document.body.classList.remove("fs-mode", "show-hud");
+});
+document.addEventListener("mousemove", e => {
+  if (document.body.classList.contains("fs-mode")) {
+    document.body.classList.toggle("show-hud", e.clientY < 60);
+  }
+});
+
+// Illustration Zoom (1x-4x) & Pan
+let zScale = 1, zTx = 0, zTy = 0, dragging = false, sx = 0, sy = 0;
+const imgPane = document.getElementById("imgPane");
+const zoomBadge = document.getElementById("zoomBadge");
+function applyZoom() {
+  sceneImg.style.transform = `translate(${zTx}px, ${zTy}px) scale(${zScale})`;
+  zoomBadge.textContent = `${zScale.toFixed(1)}×`;
+  zoomBadge.classList.toggle("visible", zScale > 1.01);
+}
+imgPane.addEventListener("wheel", e => {
+  e.preventDefault();
+  zScale = Math.max(1, Math.min(4, zScale + (e.deltaY < 0 ? 0.25 : -0.25)));
+  if (zScale === 1) { zTx = 0; zTy = 0; }
+  applyZoom();
+}, { passive: false });
+imgPane.addEventListener("pointerdown", e => { if (zScale <= 1) return; dragging = true; sx = e.clientX - zTx; sy = e.clientY - zTy; });
+window.addEventListener("pointermove", e => { if (!dragging) return; zTx = e.clientX - sx; zTy = e.clientY - sy; applyZoom(); });
+window.addEventListener("pointerup", () => dragging = false);
+imgPane.addEventListener("dblclick", () => { zScale = 1; zTx = 0; zTy = 0; applyZoom(); });
+
+init();
+</script>
+</body>
+</html>

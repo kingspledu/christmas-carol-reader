@@ -1,0 +1,9 @@
+# Keep repo fast & lightweight (MP3s stream directly from Archive.org LibriVox CDN)
+audio/*.mp3
+refs/
+assets/original/
+assets/wikimedia/
+print/*Master*.pdf
+__pycache__/
+*.pyc
+.DS_Store
