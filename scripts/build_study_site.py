@@ -355,22 +355,30 @@ for st in book["staves"]:
             })
     study_staves.append({"stave": sn, "heading": st["heading"], "title": st["title"], "count": len(items), "items": items})
 
+stats_obj = {
+    "sentences": sum(x["count"] for x in study_staves),
+    "literalQuestions": tot_lit,
+    "descriptionIntentQuestions": tot_desc,
+    "speakerIntentQuestions": tot_sp,
+    "literaryQuestions": tot_inf,
+    "characterNotes": tot_chr,
+}
+
 out_json = os.path.join(PROJ, "data", "study_qa.json")
 json.dump({
     "title": "A Christmas Carol — Sentence-by-Sentence Comprehension, Description Intent, Speaker Intent & Literary Guide (American English)",
-    "stats": {
-        "sentences": sum(x["count"] for x in study_staves),
-        "literalQuestions": tot_lit,
-        "descriptionIntentQuestions": tot_desc,
-        "speakerIntentQuestions": tot_sp,
-        "literaryQuestions": tot_inf,
-        "characterNotes": tot_chr,
-    },
+    "stats": stats_obj,
     "staves": study_staves,
 }, open(out_json, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
+for st_obj in study_staves:
+    sn = st_obj["stave"]
+    sp = os.path.join(PROJ, "data", f"study_s{sn}.json")
+    json.dump(st_obj, open(sp, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"Saved {sp} ({os.path.getsize(sp)//1024} KB)")
+
 print(f"Saved {out_json} ({os.path.getsize(out_json)//1024} KB)")
-print(f"Sentences: {sum(x['count'] for x in study_staves)} | Literal: {tot_lit} | Desc-Intent: {tot_desc} | Speaker-Intent: {tot_sp} | Literary: {tot_inf} | Char Notes: {tot_chr}")
+print(f"Sentences: {stats_obj['sentences']} | Literal: {tot_lit} | Desc-Intent: {tot_desc} | Speaker-Intent: {tot_sp} | Literary: {tot_inf} | Char Notes: {tot_chr}")
 
 STUDY_HTML = r"""<!DOCTYPE html>
 <html lang="en-US">
@@ -489,34 +497,61 @@ STUDY_HTML = r"""<!DOCTYPE html>
   </div>
 </main>
 <script>
-let DATA = null, activeStave = 1, page = 0, showAll = true;
+const STATS = __STATS_JSON__;
+const STAVE_CACHE = {};
+const DATA_VER = "v3";
+let activeStave = 1, page = 0, showAll = true;
 const PER_PAGE = 25;
 
-async function init() {
-  const res = await fetch("../data/study_qa.json");
-  DATA = await res.json();
-  const s = DATA.stats;
+function renderStats() {
+  const s = STATS;
+  const totalQ = (s.literalQuestions||0) + (s.descriptionIntentQuestions||0) + (s.speakerIntentQuestions||0) + (s.literaryQuestions||0);
   document.getElementById("statsRow").innerHTML = `
-    <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences</span>
-    <span class="stat-pill">✔ ${(s.literalQuestions + s.descriptionIntentQuestions + s.speakerIntentQuestions + s.literaryQuestions).toLocaleString()} Q&amp;As (100% Answered)</span>
-    <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Literal Checks</span>
-    <span class="stat-pill">🎨 ${s.descriptionIntentQuestions.toLocaleString()} Description-Intent Qs</span>
-    <span class="stat-pill">🗣️ ${s.speakerIntentQuestions.toLocaleString()} Speaker-Intent Qs</span>
-    <span class="stat-pill">💡 ${s.literaryQuestions.toLocaleString()} Literary Qs</span>
-    <span class="stat-pill">🎭 ${s.characterNotes.toLocaleString()} Character Notes</span>
+    <span class="stat-pill">📖 ${(s.sentences||0).toLocaleString()} Sentences</span>
+    <span class="stat-pill">✔ ${totalQ.toLocaleString()} Q&amp;As (100% Answered)</span>
+    <span class="stat-pill">✅ ${(s.literalQuestions||0).toLocaleString()} Literal Checks</span>
+    <span class="stat-pill">🎨 ${(s.descriptionIntentQuestions||0).toLocaleString()} Description-Intent Qs</span>
+    <span class="stat-pill">🗣️ ${(s.speakerIntentQuestions||0).toLocaleString()} Speaker-Intent Qs</span>
+    <span class="stat-pill">💡 ${(s.literaryQuestions||0).toLocaleString()} Literary Qs</span>
+    <span class="stat-pill">🎭 ${(s.characterNotes||0).toLocaleString()} Character Notes</span>
   `;
-  render();
+}
+
+async function fetchStave(sn) {
+  if (STAVE_CACHE[sn]) return STAVE_CACHE[sn];
+  const res = await fetch(`../data/study_s${sn}.json?${DATA_VER}`, { cache: "default" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const obj = await res.json();
+  STAVE_CACHE[sn] = obj;
+  return obj;
+}
+
+async function loadActiveStave() {
+  const listEl = document.getElementById("list");
+  if (!STAVE_CACHE[activeStave]) {
+    listEl.innerHTML = `<div class="card" style="text-align:center;color:var(--muted)">Loading Stave ${activeStave}…</div>`;
+  }
+  try {
+    await fetchStave(activeStave);
+    render();
+    if (activeStave < 5 && !STAVE_CACHE[activeStave + 1]) {
+      fetchStave(activeStave + 1).catch(() => {});
+    }
+  } catch (err) {
+    listEl.innerHTML = `<div class="card" style="color:#f08a6c">Failed to load Stave ${activeStave} (${err.message}). <button class="toggle-btn" onclick="loadActiveStave()">Retry</button></div>`;
+  }
 }
 
 function getFiltered() {
-  const st = DATA.staves.find(x => x.stave === activeStave);
+  const st = STAVE_CACHE[activeStave];
+  if (!st || !st.items) return [];
   const q = document.getElementById("searchInput").value.trim().toLowerCase();
   if (!q) return st.items;
   return st.items.filter(it =>
     it.tag.toLowerCase().includes(q) ||
     it.inlineTag.toLowerCase().includes(q) ||
     it.text.toLowerCase().includes(q) ||
-    it.characters.some(c => c.name.toLowerCase().includes(q))
+    (it.characters || []).some(c => c.name.toLowerCase().includes(q))
   );
 }
 
@@ -536,7 +571,7 @@ function qaBlock(arr, icon, ansLabel) {
 }
 
 function render() {
-  if (!DATA) return;
+  if (!STAVE_CACHE[activeStave]) return;
   const items = getFiltered();
   const maxPage = Math.max(0, Math.ceil(items.length / PER_PAGE) - 1);
   if (page > maxPage) page = maxPage;
@@ -547,7 +582,7 @@ function render() {
 
   document.getElementById("list").innerHTML = slice.map(it => {
     const readerUrl = `../index.html?stave=${activeStave}&p=${it.p}&s=${it.s}`;
-    const chrHtml = it.characters.length ? `
+    const chrHtml = (it.characters || []).length ? `
       <div class="sec-title chr">🎭 Characters &amp; Allusions in This Sentence</div>
       ${it.characters.map(c => `<div class="char-box"><strong>${c.name}:</strong> ${c.note}</div>`).join("")}` : "";
     return `<article class="card">
@@ -575,7 +610,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.classList.add("active");
     activeStave = Number(btn.dataset.stave);
     page = 0;
-    render();
+    loadActiveStave();
   });
 });
 document.getElementById("searchInput").addEventListener("input", () => { page = 0; render(); });
@@ -590,12 +625,14 @@ document.getElementById("prevBtn").onclick = prev;
 document.getElementById("prevBtn2").onclick = prev;
 document.getElementById("nextBtn").onclick = next;
 document.getElementById("nextBtn2").onclick = next;
-init();
+renderStats();
+loadActiveStave();
 </script>
 </body>
 </html>
 """
 
+STUDY_HTML = STUDY_HTML.replace("__STATS_JSON__", json.dumps(stats_obj))
 with open(os.path.join(STUDY_DIR, "index.html"), "w", encoding="utf-8") as f:
     f.write(STUDY_HTML)
 print("Updated study/index.html:", len(STUDY_HTML)//1024, "KB")
