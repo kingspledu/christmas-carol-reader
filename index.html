@@ -220,7 +220,8 @@
 </div>
 
 <footer class="audio-dock">
-  <button id="playBtn" style="min-width:74px;background:var(--crimson);border-color:var(--crimson);color:#fff;font-weight:700">▶ Play</button>
+  <button id="playBtn" style="min-width:86px;background:var(--crimson);border-color:var(--crimson);color:#fff;font-weight:700" title="Play / Pause (Space)">▶ Play</button>
+  <button id="stopBtn" style="min-width:74px;background:#262a36;border-color:#444b5e;color:#f2efe9;font-weight:700" title="Stop playback and reset (S or Esc)">⏹ Stop</button>
   <span class="time" id="timeLbl">00:00 / 00:00</span>
   <input type="range" class="seek" id="seekBar" min="0" max="1000" value="0" />
   <select id="speedSel" aria-label="Playback speed">
@@ -252,7 +253,10 @@
         Card Size: <strong id="vcScaleLbl">1.5×</strong>
         <input type="range" id="vcScale" min="1" max="8" step="0.5" value="1.5" style="width:110px;accent-color:#b4841a" />
       </label>
-      <button class="vc-btn" id="vcListen">▶ Listen from here</button>
+      <div style="display:flex;gap:8px">
+        <button class="vc-btn" id="vcPause" style="background:#7a1f1f">⏸ Pause</button>
+        <button class="vc-btn" id="vcListen">▶ Listen from here</button>
+      </div>
     </div>
   </div>
 </div>
@@ -273,6 +277,7 @@ const PLATE_FALLBACK = {
 
 const audio = document.getElementById("audio");
 const playBtn = document.getElementById("playBtn");
+const stopBtn = document.getElementById("stopBtn");
 const seekBar = document.getElementById("seekBar");
 const timeLbl = document.getElementById("timeLbl");
 const sceneImg = document.getElementById("sceneImg");
@@ -601,7 +606,22 @@ audio.addEventListener("pause", () => {
   playBtn.textContent = "▶ Play";
   cancelAnimationFrame(rafId);
 });
+function stopAudio() {
+  audio.pause();
+  cancelAnimationFrame(rafId);
+  audio.currentTime = storyStartSec || 0;
+  playBtn.textContent = "▶ Play";
+  if (activeWordEl) { activeWordEl.classList.remove("active"); activeWordEl = null; }
+  document.querySelectorAll(".sent.active").forEach(n => n.classList.remove("active"));
+  activeSentId = null;
+  const dur = audio.duration || (audioManifest && audioManifest.staves[String(currentStave)].durationSec) || 0;
+  timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
+  seekBar.value = dur ? Math.round((audio.currentTime / dur) * 1000) : 0;
+}
+
 playBtn.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
+stopBtn.addEventListener("click", stopAudio);
+document.getElementById("vcPause").addEventListener("click", () => { audio.pause(); });
 seekBar.addEventListener("input", () => {
   const dur = audio.duration || audioManifest.staves[String(currentStave)].durationSec;
   audio.currentTime = (seekBar.value / 1000) * dur;
@@ -670,7 +690,22 @@ function openWordCard(entry, wordIdx) {
 function closeWordCard() { vocabBackdrop.classList.remove("open"); }
 vocabBackdrop.addEventListener("click", closeWordCard);
 document.getElementById("vcClose").addEventListener("click", closeWordCard);
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeWordCard(); });
+document.addEventListener("keydown", e => {
+  const tag = (e.target && e.target.tagName) || "";
+  if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+  if (e.key === "Escape") {
+    if (vocabBackdrop.classList.contains("open")) {
+      closeWordCard();
+    } else if (!audio.paused) {
+      stopAudio();
+    }
+  } else if (e.code === "Space") {
+    e.preventDefault();
+    audio.paused ? audio.play().catch(()=>{}) : audio.pause();
+  } else if (e.key === "s" || e.key === "S") {
+    stopAudio();
+  }
+});
 document.getElementById("vcScale").addEventListener("input", e => {
   const v = e.target.value;
   document.documentElement.style.setProperty("--vocab-scale", v);
