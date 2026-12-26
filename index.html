@@ -9,7 +9,7 @@
     --bg: #0c0d11; --panel: #14161c; --border: #252935;
     --ink: #ebe8e1; --muted: #8f96a8; --accent: #d4a359;
     --karaoke: #ffd166; --karaoke-bg: rgba(255, 209, 102, 0.22);
-    --crimson: #a83232; --font-pt: 22px;
+    --crimson: #a83232; --font-pt: 22px; --vocab-scale: 1;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
@@ -107,6 +107,59 @@
     background: var(--karaoke-bg); color: var(--karaoke);
     box-shadow: 0 2px 0 var(--karaoke);
   }
+  .w.vocab-hit {
+    border-bottom: 1.5px dotted rgba(212, 163, 89, 0.72);
+    color: #f6e7c8;
+  }
+  .w.vocab-hit:hover { background: rgba(212, 163, 89, 0.18); }
+  /* Reference-spec Floating Word Card (supports up to 8x --vocab-scale!) */
+  .vocab-backdrop {
+    position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px); z-index: 90; display: none;
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .vocab-backdrop.open { display: flex; }
+  .vocab-card {
+    background: #fcf9f2; color: #211d17; border: 1px solid #d9cfb8;
+    border-radius: 18px; box-shadow: 0 22px 60px rgba(0,0,0,.55);
+    padding: calc(18px + 4px * var(--vocab-scale));
+    max-width: min(94vw, calc(340px + 120px * var(--vocab-scale)));
+    max-height: 90vh; overflow-y: auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+  }
+  .vc-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .vc-badge {
+    font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    background: #b4841a; color: #fff; padding: 3px 9px; border-radius: 999px;
+  }
+  .vc-word {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: calc(22px + 10px * var(--vocab-scale)); font-weight: 700;
+    color: #1c1814; line-height: 1.2; margin: 4px 0 6px;
+  }
+  .vc-pron {
+    font-family: ui-monospace, "SF Mono", Consolas, monospace;
+    font-size: calc(13px + 4px * var(--vocab-scale)); color: #8c5a14;
+    background: #efe7d6; display: inline-block; padding: 3px 10px;
+    border-radius: 8px; margin-bottom: 10px; font-weight: 600;
+  }
+  .vc-ko {
+    font-size: calc(16px + 6px * var(--vocab-scale)); font-weight: 700;
+    color: #7a1f1f; margin: 4px 0 8px; line-height: 1.35;
+  }
+  .vc-def {
+    font-size: calc(14px + 4px * var(--vocab-scale)); color: #3a342c;
+    line-height: 1.5; margin: 0 0 14px;
+  }
+  .vc-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding-top: 10px; border-top: 1px solid #e2d8c5; font-size: 12px; color: #665f54;
+  }
+  .vc-btn {
+    background: #211d17; color: #fcf9f2; border: none; padding: 6px 12px;
+    border-radius: 8px; font-size: 12.5px; cursor: pointer; font-weight: 600;
+  }
+  .vc-btn:hover { background: #b4841a; color: #fff; }
   /* Bottom Audio Dock */
   footer.audio-dock {
     height: 56px; background: #101218; border-top: 1px solid var(--border);
@@ -141,6 +194,7 @@
   <div class="bar-group">
     <a class="nav-link" href="characters/index.html">Characters (26)</a>
     <a class="nav-link" href="locations/index.html">Locations (20)</a>
+    <a class="nav-link" href="study/index.html">Study Q&amp;A (1,753)</a>
     <button id="fsBtn">⛶ Landscape Fullscreen</button>
   </div>
 </header>
@@ -182,8 +236,29 @@
 
 <audio id="audio" preload="metadata" crossorigin="anonymous"></audio>
 
+<!-- Floating Word Card (Rule 06: Click-Only, up to 8x --vocab-scale!) -->
+<div class="vocab-backdrop" id="vocabBackdrop" role="dialog" aria-modal="true" aria-label="Word Card">
+  <div class="vocab-card" onclick="event.stopPropagation()">
+    <div class="vc-top">
+      <span class="vc-badge" id="vcBadge">WORD</span>
+      <button class="vc-btn" id="vcClose" style="background:#ddd4c2;color:#211d17">✕ Close</button>
+    </div>
+    <div class="vc-word" id="vcWord"></div>
+    <div class="vc-pron" id="vcPron"></div>
+    <div class="vc-ko" id="vcKo"></div>
+    <p class="vc-def" id="vcDef"></p>
+    <div class="vc-controls">
+      <label style="display:flex;align-items:center;gap:6px">
+        Card Size: <strong id="vcScaleLbl">1.5×</strong>
+        <input type="range" id="vcScale" min="1" max="8" step="0.5" value="1.5" style="width:110px;accent-color:#b4841a" />
+      </label>
+      <button class="vc-btn" id="vcListen">▶ Listen from here</button>
+    </div>
+  </div>
+</div>
+
 <script>
-let book = null, audioManifest = null, stave1Scenes = {};
+let book = null, audioManifest = null, stave1Scenes = {}, vocabEntries = [], vocabWordIdx = -1;
 let currentStave = 1, activeSentId = null, activeWordEl = null;
 let wordNodes = [], wordTimes = [], storyStartSec = 0;
 let fontPx = 22, rafId = null;
@@ -215,11 +290,19 @@ function fmt(sec) {
 }
 
 async function init() {
-  const [bRes, aRes] = await Promise.all([
-    fetch("data/book.json"), fetch("data/audio_manifest.json")
+  const [bRes, aRes, vRes] = await Promise.all([
+    fetch("data/book.json"), fetch("data/audio_manifest.json"), fetch("data/vocab.json").catch(() => null)
   ]);
   book = await bRes.json();
   audioManifest = await aRes.json();
+  if (vRes && vRes.ok) {
+    const vd = await vRes.json();
+    vocabEntries = vd.entries || [];
+  }
+  const savedScale = localStorage.getItem("cc_vocab_scale") || "1.5";
+  document.documentElement.style.setProperty("--vocab-scale", savedScale);
+  document.getElementById("vcScale").value = savedScale;
+  document.getElementById("vcScaleLbl").textContent = savedScale + "×";
   try {
     const sRes = await fetch("flow/stave1/scenes.json");
     if (sRes.ok) {
@@ -358,9 +441,54 @@ async function loadStave(num) {
   syncStatus.textContent = "Proportional Sync";
   syncStatus.classList.add("est");
 
-  // Click any word to seek audio straight to it
+  // Tag Grade 3+ chunks (longest-first!) and words cleanly onto rendered .w spans
+  if (vocabEntries.length) {
+    const normW = s => s.toLowerCase().replace(/^[^a-z0-9']+|[^a-z0-9']+$/g, "");
+    const singleMap = new Map();
+    const chunkList = [];
+    vocabEntries.forEach((e, idx) => {
+      const parts = e.key.toLowerCase().split(/\s+/).map(normW).filter(Boolean);
+      if (parts.length > 1) chunkList.push({ idx, parts });
+      else if (parts.length === 1 && !singleMap.has(parts[0])) singleMap.set(parts[0], idx);
+    });
+    const norms = wordNodes.map(el => normW(el.textContent));
+    // 1. Multi-word chunks first
+    for (let i = 0; i < norms.length; i++) {
+      if (wordNodes[i].dataset.vidx !== undefined) continue;
+      for (const ch of chunkList) {
+        if (i + ch.parts.length <= norms.length) {
+          let ok = true;
+          for (let k = 0; k < ch.parts.length; k++) {
+            if (norms[i + k] !== ch.parts[k]) { ok = false; break; }
+          }
+          if (ok) {
+            for (let k = 0; k < ch.parts.length; k++) {
+              wordNodes[i + k].dataset.vidx = String(ch.idx);
+              wordNodes[i + k].classList.add("vocab-hit");
+            }
+            break;
+          }
+        }
+      }
+    }
+    // 2. Single Grade 3+ words
+    for (let i = 0; i < norms.length; i++) {
+      if (wordNodes[i].dataset.vidx !== undefined) continue;
+      const hit = singleMap.get(norms[i]);
+      if (hit !== undefined) {
+        wordNodes[i].dataset.vidx = String(hit);
+        wordNodes[i].classList.add("vocab-hit");
+      }
+    }
+  }
+
+  // Click vocab word/chunk -> open Word Card (with Listen button); click plain word -> seek audio!
   wordNodes.forEach((el, idx) => {
     el.addEventListener("click", () => {
+      if (el.dataset.vidx !== undefined) {
+        openWordCard(vocabEntries[Number(el.dataset.vidx)], idx);
+        return;
+      }
       audio.currentTime = wordTimes[idx].start;
       updateSync(wordTimes[idx].start);
       if (audio.paused) audio.play().catch(()=>{});
@@ -527,6 +655,36 @@ imgPane.addEventListener("pointerdown", e => { if (zScale <= 1) return; dragging
 window.addEventListener("pointermove", e => { if (!dragging) return; zTx = e.clientX - sx; zTy = e.clientY - sy; applyZoom(); });
 window.addEventListener("pointerup", () => dragging = false);
 imgPane.addEventListener("dblclick", () => { zScale = 1; zTx = 0; zTy = 0; applyZoom(); });
+
+// Floating Word Card controls (up to 8x --vocab-scale!)
+const vocabBackdrop = document.getElementById("vocabBackdrop");
+function openWordCard(entry, wordIdx) {
+  vocabWordIdx = wordIdx;
+  document.getElementById("vcBadge").textContent = entry.isChunk ? "CHUNK / PHRASE" : "WORD";
+  document.getElementById("vcWord").textContent = entry.key;
+  document.getElementById("vcPron").textContent = entry.pron;
+  document.getElementById("vcKo").textContent = entry.ko;
+  document.getElementById("vcDef").textContent = entry.def;
+  vocabBackdrop.classList.add("open");
+}
+function closeWordCard() { vocabBackdrop.classList.remove("open"); }
+vocabBackdrop.addEventListener("click", closeWordCard);
+document.getElementById("vcClose").addEventListener("click", closeWordCard);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeWordCard(); });
+document.getElementById("vcScale").addEventListener("input", e => {
+  const v = e.target.value;
+  document.documentElement.style.setProperty("--vocab-scale", v);
+  document.getElementById("vcScaleLbl").textContent = v + "×";
+  localStorage.setItem("cc_vocab_scale", v);
+});
+document.getElementById("vcListen").addEventListener("click", () => {
+  closeWordCard();
+  if (vocabWordIdx >= 0 && wordTimes[vocabWordIdx]) {
+    audio.currentTime = wordTimes[vocabWordIdx].start;
+    updateSync(wordTimes[vocabWordIdx].start);
+    if (audio.paused) audio.play().catch(()=>{});
+  }
+});
 
 init();
 </script>

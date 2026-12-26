@@ -1,0 +1,1761 @@
+{
+  "meta": {
+    "level": "Above Grade 3 Elementary (Chunk-First)",
+    "pronunciationFormat": "American English stressed CAPS + lowercase + hyphens",
+    "totalEntries": 250,
+    "chunks": 83,
+    "words": 167
+  },
+  "entries": [
+    {
+      "key": "solemnised it with an undoubted bargain",
+      "isChunk": true,
+      "pron": "SAHL-uhm-nyzd it with an uhn-DOW-tid BAR-gin",
+      "ko": "확실한 이득 거래로 장례를 기렸다 (풍자)",
+      "def": "Marked the funeral ironically by making a profitable business deal that very day."
+    },
+    {
+      "key": "tight-fisted hand at the grindstone",
+      "isChunk": true,
+      "pron": "TYT-FIS-tid HAND at thuh GRYND-stohn",
+      "ko": "지독하게 인색하고 남을 혹사시키는 자",
+      "def": "An extremely stingy, harsh person who works others mercilessly."
+    },
+    {
+      "key": "long ends of his white comforter",
+      "isChunk": true,
+      "pron": "LAWNG ENDZ uv hiz WHYT KUM-fer-ter",
+      "ko": "긴 흰 목도리 자락",
+      "def": "The dangling ends of Bob Cratchit's long knit winter scarf."
+    },
+    {
+      "key": "beguiled the rest of the evening",
+      "isChunk": true,
+      "pron": "bih-GYLD thuh REST uv thee EEV-ning",
+      "ko": "남은 저녁 시간을 달래며 보냈다",
+      "def": "Passed the remaining evening hours quietly to avoid boredom."
+    },
+    {
+      "key": "decrease the surplus population",
+      "isChunk": true,
+      "pron": "dee-KREES thuh SER-pluhs pahp-yuh-LAY-shuhn",
+      "ko": "잉여 인구를 줄이다 (냉혹한 맬서스적 표현)",
+      "def": "Scrooge's cruel remark suggesting the poor dying would reduce overcrowding."
+    },
+    {
+      "key": "link by link, and yard by yard",
+      "isChunk": true,
+      "pron": "LINK by LINK and YARD by YARD",
+      "ko": "고리 하나하나, 한 야드씩 차곡차곡",
+      "def": "Built up gradually, step by step, through every selfish act."
+    },
+    {
+      "key": "Ghost of Christmas Yet to Come",
+      "isChunk": true,
+      "pron": "GOHST uv KRIS-muhs YET too KUM",
+      "ko": "미래의 크리스마스 유령",
+      "def": "The silent third Spirit, revealing the grim future if Scrooge does not change."
+    },
+    {
+      "key": "bad lobster in a dark cellar",
+      "isChunk": true,
+      "pron": "BAD LAHB-ster in uh DARK SEL-er",
+      "ko": "어두운 지하실의 상한 바닷가재 (으스스한 인광)",
+      "def": "A creepy comparison to the faint eerie glow of spoiling seafood in the dark."
+    },
+    {
+      "key": "incessant torture of remorse",
+      "isChunk": true,
+      "pron": "in-SES-uhnt TOR-cher uv rih-MORS",
+      "ko": "끊임없는 후회의 고통",
+      "def": "Unending emotional agony caused by regretting past wrongs."
+    },
+    {
+      "key": "boiled with his own pudding",
+      "isChunk": true,
+      "pron": "BOYLD with hiz OHN POOD-ing",
+      "ko": "자기 푸딩과 함께 삶겨 버려야 할",
+      "def": "Scrooge's darkly comic exaggeration wishing punishment on Christmas lovers."
+    },
+    {
+      "key": "more of gravy than of grave",
+      "isChunk": true,
+      "pron": "MOR uv GRAY-vee than uv GRAYV",
+      "ko": "무덤(유령)이라기보단 그레이비 소스(소화불량) 탓이지",
+      "def": "Scrooge's famous pun claiming Marley's ghost is just an upset stomach."
+    },
+    {
+      "key": "secret, and self-contained",
+      "isChunk": true,
+      "pron": "SEE-krit and SELF-kuhn-TAYND",
+      "ko": "비밀스럽고 자기만의 세계에 갇힌",
+      "def": "Closed off emotionally and keeping completely to oneself."
+    },
+    {
+      "key": "in the twinkling of an eye",
+      "isChunk": true,
+      "pron": "in thuh TWINK-ling uv an Y",
+      "ko": "눈 깜짝할 사이에",
+      "def": "Instantly; in a split second."
+    },
+    {
+      "key": "Ghost of Christmas Present",
+      "isChunk": true,
+      "pron": "GOHST uv KRIS-muhs PREZ-uhnt",
+      "ko": "현재의 크리스마스 유령",
+      "def": "The second Spirit, showing how people celebrate Christmas right now."
+    },
+    {
+      "key": "Total Abstinence Principle",
+      "isChunk": true,
+      "pron": "TOH-tuhl AB-stih-nuhns PRIN-suh-puhl",
+      "ko": "완전 금주/단절 원칙 (유머러스한 표현)",
+      "def": "Dickens' playful joke meaning Scrooge never had any more dealings with Spirits."
+    },
+    {
+      "key": "out upon Merry Christmas",
+      "isChunk": true,
+      "pron": "OWT uh-PAHN MAIR-ee KRIS-muhs",
+      "ko": "메리 크리스마스 따위 집어치워라",
+      "def": "An angry Victorian phrase rejecting and cursing 'Merry Christmas.'"
+    },
+    {
+      "key": "double-locked himself in",
+      "isChunk": true,
+      "pron": "DUB-uhl-LAHKT him-SELF in",
+      "ko": "문을 이중으로 잠그고 들어갔다",
+      "def": "Turned the lock twice from the inside for extra security."
+    },
+    {
+      "key": "wisdom of our ancestors",
+      "isChunk": true,
+      "pron": "WIZ-duhm uv owr AN-ses-terz",
+      "ko": "조상들의 지혜",
+      "def": "Traditional sayings and knowledge passed down from earlier generations."
+    },
+    {
+      "key": "cut up by the sad event",
+      "isChunk": true,
+      "pron": "KUT up by thuh SAD ih-VENT",
+      "ko": "슬픈 일로 크게 상심한",
+      "def": "Deeply saddened or emotionally devastated by a tragic event."
+    },
+    {
+      "key": "hard and sharp as flint",
+      "isChunk": true,
+      "pron": "HARD and SHARP az FLINT",
+      "ko": "부싯돌처럼 냉혹하고 날카로운",
+      "def": "Cold, unfeeling, and impossible to soften."
+    },
+    {
+      "key": "nipped his pointed nose",
+      "isChunk": true,
+      "pron": "NIPT hiz POYN-tid NOHZ",
+      "ko": "그의 뾰족한 코를 얼어붙게 꼬집었다",
+      "def": "Pinched and reddened his sharp nose with freezing cold."
+    },
+    {
+      "key": "mankind was my business",
+      "isChunk": true,
+      "pron": "MAN-kynd wuz my BIZ-niss",
+      "ko": "인류애가 바로 내 진짜 사업(본분)이었어야 했다",
+      "def": "Marley's remorseful realization that caring for fellow humans mattered most."
+    },
+    {
+      "key": "Ghost of Christmas Past",
+      "isChunk": true,
+      "pron": "GOHST uv KRIS-muhs PAST",
+      "ko": "과거의 크리스마스 유령",
+      "def": "The first of the three Spirits, showing Scrooge his earlier memories."
+    },
+    {
+      "key": "God bless us, every one",
+      "isChunk": true,
+      "pron": "GAHD BLES us EV-ree WUN",
+      "ko": "하나님께서 우리 모두에게 복을 주시기를",
+      "def": "Tiny Tim's famous heartfelt Christmas blessing for all humanity."
+    },
+    {
+      "key": "as merry as a schoolboy",
+      "isChunk": true,
+      "pron": "az MAIR-ee az uh SKOOL-boy",
+      "ko": "방학 맞은 소년처럼 신이 난",
+      "def": "Bursting with playful, carefree excitement."
+    },
+    {
+      "key": "register of his burial",
+      "isChunk": true,
+      "pron": "REJ-ih-ster uv hiz BAIR-ee-uhl",
+      "ko": "그의 매장 기록부",
+      "def": "The official church or town record confirming a person's funeral and burial."
+    },
+    {
+      "key": "as dead as a door-nail",
+      "isChunk": true,
+      "pron": "az DED az uh DOR-nayl",
+      "ko": "완전히 죽은, 꼼짝없이 숨진",
+      "def": "Completely and unmistakably dead (an old English idiom)."
+    },
+    {
+      "key": "sole residuary legatee",
+      "isChunk": true,
+      "pron": "SOHL reh-ZIJ-oo-air-ee leg-uh-TEE",
+      "ko": "단독 잔여 재산 상속인",
+      "def": "The sole person who inherits everything left over after debts are paid."
+    },
+    {
+      "key": "answered to both names",
+      "isChunk": true,
+      "pron": "AN-serd too BOHTH NAYMZ",
+      "ko": "두 이름 어느 쪽으로 불러도 대답했다",
+      "def": "Responded whether people called him Scrooge or Marley."
+    },
+    {
+      "key": "solitary as an oyster",
+      "isChunk": true,
+      "pron": "SAHL-ih-tair-ee az an OY-ster",
+      "ko": "굴처럼 철저히 고립된",
+      "def": "Completely isolated and tightly shut away from other people."
+    },
+    {
+      "key": "as light as a feather",
+      "isChunk": true,
+      "pron": "az LYT az uh FETH-er",
+      "ko": "깃털처럼 가벼운 (마음이 홀가분한)",
+      "def": "Feeling completely joyful, relieved, and free of guilt."
+    },
+    {
+      "key": "as happy as an angel",
+      "isChunk": true,
+      "pron": "az HAP-ee az an AYN-juhl",
+      "ko": "천사처럼 행복한",
+      "def": "Overflowing with pure, radiant happiness."
+    },
+    {
+      "key": "cut him to the quick",
+      "isChunk": true,
+      "pron": "KUT him too thuh KWIK",
+      "ko": "그의 정곡을 찔러 깊이 상처 주다",
+      "def": "Hurt his feelings deeply to the very core."
+    },
+    {
+      "key": "dead as a door-nail",
+      "isChunk": true,
+      "pron": "DED az uh DOR-nayl",
+      "ko": "완전히 죽은",
+      "def": "Completely and unmistakably dead."
+    },
+    {
+      "key": "all the same to him",
+      "isChunk": true,
+      "pron": "AWL thuh SAYM too HIM",
+      "ko": "그에게는 다 마찬가지였다",
+      "def": "Made no difference to him whatsoever."
+    },
+    {
+      "key": "pick a man's pocket",
+      "isChunk": true,
+      "pron": "PIK uh MANZ PAHK-it",
+      "ko": "남의 주머니를 털다 (돈을 뜯어가다)",
+      "def": "To unfairly take money from someone."
+    },
+    {
+      "key": "of my own free will",
+      "isChunk": true,
+      "pron": "uv my OHN FREE WIL",
+      "ko": "나 자신의 자유 의지로",
+      "def": "Chosen voluntarily without anyone forcing it."
+    },
+    {
+      "key": "for the life of him",
+      "isChunk": true,
+      "pron": "for thuh LYF uv HIM",
+      "ko": "아무리 애를 써도, 죽었다 깨어나도",
+      "def": "No matter how hard he tried."
+    },
+    {
+      "key": "sole administrator",
+      "isChunk": true,
+      "pron": "SOHL ad-MIN-ih-stray-ter",
+      "ko": "단독 유산 관리인",
+      "def": "The only person legally appointed to manage a deceased person's estate."
+    },
+    {
+      "key": "common necessaries",
+      "isChunk": true,
+      "pron": "KAH-muhn NES-uh-sair-eez",
+      "ko": "기본 생필품 (음식·난방 등)",
+      "def": "Basic everyday necessities such as food, warm clothes, and coal."
+    },
+    {
+      "key": "Ignorance and Want",
+      "isChunk": true,
+      "pron": "IG-ner-uhns and WAHNT",
+      "ko": "무지(Ignorance)와 궁핍(Want)",
+      "def": "Two wretched allegorical children symbolizing society's neglect of education and poverty."
+    },
+    {
+      "key": "set his heart upon",
+      "isChunk": true,
+      "pron": "SET hiz HART uh-PAHN",
+      "ko": "〜에 마음을 굳게 두다",
+      "def": "Strongly desired or was determined to have something."
+    },
+    {
+      "key": "no doubt whatever",
+      "isChunk": true,
+      "pron": "noh DOWT whut-EV-er",
+      "ko": "추호의 의심도 없이",
+      "def": "With absolutely zero doubt; completely certain."
+    },
+    {
+      "key": "good upon 'Change",
+      "isChunk": true,
+      "pron": "GOOD uh-PAHN CHAYNJ",
+      "ko": "증권거래소(금융계)에서 신용이 확실한",
+      "def": "Trusted and respected financially at the London Royal Exchange."
+    },
+    {
+      "key": "melancholy tavern",
+      "isChunk": true,
+      "pron": "MEL-uhn-kahl-ee TAV-ern",
+      "ko": "쓸쓸하고 침울한 선술집",
+      "def": "A gloomy, quiet inn or chop-house where Scrooge ate alone."
+    },
+    {
+      "key": "locomotive hearse",
+      "isChunk": true,
+      "pron": "loh-kuh-MOH-tiv HERS",
+      "ko": "기관차처럼 거대한 영구차",
+      "def": "A huge funeral carriage — illustrating how wide and dark Scrooge's staircase was."
+    },
+    {
+      "key": "twice-turned gown",
+      "isChunk": true,
+      "pron": "TWYS-TERND GOWN",
+      "ko": "두 번이나 뒤집어 고쳐 입은 낡은 드레스",
+      "def": "A worn dress taken apart and resewn inside-out twice to save money."
+    },
+    {
+      "key": "unhallowed hands",
+      "isChunk": true,
+      "pron": "uhn-HAL-ohd HANDZ",
+      "ko": "불경한 손, 함부로 건드리는 손",
+      "def": "Disrespectful or irreverent hands that dare to alter something sacred."
+    },
+    {
+      "key": "blind men's dogs",
+      "isChunk": true,
+      "pron": "BLYND menz DAWGZ",
+      "ko": "시각장애인의 안내견들",
+      "def": "Guide dogs leading blind beggars through the London streets."
+    },
+    {
+      "key": "tug their owners",
+      "isChunk": true,
+      "pron": "TUG thair OH-nerz",
+      "ko": "주인을 끌어당기다",
+      "def": "Pull urgently on their owners' leashes to steer them away."
+    },
+    {
+      "key": "portly gentlemen",
+      "isChunk": true,
+      "pron": "PORT-lee JEN-tuhl-men",
+      "ko": "풍채 좋고 점잖은 신사들",
+      "def": "Dignified, stout, prosperous-looking Victorian men."
+    },
+    {
+      "key": "Union workhouses",
+      "isChunk": true,
+      "pron": "YOON-yuhn WERK-how-ziz",
+      "ko": "빈민 구제 작업장 (가혹한 수용소)",
+      "def": "Harsh 19th-century institutions where the poor were forced to labor for shelter."
+    },
+    {
+      "key": "for his own part",
+      "isChunk": true,
+      "pron": "for hiz OHN PART",
+      "ko": "그 자신으로서는",
+      "def": "As far as he personally was concerned."
+    },
+    {
+      "key": "put his hand to",
+      "isChunk": true,
+      "pron": "POOT hiz HAND too",
+      "ko": "서명하다, 착수하다",
+      "def": "To sign one's name to a document or take charge of a business deal."
+    },
+    {
+      "key": "man of business",
+      "isChunk": true,
+      "pron": "MAN uv BIZ-niss",
+      "ko": "철저한 사업가, 냉철한 실무가",
+      "def": "Someone focused strictly on money, deals, and profit."
+    },
+    {
+      "key": "iced his office",
+      "isChunk": true,
+      "pron": "YST hiz AW-fis",
+      "ko": "자기 사무실을 얼음장처럼 차갑게 만들었다",
+      "def": "Filled his workplace with an icy, unfriendly atmosphere."
+    },
+    {
+      "key": "blindman's-buff",
+      "isChunk": false,
+      "pron": "BLYND-manz-BUF",
+      "ko": "눈 가리고 술래잡기",
+      "def": "A traditional parlor game where a blindfolded player tries to tag others."
+    },
+    {
+      "key": "counting-house",
+      "isChunk": true,
+      "pron": "KOWN-ting-hows",
+      "ko": "금융 사무실, 회계소",
+      "def": "A Victorian business office where accounts, loans, and money are managed."
+    },
+    {
+      "key": "stake of holly",
+      "isChunk": true,
+      "pron": "STAYK uv HAHL-ee",
+      "ko": "호랑가시나무 말뚝",
+      "def": "A sharp wooden stake made of holly (joking like a vampire legend)."
+    },
+    {
+      "key": "keep Christmas",
+      "isChunk": true,
+      "pron": "KEEP KRIS-muhs",
+      "ko": "크리스마스를 지키다/기념하다",
+      "def": "To celebrate and honor the spirit of Christmas."
+    },
+    {
+      "key": "good afternoon",
+      "isChunk": true,
+      "pron": "GOOD af-ter-NOON",
+      "ko": "안녕히 가시오 (대화를 끊는 작별 인사)",
+      "def": "Used sharply by Scrooge to dismiss visitors and end a conversation."
+    },
+    {
+      "key": "forged in life",
+      "isChunk": true,
+      "pron": "FORJD in LYF",
+      "ko": "살아생전에 스스로 벼려 만든",
+      "def": "Created and shaped through one's own greedy choices while alive."
+    },
+    {
+      "key": "horn of plenty",
+      "isChunk": true,
+      "pron": "HORN uv PLEN-tee",
+      "ko": "풍요의 뿔 (코르누코피아)",
+      "def": "A traditional symbol of abundance, harvest, and generosity."
+    },
+    {
+      "key": "in a twinkling",
+      "isChunk": true,
+      "pron": "in uh TWINK-ling",
+      "ko": "순식간에, 눈 깜짝할 새",
+      "def": "Very quickly; in an instant."
+    },
+    {
+      "key": "out of spirits",
+      "isChunk": true,
+      "pron": "OWT uv SPEER-its",
+      "ko": "기운이 빠진, 의기소침한",
+      "def": "Feeling sad, discouraged, or gloomy."
+    },
+    {
+      "key": "transformation",
+      "isChunk": false,
+      "pron": "trans-fer-MAY-shuhn",
+      "ko": "완전한 변화, 탈바꿈",
+      "def": "A dramatic, thorough change in character or form."
+    },
+    {
+      "key": "to begin with",
+      "isChunk": true,
+      "pron": "tuh bih-GIN with",
+      "ko": "우선 첫째로, 먼저 말하자면",
+      "def": "First of all; as the starting point of an explanation."
+    },
+    {
+      "key": "chief mourner",
+      "isChunk": true,
+      "pron": "CHEEF MOR-ner",
+      "ko": "상주 (장례식의 대표 조문객)",
+      "def": "The main person grieving and leading the funeral of someone who died."
+    },
+    {
+      "key": "sole executor",
+      "isChunk": true,
+      "pron": "SOHL eg-ZEK-yuh-ter",
+      "ko": "단독 유언 집행인",
+      "def": "The only person legally named to carry out a dead person's will."
+    },
+    {
+      "key": "dressing-gown",
+      "isChunk": false,
+      "pron": "DRES-ing-gown",
+      "ko": "실내용 가운",
+      "def": "A loose robe worn over nightclothes indoors."
+    },
+    {
+      "key": "bah! humbug!",
+      "isChunk": true,
+      "pron": "BAH HUM-bug",
+      "ko": "흥! 다 헛소리야!",
+      "def": "Scrooge's famous dismissive exclamation meaning 'Nonsense! Fraud!'"
+    },
+    {
+      "key": "in good time",
+      "isChunk": true,
+      "pron": "in GOOD TYM",
+      "ko": "때맞춰, 머지않아",
+      "def": "Soon enough; at the right moment."
+    },
+    {
+      "key": "philanthropy",
+      "isChunk": false,
+      "pron": "fih-LAN-thruh-pee",
+      "ko": "박애주의, 자선 활동",
+      "def": "Active effort to help others, especially by donating to the poor."
+    },
+    {
+      "key": "extinguisher",
+      "isChunk": false,
+      "pron": "ik-STING-gwish-er",
+      "ko": "촛불 끄는 금속 고깔(소화기)",
+      "def": "A cone-shaped metal cap used to put out candle flames."
+    },
+    {
+      "key": "extravagance",
+      "isChunk": false,
+      "pron": "ik-STRAV-uh-guhns",
+      "ko": "지나침, 호화로운 과장",
+      "def": "Wild, excessive enthusiasm or lavish spending."
+    },
+    {
+      "key": "sole assign",
+      "isChunk": true,
+      "pron": "SOHL uh-SYN",
+      "ko": "단독 양수인 (재산 권리 승계자)",
+      "def": "The only person to whom property or business rights are legally transferred."
+    },
+    {
+      "key": "frosty rime",
+      "isChunk": true,
+      "pron": "FRAW-stee RYM",
+      "ko": "하얗게 낀 서리",
+      "def": "A white coating of frozen frost on hair, eyebrows, or surfaces."
+    },
+    {
+      "key": "Dutch tiles",
+      "isChunk": true,
+      "pron": "DUCH TYLZ",
+      "ko": "네덜란드식 성경 그림 타일",
+      "def": "Blue-and-white ceramic fireplace tiles painted with Bible scenes."
+    },
+    {
+      "key": "make amends",
+      "isChunk": true,
+      "pron": "MAYK uh-MENDZ",
+      "ko": "잘못을 만회하다, 보상하다",
+      "def": "To repair past harm and do right by people you wronged."
+    },
+    {
+      "key": "incredulous",
+      "isChunk": false,
+      "pron": "in-KREJ-uh-luhs",
+      "ko": "믿기지 않아 하는, 의심하는",
+      "def": "Unwilling or unable to believe what one sees or hears."
+    },
+    {
+      "key": "forbearance",
+      "isChunk": false,
+      "pron": "for-BAIR-uhns",
+      "ko": "인내, 관용, 참아줌",
+      "def": "Patient self-control and mercy toward others."
+    },
+    {
+      "key": "benevolence",
+      "isChunk": false,
+      "pron": "buh-NEV-uh-luhns",
+      "ko": "자비심, 선의, 박애",
+      "def": "Kindness and a generous desire to do good for others."
+    },
+    {
+      "key": "credentials",
+      "isChunk": false,
+      "pron": "krih-DEN-shuhlz",
+      "ko": "신분 증명서, 자격 증명",
+      "def": "Official papers proving who a person is and their authority."
+    },
+    {
+      "key": "candlestick",
+      "isChunk": false,
+      "pron": "KAN-duhl-stik",
+      "ko": "촛대",
+      "def": "A holder for a single candle."
+    },
+    {
+      "key": "transparent",
+      "isChunk": false,
+      "pron": "trans-PAIR-uhnt",
+      "ko": "속이 비치는, 투명한",
+      "def": "Allowing light or objects behind to be seen through."
+    },
+    {
+      "key": "imploringly",
+      "isChunk": false,
+      "pron": "im-PLOR-ing-lee",
+      "ko": "애원하듯이, 간절히",
+      "def": "In a pleading, desperate, begging manner."
+    },
+    {
+      "key": "lamentation",
+      "isChunk": false,
+      "pron": "lam-uhn-TAY-shuhn",
+      "ko": "애통, 비탄의 울부짖음",
+      "def": "A passionate expression of grief and sorrow."
+    },
+    {
+      "key": "intercourse",
+      "isChunk": false,
+      "pron": "IN-ter-kors",
+      "ko": "교류, 왕래",
+      "def": "Communication or dealings between people (or Spirits)."
+    },
+    {
+      "key": "illustrious",
+      "isChunk": false,
+      "pron": "ih-LUS-tree-uhs",
+      "ko": "훌륭하고 빛나는, 저명한",
+      "def": "Remarkable, admirable, and shining with excellence."
+    },
+    {
+      "key": "munificence",
+      "isChunk": false,
+      "pron": "myoo-NIF-ih-suhns",
+      "ko": "아낌없는 관대함, 통 큰 베풂",
+      "def": "Extraordinary, lavish generosity."
+    },
+    {
+      "key": "hearthstone",
+      "isChunk": false,
+      "pron": "HARTH-stohn",
+      "ko": "벽난로 앞 돌바닥",
+      "def": "The flat stone forming the base of a fireplace."
+    },
+    {
+      "key": "in want of",
+      "isChunk": true,
+      "pron": "in WAHNT uv",
+      "ko": "〜이 절실히 부족한, 궁핍한",
+      "def": "Lacking essential things needed to survive."
+    },
+    {
+      "key": "clear away",
+      "isChunk": true,
+      "pron": "KLEER uh-WAY",
+      "ko": "말끔히 치우다",
+      "def": "To move furniture and clutter aside to make open space (for Fezziwig's ball)."
+    },
+    {
+      "key": "on 'Change",
+      "isChunk": true,
+      "pron": "ahn CHAYNJ",
+      "ko": "런던 왕립 증권거래소에서",
+      "def": "At the Royal Exchange, London's historic center of finance and trade."
+    },
+    {
+      "key": "by the bye",
+      "isChunk": true,
+      "pron": "by thuh BY",
+      "ko": "그런데 말이야, 덧붙이자면",
+      "def": "Incidentally; by the way."
+    },
+    {
+      "key": "apparition",
+      "isChunk": false,
+      "pron": "ap-uh-RISH-uhn",
+      "ko": "유령, 갑자기 나타난 환영",
+      "def": "A sudden, startling appearance of a ghost or spirit."
+    },
+    {
+      "key": "melancholy",
+      "isChunk": false,
+      "pron": "MEL-uhn-kahl-ee",
+      "ko": "우울한, 침울한",
+      "def": "Deeply sad, gloomy, and heavy-hearted."
+    },
+    {
+      "key": "cash-boxes",
+      "isChunk": false,
+      "pron": "KASH-bahk-siz",
+      "ko": "현금 보관함, 금고 상자",
+      "def": "Locked metal boxes for storing coins and money."
+    },
+    {
+      "key": "apprentice",
+      "isChunk": false,
+      "pron": "uh-PREN-tis",
+      "ko": "견습생, 도제",
+      "def": "A young person learning a trade by working under a master."
+    },
+    {
+      "key": "mince-pies",
+      "isChunk": false,
+      "pron": "MINS-pyz",
+      "ko": "민스 파이 (크리스마스 전통 파이)",
+      "def": "Small spiced sweet pies filled with dried fruit, eaten at Christmas."
+    },
+    {
+      "key": "boisterous",
+      "isChunk": false,
+      "pron": "BOY-ster-uhs",
+      "ko": "떠들썩하고 활기찬",
+      "def": "Noisy, energetic, and full of cheerful rowdiness."
+    },
+    {
+      "key": "relinquish",
+      "isChunk": false,
+      "pron": "rih-LING-kwish",
+      "ko": "포기하다, 놓아주다",
+      "def": "To give up or let go of something voluntarily."
+    },
+    {
+      "key": "churchyard",
+      "isChunk": false,
+      "pron": "CHERCH-yard",
+      "ko": "교회 묘지",
+      "def": "The enclosed burial ground surrounding a parish church."
+    },
+    {
+      "key": "gravestone",
+      "isChunk": false,
+      "pron": "GRAYV-stohn",
+      "ko": "묘비",
+      "def": "A carved stone slab marking a grave."
+    },
+    {
+      "key": "abstinence",
+      "isChunk": false,
+      "pron": "AB-stih-nuhns",
+      "ko": "절제, 금욕, 단절",
+      "def": "Deliberately staying completely away from something."
+    },
+    {
+      "key": "undertaker",
+      "isChunk": false,
+      "pron": "UN-der-tay-ker",
+      "ko": "장의사",
+      "def": "A person whose job is preparing the dead and arranging funerals."
+    },
+    {
+      "key": "relentless",
+      "isChunk": false,
+      "pron": "rih-LENT-lis",
+      "ko": "무자비한, 가차 없는",
+      "def": "Harsh, unyielding, and showing no mercy."
+    },
+    {
+      "key": "tremendous",
+      "isChunk": false,
+      "pron": "trih-MEN-duhs",
+      "ko": "엄청난, 굉장한",
+      "def": "Extremely large, powerful, or impressive."
+    },
+    {
+      "key": "alteration",
+      "isChunk": false,
+      "pron": "awl-ter-AY-shuhn",
+      "ko": "변화, 달라짐",
+      "def": "A noticeable change in character or appearance."
+    },
+    {
+      "key": "compassion",
+      "isChunk": false,
+      "pron": "kuhm-PASH-uhn",
+      "ko": "연민, 깊은 동정심",
+      "def": "Deep sympathy and desire to help someone who is suffering."
+    },
+    {
+      "key": "generosity",
+      "isChunk": false,
+      "pron": "jen-uh-RAHS-ih-tee",
+      "ko": "관대함, 베푸는 마음",
+      "def": "Willingness to give freely and kindly to others."
+    },
+    {
+      "key": "redemption",
+      "isChunk": false,
+      "pron": "rih-DEMP-shuhn",
+      "ko": "구원, 잘못을 뉘우치고 새사람이 됨",
+      "def": "Being saved from selfishness or evil through genuine change."
+    },
+    {
+      "key": "paint out",
+      "isChunk": true,
+      "pron": "PAYNT owt",
+      "ko": "덧칠해 지워 버리다",
+      "def": "To cover over old lettering or paint so it can no longer be seen."
+    },
+    {
+      "key": "wiry chin",
+      "isChunk": true,
+      "pron": "WY-ree CHIN",
+      "ko": "메마르고 단단한 턱",
+      "def": "A lean, tough, bony chin."
+    },
+    {
+      "key": "at length",
+      "isChunk": true,
+      "pron": "at LENGTH",
+      "ko": "마침내, 드디어",
+      "def": "Finally, after a long wait."
+    },
+    {
+      "key": "clutching",
+      "isChunk": false,
+      "pron": "KLUCH-ing",
+      "ko": "꽉 움켜쥐는",
+      "def": "Gripping tightly out of greed or fear."
+    },
+    {
+      "key": "wrenching",
+      "isChunk": false,
+      "pron": "REN-ching",
+      "ko": "억지로 비틀어 빼앗는",
+      "def": "Pulling or twisting violently away."
+    },
+    {
+      "key": "shriveled",
+      "isChunk": false,
+      "pron": "SHRIV-uhld",
+      "ko": "쪼그라든, 메마른",
+      "def": "Wrinkled and dried up with age or cold."
+    },
+    {
+      "key": "congenial",
+      "isChunk": false,
+      "pron": "kuhn-JEE-nee-uhl",
+      "ko": "마음에 맞는, 잘 어울리는",
+      "def": "Pleasantly suited to someone's mood or nature."
+    },
+    {
+      "key": "incessant",
+      "isChunk": false,
+      "pron": "in-SES-uhnt",
+      "ko": "끊임없는, 쉴 새 없는",
+      "def": "Continuing without stopping or pausing."
+    },
+    {
+      "key": "abundance",
+      "isChunk": false,
+      "pron": "uh-BUN-duhns",
+      "ko": "풍부함, 넉넉함",
+      "def": "A very large, overflowing quantity of good things."
+    },
+    {
+      "key": "destitute",
+      "isChunk": false,
+      "pron": "DES-tih-toot",
+      "ko": "극빈한, 아무것도 없는",
+      "def": "Extremely poor and lacking basic means to live."
+    },
+    {
+      "key": "staircase",
+      "isChunk": false,
+      "pron": "STAIR-kays",
+      "ko": "계단",
+      "def": "A set of stairs and its supporting structure inside a building."
+    },
+    {
+      "key": "waistcoat",
+      "isChunk": false,
+      "pron": "WAYST-koht",
+      "ko": "조끼 (베스트)",
+      "def": "A sleeveless buttoned vest worn under a Victorian coat."
+    },
+    {
+      "key": "greatcoat",
+      "isChunk": false,
+      "pron": "GRAYT-koht",
+      "ko": "두꺼운 겨울 외투",
+      "def": "A heavy, long wool overcoat worn in winter."
+    },
+    {
+      "key": "comforter",
+      "isChunk": false,
+      "pron": "KUM-fer-ter",
+      "ko": "긴 털목도리",
+      "def": "A long, thick knitted wool scarf."
+    },
+    {
+      "key": "condemned",
+      "isChunk": false,
+      "pron": "kuhn-DEMD",
+      "ko": "유죄 선고를 받은, 벌을 받게 된",
+      "def": "Sentenced to punishment or doomed to a grim fate."
+    },
+    {
+      "key": "warehouse",
+      "isChunk": false,
+      "pron": "WAIR-hows",
+      "ko": "창고, 도매 상점",
+      "def": "A large building where merchant goods are stored."
+    },
+    {
+      "key": "mistletoe",
+      "isChunk": false,
+      "pron": "MIS-uhl-toh",
+      "ko": "겨우살이 (크리스마스 장식)",
+      "def": "A winter evergreen plant hung overhead during Christmas festivities."
+    },
+    {
+      "key": "dowerless",
+      "isChunk": false,
+      "pron": "DOW-er-lis",
+      "ko": "지참금이 없는",
+      "def": "Having no money or property to bring into a marriage."
+    },
+    {
+      "key": "poulterer",
+      "isChunk": false,
+      "pron": "POHL-ter-er",
+      "ko": "가금류 상인 (칠면조·거위 파는 가게)",
+      "def": "A shopkeeper who sells turkeys, geese, chickens, and ducks."
+    },
+    {
+      "key": "chestnuts",
+      "isChunk": false,
+      "pron": "CHES-nuts",
+      "ko": "군밤, 밤",
+      "def": "Sweet winter nuts roasted over open street fires."
+    },
+    {
+      "key": "sepulchre",
+      "isChunk": false,
+      "pron": "SEP-uhl-ker",
+      "ko": "무덤, 석실 묘",
+      "def": "A stone tomb or burial vault."
+    },
+    {
+      "key": "neglected",
+      "isChunk": false,
+      "pron": "nih-GLEK-tid",
+      "ko": "방치된, 아무도 돌보지 않는",
+      "def": "Ignored and left uncared for."
+    },
+    {
+      "key": "charwoman",
+      "isChunk": false,
+      "pron": "CHAR-woom-uhn",
+      "ko": "시간제 청소부 여성",
+      "def": "A woman hired to clean houses (Mrs. Dilber)."
+    },
+    {
+      "key": "laundress",
+      "isChunk": false,
+      "pron": "LAWN-dris",
+      "ko": "세탁부 여성",
+      "def": "A woman paid to wash and iron clothes."
+    },
+    {
+      "key": "almshouse",
+      "isChunk": false,
+      "pron": "AHMZ-hows",
+      "ko": "구빈원 (가난한 노인 수용소)",
+      "def": "A charitable home funded for very poor elderly people."
+    },
+    {
+      "key": "unanimous",
+      "isChunk": false,
+      "pron": "yoo-NAN-ih-muhs",
+      "ko": "만장일치의",
+      "def": "Fully agreed upon by everyone."
+    },
+    {
+      "key": "exclaimed",
+      "isChunk": false,
+      "pron": "ik-SKLAYMD",
+      "ko": "소리쳤다, 감탄했다",
+      "def": "Cried out suddenly with strong emotion."
+    },
+    {
+      "key": "perpetual",
+      "isChunk": false,
+      "pron": "per-PECH-oo-uhl",
+      "ko": "영구적인, 끊이지 않는",
+      "def": "Lasting forever; never ending."
+    },
+    {
+      "key": "venerable",
+      "isChunk": false,
+      "pron": "VEN-er-uh-buhl",
+      "ko": "존경스러운, 유서 깊은",
+      "def": "Worthy of deep respect because of age or wisdom."
+    },
+    {
+      "key": "trembling",
+      "isChunk": false,
+      "pron": "TREM-bling",
+      "ko": "덜덜 떨리는",
+      "def": "Shaking involuntarily from fear, cold, or emotion."
+    },
+    {
+      "key": "shuddered",
+      "isChunk": false,
+      "pron": "SHUD-erd",
+      "ko": "몸서리쳤다, 전율했다",
+      "def": "Shook violently with sudden horror or chill."
+    },
+    {
+      "key": "dog-days",
+      "isChunk": true,
+      "pron": "DAWG-dayz",
+      "ko": "한여름 무더위 (삼복더위)",
+      "def": "The hottest, most sultry days of late summer."
+    },
+    {
+      "key": "coal-box",
+      "isChunk": true,
+      "pron": "KOHL-bahks",
+      "ko": "석탄 통",
+      "def": "A metal or wooden box holding coal for a fireplace."
+    },
+    {
+      "key": "Poor Law",
+      "isChunk": true,
+      "pron": "POOR LAW",
+      "ko": "빈민법 (1834년 영국 구빈법)",
+      "def": "The strict 1834 British law that forced impoverished people into workhouses."
+    },
+    {
+      "key": "scarcely",
+      "isChunk": false,
+      "pron": "SKAIR-slee",
+      "ko": "거의 ~하지 않는, 간신히",
+      "def": "Hardly; barely; almost not at all."
+    },
+    {
+      "key": "covetous",
+      "isChunk": false,
+      "pron": "KUV-ih-tuhs",
+      "ko": "탐욕스러운, 남의 것을 탐내는",
+      "def": "Greedily desiring wealth or possessions."
+    },
+    {
+      "key": "grasping",
+      "isChunk": false,
+      "pron": "GRAS-ping",
+      "ko": "악착같이 움켜쥐는, 탐욕스러운",
+      "def": "Eager to seize and keep money or possessions selfishly."
+    },
+    {
+      "key": "wringing",
+      "isChunk": false,
+      "pron": "RING-ing",
+      "ko": "비틀어 짜는 (남의 피땀을 짜내는)",
+      "def": "Squeezing hard to extract every last bit of value."
+    },
+    {
+      "key": "shrewdly",
+      "isChunk": false,
+      "pron": "SHROOD-lee",
+      "ko": "날카롭게, 영리하고 매섭게",
+      "def": "Sharply, keenly, or with bitter bite (of cold wind)."
+    },
+    {
+      "key": "beguiled",
+      "isChunk": false,
+      "pron": "bih-GYLD",
+      "ko": "시간을 달래며 보내다, 마음을 홀리다",
+      "def": "Passed time pleasantly or charmed someone's attention."
+    },
+    {
+      "key": "baluster",
+      "isChunk": false,
+      "pron": "BAL-uh-ster",
+      "ko": "계단 난간 기둥",
+      "def": "A vertical post supporting a staircase handrail."
+    },
+    {
+      "key": "wainscot",
+      "isChunk": false,
+      "pron": "WAYN-skaht",
+      "ko": "벽면 나무 판넬(웨인스코팅)",
+      "def": "Wooden paneling lining the lower walls of a room."
+    },
+    {
+      "key": "nightcap",
+      "isChunk": false,
+      "pron": "NYT-kap",
+      "ko": "잠잘 때 쓰는 모자",
+      "def": "A soft cloth cap worn in bed to keep the head warm in cold rooms."
+    },
+    {
+      "key": "breeches",
+      "isChunk": false,
+      "pron": "BRICH-iz",
+      "ko": "무릎까지 오는 옛 반바지",
+      "def": "Old-fashioned knee-length trousers worn with stockings."
+    },
+    {
+      "key": "padlocks",
+      "isChunk": false,
+      "pron": "PAD-lahks",
+      "ko": "자물쇠",
+      "def": "Detachable metal locks fastened with a key."
+    },
+    {
+      "key": "fettered",
+      "isChunk": false,
+      "pron": "FET-erd",
+      "ko": "쇠사슬에 묶인, 구속된",
+      "def": "Chained up; restrained physically or morally."
+    },
+    {
+      "key": "kerchief",
+      "isChunk": false,
+      "pron": "KER-chif",
+      "ko": "손수건 모양의 천/붕대",
+      "def": "A square piece of cloth tied around the head or neck."
+    },
+    {
+      "key": "dreadful",
+      "isChunk": false,
+      "pron": "DRED-fuhl",
+      "ko": "끔찍한, 무시무시한",
+      "def": "Causing great fear, terror, or horror."
+    },
+    {
+      "key": "wretched",
+      "isChunk": false,
+      "pron": "RECH-id",
+      "ko": "비참한, 불쌍하고 초라한",
+      "def": "In a deeply unhappy, poor, or pitiable state."
+    },
+    {
+      "key": "phantoms",
+      "isChunk": false,
+      "pron": "FAN-tuhmz",
+      "ko": "유령들, 망령들",
+      "def": "Ghosts or spectral spirits floating through the air."
+    },
+    {
+      "key": "scabbard",
+      "isChunk": false,
+      "pron": "SKAB-erd",
+      "ko": "칼집",
+      "def": "A sheath or case for holding the blade of a sword."
+    },
+    {
+      "key": "speckled",
+      "isChunk": false,
+      "pron": "SPEK-uhld",
+      "ko": "얼룩덜룩한, 점박이의",
+      "def": "Covered with small spots or patches of color."
+    },
+    {
+      "key": "scowling",
+      "isChunk": false,
+      "pron": "SKOW-ling",
+      "ko": "인상을 찌푸리며 노려보는",
+      "def": "Frowning angrily and darkly."
+    },
+    {
+      "key": "shrouded",
+      "isChunk": false,
+      "pron": "SHROW-did",
+      "ko": "수의/검은 망토로 감싼",
+      "def": "Wrapped or hidden completely in dark cloth or mist."
+    },
+    {
+      "key": "milliner",
+      "isChunk": false,
+      "pron": "MIL-ih-ner",
+      "ko": "여성 모자 제작·판매점 직원",
+      "def": "A person who makes or sells women's hats (Martha Cratchit's job)."
+    },
+    {
+      "key": "creditor",
+      "isChunk": false,
+      "pron": "KRED-ih-ter",
+      "ko": "채권자 (돈을 빌려준 사람)",
+      "def": "A person to whom money is owed."
+    },
+    {
+      "key": "splendid",
+      "isChunk": false,
+      "pron": "SPLEN-did",
+      "ko": "멋진, 훌륭한, 눈부신",
+      "def": "Magnificent, impressive, and wonderful."
+    },
+    {
+      "key": "resolute",
+      "isChunk": false,
+      "pron": "REZ-uh-loot",
+      "ko": "단호한, 결연한",
+      "def": "Firmly determined and unwavering."
+    },
+    {
+      "key": "observed",
+      "isChunk": false,
+      "pron": "uhb-ZERVD",
+      "ko": "말했다, 관찰했다",
+      "def": "Remarked calmly or noticed carefully."
+    },
+    {
+      "key": "perceive",
+      "isChunk": false,
+      "pron": "per-SEEV",
+      "ko": "알아차리다, 감지하다",
+      "def": "To notice or become aware of through the senses."
+    },
+    {
+      "key": "luminous",
+      "isChunk": false,
+      "pron": "LOO-muh-nuhs",
+      "ko": "빛을 발하는, 환한",
+      "def": "Shining brightly with steady light."
+    },
+    {
+      "key": "ethereal",
+      "isChunk": false,
+      "pron": "ih-THEER-ee-uhl",
+      "ko": "천상적인, 아련하고 영적인",
+      "def": "Extremely delicate, airy, and otherworldly."
+    },
+    {
+      "key": "entreaty",
+      "isChunk": false,
+      "pron": "en-TREE-tee",
+      "ko": "간청, 애원",
+      "def": "An earnest, humble, and desperate request."
+    },
+    {
+      "key": "repulsed",
+      "isChunk": false,
+      "pron": "rih-PULST",
+      "ko": "단호히 뿌리쳤다, 물리쳤다",
+      "def": "Driven back or firmly rejected."
+    },
+    {
+      "key": "dwindled",
+      "isChunk": false,
+      "pron": "DWIN-duhld",
+      "ko": "점점 작아져 사라졌다",
+      "def": "Shrank gradually until almost nothing remained."
+    },
+    {
+      "key": "loitered",
+      "isChunk": false,
+      "pron": "LOY-terd",
+      "ko": "서성거렸다, 빈둥거렸다",
+      "def": "Stood or lingered around idly with no hurry."
+    },
+    {
+      "key": "chuckled",
+      "isChunk": false,
+      "pron": "CHUK-uhld",
+      "ko": "낄낄 웃었다, 흐뭇하게 웃었다",
+      "def": "Laughed quietly and warmly to oneself."
+    },
+    {
+      "key": "unwonted",
+      "isChunk": false,
+      "pron": "uhn-WOHN-tid",
+      "ko": "평소와 다른, 뜻밖의",
+      "def": "Unusual; out of the ordinary."
+    },
+    {
+      "key": "solitude",
+      "isChunk": false,
+      "pron": "SAHL-ih-tood",
+      "ko": "고독, 혼자 있음",
+      "def": "The state of being completely alone."
+    },
+    {
+      "key": "phantom",
+      "isChunk": false,
+      "pron": "FAN-tuhm",
+      "ko": "유령, 환영",
+      "def": "A ghost or eerie supernatural figure."
+    },
+    {
+      "key": "spectre",
+      "isChunk": false,
+      "pron": "SPEK-ter",
+      "ko": "망령, 유령 (영국식 철자)",
+      "def": "A ghostly apparition; something haunting or terrifying."
+    },
+    {
+      "key": "caustic",
+      "isChunk": false,
+      "pron": "KAW-stik",
+      "ko": "신랄한, 빈정대는",
+      "def": "Bitterly sarcastic and biting in tone."
+    },
+    {
+      "key": "remorse",
+      "isChunk": false,
+      "pron": "rih-MORS",
+      "ko": "깊은 후회, 양심의 가책",
+      "def": "Deep painful regret for wrongs one has done."
+    },
+    {
+      "key": "penance",
+      "isChunk": false,
+      "pron": "PEN-uhns",
+      "ko": "참회, 죄를 씻기 위한 고행",
+      "def": "Voluntary suffering or punishment accepted to atone for sins."
+    },
+    {
+      "key": "charity",
+      "isChunk": false,
+      "pron": "CHAIR-ih-tee",
+      "ko": "자선, 이웃 사랑",
+      "def": "Generous giving and kindness toward people in need."
+    },
+    {
+      "key": "surplus",
+      "isChunk": false,
+      "pron": "SER-pluhs",
+      "ko": "잉여의, 남아도는",
+      "def": "More than what is needed; extra."
+    },
+    {
+      "key": "knocker",
+      "isChunk": false,
+      "pron": "NAHK-er",
+      "ko": "문고리 (문을 두드리는 쇠고리)",
+      "def": "A hinged metal ring or hammer attached to a front door for knocking."
+    },
+    {
+      "key": "pigtail",
+      "isChunk": false,
+      "pron": "PIG-tayl",
+      "ko": "뒤로 묶은 꽁지머리",
+      "def": "Hair braided or tied back behind the head (old-fashioned style by 1843)."
+    },
+    {
+      "key": "tassels",
+      "isChunk": false,
+      "pron": "TAS-uhlz",
+      "ko": "술 장식",
+      "def": "Hanging tufts of thread decorating boots or curtains."
+    },
+    {
+      "key": "ledgers",
+      "isChunk": false,
+      "pron": "LEJ-erz",
+      "ko": "회계 장부",
+      "def": "Heavy bound books recording financial accounts and debts."
+    },
+    {
+      "key": "captive",
+      "isChunk": false,
+      "pron": "KAP-tiv",
+      "ko": "포로, 사로잡힌",
+      "def": "Held prisoner and unable to escape."
+    },
+    {
+      "key": "usurers",
+      "isChunk": false,
+      "pron": "YOO-zher-erz",
+      "ko": "고리대금업자들",
+      "def": "Moneylenders who charge cruelly high interest rates."
+    },
+    {
+      "key": "fiddler",
+      "isChunk": false,
+      "pron": "FID-ler",
+      "ko": "바이올린 연주자 (민속 악사)",
+      "def": "A musician who plays lively folk and dance tunes on a fiddle."
+    },
+    {
+      "key": "festive",
+      "isChunk": false,
+      "pron": "FES-tiv",
+      "ko": "축제 분위기의, 즐거운",
+      "def": "Joyful and celebratory, like a holiday party."
+    },
+    {
+      "key": "pudding",
+      "isChunk": false,
+      "pron": "POOD-ing",
+      "ko": "크리스마스 푸딩 (찜 케이크)",
+      "def": "A rich, dark steamed fruit-and-spice holiday dessert."
+    },
+    {
+      "key": "wolfish",
+      "isChunk": false,
+      "pron": "WOOL-fish",
+      "ko": "늑대처럼 굶주리고 사나운",
+      "def": "Fierce, hungry, and desperate like a starving wolf."
+    },
+    {
+      "key": "steeple",
+      "isChunk": false,
+      "pron": "STEE-puhl",
+      "ko": "교회 첨탑 (종탑)",
+      "def": "A tall pointed church tower holding bells."
+    },
+    {
+      "key": "forfeit",
+      "isChunk": false,
+      "pron": "FOR-fit",
+      "ko": "벌칙, 몰수",
+      "def": "A playful penalty in a parlor game (or something lost)."
+    },
+    {
+      "key": "earnest",
+      "isChunk": false,
+      "pron": "ER-nist",
+      "ko": "진지한, 간절한",
+      "def": "Sincere, serious, and deeply meant."
+    },
+    {
+      "key": "obscure",
+      "isChunk": false,
+      "pron": "uhb-SKYOOR",
+      "ko": "어둡고 흐릿한, 잘 알려지지 않은",
+      "def": "Dark, dim, hard to see clearly, or unknown."
+    },
+    {
+      "key": "bedpost",
+      "isChunk": false,
+      "pron": "BED-pohst",
+      "ko": "침대 기둥",
+      "def": "One of the four tall corner posts of a Victorian four-poster bed."
+    },
+    {
+      "key": "frisked",
+      "isChunk": false,
+      "pron": "FRISKT",
+      "ko": "깡충깡충 뛰어다녔다",
+      "def": "Skipped and leaped about playfully with joy."
+    },
+    {
+      "key": "humbug",
+      "isChunk": false,
+      "pron": "HUM-bug",
+      "ko": "허튼소리, 사기, 위선",
+      "def": "Nonsense, deception, or hypocritical talk."
+    },
+    {
+      "key": "sinner",
+      "isChunk": false,
+      "pron": "SIN-er",
+      "ko": "죄인",
+      "def": "A person who commits moral wrongs."
+    },
+    {
+      "key": "oyster",
+      "isChunk": false,
+      "pron": "OY-ster",
+      "ko": "굴 (껍데기를 꼭 닫은 조개)",
+      "def": "A shellfish with a tightly shut rough shell."
+    },
+    {
+      "key": "dismal",
+      "isChunk": false,
+      "pron": "DIZ-muhl",
+      "ko": "음산한, 우울하고 어두운",
+      "def": "Gloomy, dreary, and depressing."
+    },
+    {
+      "key": "cellar",
+      "isChunk": false,
+      "pron": "SEL-er",
+      "ko": "지하실",
+      "def": "An underground storage room beneath a house."
+    },
+    {
+      "key": "nephew",
+      "isChunk": false,
+      "pron": "NEF-yoo",
+      "ko": "조카 (형제·자매의 아들)",
+      "def": "The son of one's brother or sister."
+    },
+    {
+      "key": "hearse",
+      "isChunk": false,
+      "pron": "HERS",
+      "ko": "영구차 (관을 싣는 마차)",
+      "def": "A funeral carriage used to carry a coffin."
+    },
+    {
+      "key": "fender",
+      "isChunk": false,
+      "pron": "FEN-der",
+      "ko": "벽난로 앞 쇠울타리",
+      "def": "A low metal frame placed in front of a fireplace to catch sparks."
+    },
+    {
+      "key": "hearth",
+      "isChunk": false,
+      "pron": "HARTH",
+      "ko": "벽난로 바닥, 가정의 온기",
+      "def": "The stone or brick floor of a fireplace; symbol of home warmth."
+    },
+    {
+      "key": "tallow",
+      "isChunk": false,
+      "pron": "TAL-oh",
+      "ko": "수지(동물 기름) 양초",
+      "def": "Cheap animal fat used to make dim, smoky Victorian candles."
+    },
+    {
+      "key": "cravat",
+      "isChunk": false,
+      "pron": "kruh-VAT",
+      "ko": "크라바트 (19세기 남성용 넓은 넥타이)",
+      "def": "A wide fabric neckband tied around the collar in the 1800s."
+    },
+    {
+      "key": "forged",
+      "isChunk": false,
+      "pron": "FORJD",
+      "ko": "쇠를 두드려 만든, 벼려낸",
+      "def": "Shaped by heating and hammering metal (or built through habit)."
+    },
+    {
+      "key": "marrow",
+      "isChunk": false,
+      "pron": "MAIR-oh",
+      "ko": "골수 (뼈 속 깊은 곳)",
+      "def": "The soft tissue inside bones; metaphor for one's deepest core."
+    },
+    {
+      "key": "wander",
+      "isChunk": false,
+      "pron": "WAHN-der",
+      "ko": "방황하다, 떠돌아다니다",
+      "def": "To roam aimlessly from place to place."
+    },
+    {
+      "key": "misery",
+      "isChunk": false,
+      "pron": "MIZ-uh-ree",
+      "ko": "비참함, 극심한 고통",
+      "def": "Great physical or emotional suffering."
+    },
+    {
+      "key": "jovial",
+      "isChunk": false,
+      "pron": "JOH-vee-uhl",
+      "ko": "쾌활한, 명랑하고 유쾌한",
+      "def": "Cheerful, warm, and full of hearty good humor."
+    },
+    {
+      "key": "genial",
+      "isChunk": false,
+      "pron": "JEE-nee-uhl",
+      "ko": "온화하고 상냥한, 유쾌한",
+      "def": "Friendly, warm, and cheerful in manner."
+    },
+    {
+      "key": "crutch",
+      "isChunk": false,
+      "pron": "KRUCH",
+      "ko": "목발",
+      "def": "A wooden support placed under the arm to help someone walk."
+    },
+    {
+      "key": "meagre",
+      "isChunk": false,
+      "pron": "MEE-ger",
+      "ko": "야윈, 빈약하고 초라한",
+      "def": "Thin, gaunt, and lacking fullness or nourishment."
+    },
+    {
+      "key": "ragged",
+      "isChunk": false,
+      "pron": "RAG-id",
+      "ko": "누더기가 된, 찢어진",
+      "def": "Old, torn, and worn into shreds."
+    },
+    {
+      "key": "solemn",
+      "isChunk": false,
+      "pron": "SAHL-uhm",
+      "ko": "엄숙한, 진지하고 무거운",
+      "def": "Serious, grave, and deeply dignified."
+    },
+    {
+      "key": "debtor",
+      "isChunk": false,
+      "pron": "DET-er",
+      "ko": "채무자 (빚을 진 사람)",
+      "def": "A person who owes money to someone else."
+    },
+    {
+      "key": "belfry",
+      "isChunk": false,
+      "pron": "BEL-free",
+      "ko": "종루 (종이 매달린 탑)",
+      "def": "The upper part of a church tower where bells hang."
+    },
+    {
+      "key": "behold",
+      "isChunk": false,
+      "pron": "bih-HOHLD",
+      "ko": "보라, 바라보다",
+      "def": "To see or observe something remarkable."
+    },
+    {
+      "key": "opaque",
+      "isChunk": false,
+      "pron": "oh-PAYK",
+      "ko": "불투명한, 빛이 통하지 않는",
+      "def": "Not allowing light to pass through."
+    },
+    {
+      "key": "amends",
+      "isChunk": false,
+      "pron": "uh-MENDZ",
+      "ko": "보상, 속죄",
+      "def": "Actions taken to make up for past wrongs."
+    },
+    {
+      "key": "malady",
+      "isChunk": false,
+      "pron": "MAL-uh-dee",
+      "ko": "병, 질환",
+      "def": "An illness, ailment, or unhealthy condition."
+    },
+    {
+      "key": "hearty",
+      "isChunk": false,
+      "pron": "HAR-tee",
+      "ko": "진심 어린, 푸짐하고 활기찬",
+      "def": "Warm, enthusiastic, and genuine."
+    },
+    {
+      "key": "odious",
+      "isChunk": false,
+      "pron": "OH-dee-uhs",
+      "ko": "혐오스러운, 지긋지긋한",
+      "def": "Extremely unpleasant or deserving hatred."
+    },
+    {
+      "key": "stingy",
+      "isChunk": false,
+      "pron": "STIN-jee",
+      "ko": "인색한, 구두쇠 같은",
+      "def": "Unwilling to spend or share money."
+    },
+    {
+      "key": "flint",
+      "isChunk": false,
+      "pron": "FLINT",
+      "ko": "부싯돌 (매우 단단한 돌)",
+      "def": "A very hard grey stone used to strike sparks."
+    },
+    {
+      "key": "gruel",
+      "isChunk": false,
+      "pron": "GROO-uhl",
+      "ko": "묽은 귀리죽 (가난한 식사)",
+      "def": "A thin, watery porridge made by boiling oats in water."
+    },
+    {
+      "key": "clerk",
+      "isChunk": false,
+      "pron": "KLERK",
+      "ko": "서기, 사무 직원",
+      "def": "An office worker who keeps records and accounts."
+    },
+    {
+      "key": "niece",
+      "isChunk": false,
+      "pron": "NEES",
+      "ko": "조카딸 / 조카며느리",
+      "def": "The daughter of one's sibling (or nephew's wife)."
+    },
+    {
+      "key": "swoon",
+      "isChunk": false,
+      "pron": "SWOON",
+      "ko": "기절하다, 정신을 잃다",
+      "def": "To faint from shock, terror, or overwhelming emotion."
+    },
+    {
+      "key": "holly",
+      "isChunk": false,
+      "pron": "HAHL-ee",
+      "ko": "호랑가시나무 (붉은 열매 크리스마스 장식)",
+      "def": "A prickly green winter plant with bright red berries."
+    },
+    {
+      "key": "negus",
+      "isChunk": false,
+      "pron": "NEE-guhs",
+      "ko": "네거스 (따뜻하게 데운 와인 펀치)",
+      "def": "A warm Victorian spiced drink made of port wine, hot water, sugar, and lemon."
+    },
+    {
+      "key": "torch",
+      "isChunk": false,
+      "pron": "TORCH",
+      "ko": "횃불",
+      "def": "A burning light carried in the hand."
+    },
+    {
+      "key": "peals",
+      "isChunk": false,
+      "pron": "PEELZ",
+      "ko": "우렁차게 울려 퍼지는 종소리",
+      "def": "Loud, ringing bursts of church bells."
+    },
+    {
+      "key": "giddy",
+      "isChunk": false,
+      "pron": "GID-ee",
+      "ko": "어지러울 만큼 들뜬, 기뻐 날뛰는",
+      "def": "Dizzy with sudden excitement and joy."
+    },
+    {
+      "key": "agony",
+      "isChunk": false,
+      "pron": "AG-uh-nee",
+      "ko": "극심한 고통, 번민",
+      "def": "Intense physical or emotional suffering."
+    },
+    {
+      "key": "miser",
+      "isChunk": false,
+      "pron": "MY-zer",
+      "ko": "구두쇠, 수전노",
+      "def": "A person who hoards wealth and spends as little as possible."
+    },
+    {
+      "key": "gait",
+      "isChunk": false,
+      "pron": "GAYT",
+      "ko": "걸음걸이",
+      "def": "A person's particular way of walking."
+    },
+    {
+      "key": "idol",
+      "isChunk": false,
+      "pron": "Y-duhl",
+      "ko": "우상 (신처럼 숭배하는 대상)",
+      "def": "Something worshiped excessively — for Scrooge, gold and money."
+    },
+    {
+      "key": "hob",
+      "isChunk": false,
+      "pron": "HAHB",
+      "ko": "벽난로 옆 쇠선반 (주전자 올리는 곳)",
+      "def": "A flat iron ledge beside a fireplace grate for warming pans."
+    },
+    {
+      "key": "jaw",
+      "isChunk": false,
+      "pron": "JAW",
+      "ko": "턱뼈",
+      "def": "The lower bone structure of the mouth."
+    }
+  ]
+}

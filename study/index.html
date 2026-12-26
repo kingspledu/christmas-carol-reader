@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A Christmas Carol — Sentence-by-Sentence Q&amp;A &amp; Literary Guide (American English)</title>
+<style>
+  :root {
+    --bg: #0e1015; --surface: #151821; --card: #1b1f2b; --border: #2a3042;
+    --ink: #eef0f5; --muted: #98a1b5; --gold: #e0b05c; --teal: #6cc5cf;
+    --crimson: #b84444; --ok: #4cb382; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6; }
+  header { position: sticky; top: 0; z-index: 25; background: rgba(14,16,21,.95);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+    padding: 12px 22px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .badge { background: linear-gradient(135deg, #9e2d2d, #6e1d1d); color: #fff;
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .06em; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 13px; margin-left: 12px;
+    padding: 6px 10px; border-radius: 8px; }
+  nav a:hover, nav a.active { color: var(--ink); background: var(--card); }
+  main { max-width: 1060px; margin: 0 auto; padding: 24px 18px 80px; }
+  h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 32px); }
+  .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+  .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px;
+    border-radius: 999px; font-size: 12.5px; color: var(--gold); font-weight: 600; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+  .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
+  .tab-btn.active, .tab-btn:hover { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
+  .search { flex: 1; min-width: 210px; background: var(--surface); border: 1px solid var(--border);
+    color: var(--ink); padding: 9px 13px; border-radius: 10px; font-size: 13.5px; }
+  .toggle-btn { background: #242a3a; border: 1px solid #394158; color: var(--ink);
+    padding: 8px 13px; border-radius: 10px; font-size: 12.5px; cursor: pointer; font-weight: 600; }
+  .toggle-btn:hover { background: var(--teal); color: #0c1218; border-color: var(--teal); }
+  .pager { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; font-size: 13px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; margin-bottom: 14px; }
+  .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .tag { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
+    background: rgba(224,176,92,.16); color: var(--gold); padding: 3px 9px; border-radius: 999px; }
+  .reader-link { font-size: 12px; color: var(--teal); text-decoration: none; border: 1px solid rgba(108,197,207,.35);
+    padding: 3px 9px; border-radius: 8px; }
+  .reader-link:hover { background: var(--teal); color: #0c1218; }
+  .quote { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.55;
+    color: #fffbf2; margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--gold); }
+  .sec-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    margin: 12px 0 6px; display: flex; align-items: center; gap: 6px; }
+  .sec-title.lit { color: var(--ok); }
+  .sec-title.inf { color: var(--teal); }
+  .sec-title.chr { color: var(--gold); }
+  .qa-item { background: #131620; border: 1px solid #262c3d; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; }
+  .q-line { font-size: 14px; font-weight: 600; color: #eceff6; margin: 0; }
+  .a-line { font-size: 13.5px; color: #b9e6d0; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed #2b3347; display: none; }
+  .a-line.show { display: block; }
+  .ans-btn { margin-top: 6px; background: transparent; border: 1px solid #39425a; color: var(--muted);
+    font-size: 11.5px; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
+  .ans-btn:hover { color: var(--ink); border-color: var(--gold); }
+  .char-box { background: rgba(224,176,92,.08); border: 1px solid rgba(224,176,92,.28);
+    border-radius: 9px; padding: 8px 11px; margin-bottom: 6px; font-size: 13px; color: #e8dec8; }
+  .char-box strong { color: var(--gold); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="badge">AMERICAN ENGLISH STUDY</span>
+    <strong>A Christmas Carol — Sentence Q&amp;A &amp; Literary Guide</strong>
+  </div>
+  <nav>
+    <a href="../index.html">← Web Reader</a>
+    <a href="../characters/index.html">Characters (26)</a>
+    <a href="../locations/index.html">Locations (20)</a>
+    <a href="index.html" class="active">Study Q&amp;A (1,753)</a>
+  </nav>
+</header>
+<main>
+  <h1>Sentence-by-Sentence Comprehension &amp; Literary Analysis</h1>
+  <p class="sub">Every single sentence of <em>A Christmas Carol</em> (1843) with identical numbering (<code>S#-P#-S#</code>), broken into atomic literal questions (answerable directly from the text), deeper literary &amp; metaphor questions, and contextual character notes in American English.</p>
+
+  <div class="stats-row" id="statsRow">Loading 1,753 sentences…</div>
+
+  <div class="toolbar">
+    <button class="tab-btn active" data-stave="1">Stave I</button>
+    <button class="tab-btn" data-stave="2">Stave II</button>
+    <button class="tab-btn" data-stave="3">Stave III</button>
+    <button class="tab-btn" data-stave="4">Stave IV</button>
+    <button class="tab-btn" data-stave="5">Stave V</button>
+    <input class="search" id="searchInput" placeholder="Filter by tag (e.g. S1-P1-S1, P12) or keyword (e.g. door-nail, Marley)..." />
+    <button class="toggle-btn" id="toggleAllBtn">👁 Show All Answers</button>
+  </div>
+
+  <div class="pager">
+    <span id="pageInfo"></span>
+    <div style="display:flex;gap:8px">
+      <button class="toggle-btn" id="prevBtn">← Prev 25</button>
+      <button class="toggle-btn" id="nextBtn">Next 25 →</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+
+  <div class="pager">
+    <span id="pageInfoBot"></span>
+    <div style="display:flex;gap:8px">
+      <button class="toggle-btn" id="prevBtn2">← Prev 25</button>
+      <button class="toggle-btn" id="nextBtn2">Next 25 →</button>
+    </div>
+  </div>
+</main>
+<script>
+let DATA = null, activeStave = 1, page = 0, showAll = false;
+const PER_PAGE = 25;
+
+async function init() {
+  const res = await fetch("../data/study_qa.json");
+  DATA = await res.json();
+  const s = DATA.stats;
+  document.getElementById("statsRow").innerHTML = `
+    <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences (100%)</span>
+    <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Atomic Literal Questions</span>
+    <span class="stat-pill">💡 ${s.literaryQuestions.toLocaleString()} Literary &amp; Metaphor Questions</span>
+    <span class="stat-pill">🎭 ${s.characterNotes.toLocaleString()} Character Context Notes</span>
+  `;
+  render();
+}
+
+function getFiltered() {
+  const st = DATA.staves.find(x => x.stave === activeStave);
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  if (!q) return st.items;
+  return st.items.filter(it =>
+    it.tag.toLowerCase().includes(q) ||
+    it.inlineTag.toLowerCase().includes(q) ||
+    it.text.toLowerCase().includes(q) ||
+    it.characters.some(c => c.name.toLowerCase().includes(q))
+  );
+}
+
+function render() {
+  if (!DATA) return;
+  const items = getFiltered();
+  const maxPage = Math.max(0, Math.ceil(items.length / PER_PAGE) - 1);
+  if (page > maxPage) page = maxPage;
+  const slice = items.slice(page * PER_PAGE, (page + 1) * PER_PAGE);
+  const info = `Showing ${items.length ? page*PER_PAGE + 1 : 0}–${Math.min(items.length, (page+1)*PER_PAGE)} of ${items.length} sentences (Stave ${activeStave})`;
+  document.getElementById("pageInfo").textContent = info;
+  document.getElementById("pageInfoBot").textContent = info;
+
+  document.getElementById("list").innerHTML = slice.map(it => {
+    const readerUrl = `../index.html?stave=${activeStave}&p=${it.p}&s=${it.s}`;
+    const litHtml = it.literalQA.map(q => `
+      <div class="qa-item">
+        <p class="q-line">Q: ${q.q}</p>
+        <p class="a-line ${showAll ? "show" : ""}"><strong>Model Answer:</strong> ${q.a}</p>
+        <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle Answer" : "Show Answer"}</button>
+      </div>`).join("");
+    const infHtml = it.literaryQA.map(q => `
+      <div class="qa-item">
+        <p class="q-line">💡 ${q.q}</p>
+        <p class="a-line ${showAll ? "show" : ""}"><strong>Literary Insight:</strong> ${q.a}</p>
+        <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle Insight" : "Show Insight"}</button>
+      </div>`).join("");
+    const chrHtml = it.characters.length ? `
+      <div class="sec-title chr">🎭 Characters &amp; Allusions in This Sentence</div>
+      ${it.characters.map(c => `<div class="char-box"><strong>${c.name}:</strong> ${c.note}</div>`).join("")}` : "";
+    return `<article class="card">
+      <div class="card-top">
+        <span class="tag">${it.tag}</span>
+        <a class="reader-link" href="${readerUrl}">▶ Open in Karaoke Reader</a>
+      </div>
+      <p class="quote">${it.text}</p>
+      <div class="sec-title lit">✅ Atomic Comprehension Check (Answerable Directly from Text)</div>
+      ${litHtml}
+      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Inference</div>
+      ${infHtml}
+      ${chrHtml}
+    </article>`;
+  }).join("");
+}
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeStave = Number(btn.dataset.stave);
+    page = 0;
+    render();
+  });
+});
+document.getElementById("searchInput").addEventListener("input", () => { page = 0; render(); });
+document.getElementById("toggleAllBtn").addEventListener("click", e => {
+  showAll = !showAll;
+  e.target.textContent = showAll ? "🙈 Hide All Answers" : "👁 Show All Answers";
+  render();
+});
+const prev = () => { if (page > 0) { page--; render(); window.scrollTo({top:0, behavior:"smooth"}); } };
+const next = () => { page++; render(); window.scrollTo({top:0, behavior:"smooth"}); };
+document.getElementById("prevBtn").onclick = prev;
+document.getElementById("prevBtn2").onclick = prev;
+document.getElementById("nextBtn").onclick = next;
+document.getElementById("nextBtn2").onclick = next;
+init();
+</script>
+</body>
+</html>
