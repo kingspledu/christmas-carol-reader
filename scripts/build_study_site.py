@@ -467,7 +467,7 @@ STUDY_HTML = r"""<!DOCTYPE html>
     <button class="tab-btn" data-stave="4">Stave IV</button>
     <button class="tab-btn" data-stave="5">Stave V</button>
     <input class="search" id="searchInput" placeholder="Search tag (S1-P1-S1, P12) or keyword (humbug, fog, Marley)..." />
-    <button class="toggle-btn" id="toggleAllBtn">👁 Show All Answers</button>
+    <button class="toggle-btn" id="toggleAllBtn">🙈 Hide All Answers (Quiz Mode)</button>
   </div>
 
   <div class="pager">
@@ -489,7 +489,7 @@ STUDY_HTML = r"""<!DOCTYPE html>
   </div>
 </main>
 <script>
-let DATA = null, activeStave = 1, page = 0, showAll = false;
+let DATA = null, activeStave = 1, page = 0, showAll = true;
 const PER_PAGE = 25;
 
 async function init() {
@@ -498,6 +498,7 @@ async function init() {
   const s = DATA.stats;
   document.getElementById("statsRow").innerHTML = `
     <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences</span>
+    <span class="stat-pill">✔ ${(s.literalQuestions + s.descriptionIntentQuestions + s.speakerIntentQuestions + s.literaryQuestions).toLocaleString()} Q&amp;As (100% Answered)</span>
     <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Literal Checks</span>
     <span class="stat-pill">🎨 ${s.descriptionIntentQuestions.toLocaleString()} Description-Intent Qs</span>
     <span class="stat-pill">🗣️ ${s.speakerIntentQuestions.toLocaleString()} Speaker-Intent Qs</span>
@@ -519,12 +520,18 @@ function getFiltered() {
   );
 }
 
+function toggleOne(btn) {
+  const ans = btn.previousElementSibling;
+  const shown = ans.classList.toggle("show");
+  btn.textContent = shown ? "Hide Answer" : "Show Answer";
+}
+
 function qaBlock(arr, icon, ansLabel) {
   return (arr || []).map(q => `
     <div class="qa-item">
       <p class="q-line">${icon} ${q.q}</p>
       <p class="a-line ${showAll ? "show" : ""}"><strong>${ansLabel}:</strong> ${q.a}</p>
-      <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle" : "Show Answer"}</button>
+      <button class="ans-btn" onclick="toggleOne(this)">${showAll ? "Hide Answer" : "Show Answer"}</button>
     </div>`).join("");
 }
 
@@ -574,7 +581,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 document.getElementById("searchInput").addEventListener("input", () => { page = 0; render(); });
 document.getElementById("toggleAllBtn").addEventListener("click", e => {
   showAll = !showAll;
-  e.target.textContent = showAll ? "🙈 Hide All Answers" : "👁 Show All Answers";
+  e.target.textContent = showAll ? "🙈 Hide All Answers (Quiz Mode)" : "👁 Show All Answers";
   render();
 });
 const prev = () => { if (page > 0) { page--; render(); window.scrollTo({top:0, behavior:"smooth"}); } };
