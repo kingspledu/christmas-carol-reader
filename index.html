@@ -185,8 +185,8 @@
 <script>
 let book = null, audioManifest = null, stave1Scenes = {};
 let currentStave = 1, activeSentId = null, activeWordEl = null;
-let wordNodes = [], wordTimes = [];
-let fontPx = 22;
+let wordNodes = [], wordTimes = [], storyStartSec = 0;
+let fontPx = 22, rafId = null;
 
 const PLATE_FALLBACK = {
   1: "assets/enhanced/01.jpg",
@@ -367,18 +367,35 @@ async function loadStave(num) {
     });
   });
 
-  // Upgrade automatically if Whisper word-level JSON exists
+  // Upgrade automatically to exact pre-aligned word-level JSON (skips LibriVox cast roll call!)
+  storyStartSec = 0;
   try {
-    const wRes = await fetch(`data/sync_stave${currentStave}.json`);
-    if (wRes.ok) {
-      const wd = await wRes.json();
-      if (wd.words && wd.words.length > 50) {
-        wordTimes = applyWhisperTimings(wd.words, wordNodes);
-        syncStatus.textContent = "Whisper Word Sync ✓";
+    const aRes2 = await fetch(`data/aligned_stave${currentStave}.json`);
+    if (aRes2.ok) {
+      const ad = await aRes2.json();
+      if (ad.times && ad.times.length === wordNodes.length) {
+        wordTimes = ad.times.map(pair => ({ start: pair[0], end: pair[1] }));
+        storyStartSec = ad.storyStartSec || 0;
+        syncStatus.textContent = `Exact Word Sync ✓ (${ad.exactMatchPct}%)`;
         syncStatus.classList.remove("est");
       }
     }
   } catch (e) {}
+
+  // If no pre-aligned JSON yet, fall back to raw whisper JSON if present
+  if (syncStatus.classList.contains("est")) {
+    try {
+      const wRes = await fetch(`data/sync_stave${currentStave}.json`);
+      if (wRes.ok) {
+        const wd = await wRes.json();
+        if (wd.words && wd.words.length > 50) {
+          wordTimes = applyWhisperTimings(wd.words, wordNodes);
+          syncStatus.textContent = "Whisper Word Sync ✓";
+          syncStatus.classList.remove("est");
+        }
+      }
+    } catch (e) {}
+  }
 
   textPane.scrollTop = 0;
   hudScene.textContent = `STAVE ${currentStave}`;
@@ -431,14 +448,31 @@ function updateSync(t) {
   }
 }
 
+function rafLoop() {
+  if (!audio.paused) {
+    updateSync(audio.currentTime);
+    rafId = requestAnimationFrame(rafLoop);
+  }
+}
 audio.addEventListener("timeupdate", () => {
   const dur = audio.duration || audioManifest.staves[String(currentStave)].durationSec;
   timeLbl.textContent = `${fmt(audio.currentTime)} / ${fmt(dur)}`;
   seekBar.value = Math.round((audio.currentTime / dur) * 1000);
   updateSync(audio.currentTime);
 });
-audio.addEventListener("play", () => playBtn.textContent = "⏸ Pause");
-audio.addEventListener("pause", () => playBtn.textContent = "▶ Play");
+audio.addEventListener("play", () => {
+  playBtn.textContent = "⏸ Pause";
+  // Auto-skip LibriVox cast credits intro so Play starts cleanly at word 1 ("Marley was dead...")!
+  if (storyStartSec > 5 && audio.currentTime < storyStartSec - 2) {
+    audio.currentTime = storyStartSec;
+  }
+  cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(rafLoop);
+});
+audio.addEventListener("pause", () => {
+  playBtn.textContent = "▶ Play";
+  cancelAnimationFrame(rafId);
+});
 playBtn.addEventListener("click", () => audio.paused ? audio.play() : audio.pause());
 seekBar.addEventListener("input", () => {
   const dur = audio.duration || audioManifest.staves[String(currentStave)].durationSec;
