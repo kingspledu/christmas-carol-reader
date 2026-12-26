@@ -1,7 +1,7 @@
 """
-Builds the complete American English Sentence-by-Sentence Reading Comprehension
-& Literary Analysis Study Website (study/index.html + data/study_qa.json)
-covering ALL 1,753 sentences across Staves 1-5 with identical numbering (S#-P#-S#).
+Builds the complete American English Sentence-by-Sentence Reading Comprehension,
+Description-Intent, Speaker-Intent, & Literary Analysis Study Website
+(study/index.html + data/study_qa.json) covering ALL 1,753 sentences across Staves 1-5.
 """
 import os, re, json
 
@@ -64,7 +64,6 @@ CHAR_CONTEXT = [
      "One of the spectral visitors guiding Scrooge through memory, empathy, and consequence to save his soul."),
 ]
 
-# Hand-crafted literary spotlight entries for iconic key sentences
 SPOTLIGHT = {
     "S1-P1-S1": [
         {"q": "Why does Dickens open the entire novella with such a blunt, short sentence ('Marley was dead: to begin with')?",
@@ -88,103 +87,240 @@ SPOTLIGHT = {
     ],
 }
 
+# Descriptive imagery cues -> atomic "Why did Dickens describe it this way?" explanations
+DESC_CUES = [
+    (r"\b(cold|frosty|icy|frozen|bleak|biting|chill|shiver|winter)\b",
+     "Why does Dickens emphasize the cold/frosty imagery ('{hit}') here?",
+     "To physically mirror Scrooge's emotional frigidity and make the reader feel the harsh, uncharitable atmosphere of Victorian winter."),
+    (r"\b(fog|mist|dark|darkness|gloom|gloomy|shadow|shadows|dim|dismal|murky|black)\b",
+     "Why does Dickens describe the scene with dark/foggy imagery ('{hit}')?",
+     "To create suspense, moral blindness, and eerie isolation — showing a world cut off from clarity and human warmth."),
+    (r"\b(fire|flame|blaze|glow|bright|light|luminous|warm|warmth|candle|hearth|sunlight)\b",
+     "Why does Dickens highlight light or warmth ('{hit}') in this description?",
+     "To symbolize hope, compassion, truth, or the comforting presence of human fellowship pushing back against the darkness."),
+    (r"\b(chain|chains|fettered|padlock|cash-box|ledger|iron|steel|heavy|weight)\b",
+     "Why does Dickens describe heavy metal or financial objects ('{hit}') here?",
+     "To turn abstract greed and materialism into a visible, crushing physical burden that traps the soul."),
+    (r"\b(transparent|ghostly|spectral|pale|livid|ghastly|horrible|dreadful|hollow)\b",
+     "Why does Dickens use eerie physical description ('{hit}') here?",
+     "To heighten supernatural terror and show how spiritual emptiness leaves a haunting, unnatural trace."),
+    (r"\b(pointed|shrivelled|shriveled|wiry|thin|gaunt|pinched|stiff|hard|sharp|covetous|squeezing|grasping)\b",
+     "Why does Dickens describe the character's appearance/manner as '{hit}'?",
+     "To make Scrooge's inner stinginess immediately visible on his body — as if years of greed literally sculpted his face and posture."),
+    (r"\b(merry|cheerful|jovial|laugh|laughing|smile|smiling|happy|joy|glowing|rosy|hearty|feast|pudding|turkey|goose)\b",
+     "Why does Dickens use warm, festive description ('{hit}') here?",
+     "To celebrate genuine human joy and abundance, contrasting starkly with Scrooge's bleak, penny-pinching isolation."),
+    (r"\b(poor|ragged|meagre|crutch|tiny|frail|pale|threadbare|patched|humble|starved|wretched)\b",
+     "Why does Dickens include this detail of poverty or fragility ('{hit}')?",
+     "To stir the reader's empathy and expose the cruel gap between Victorian wealth and the quiet dignity of struggling families."),
+    (r"\b(trembling|shook|shuddered|knees|clutched|weeping|tears|sobbing|faltered)\b",
+     "Why does Dickens describe this physical reaction ('{hit}') instead of just naming the emotion?",
+     "Showing the involuntary bodily reaction makes the character's fear, grief, or awakening feel raw, immediate, and undeniable."),
+    (r"\b(bell|bells|clock|chime|toll|midnight|stroke|hour)\b",
+     "Why does Dickens draw attention to sound or time ('{hit}') here?",
+     "To build dramatic countdown tension and remind both Scrooge and the reader that time to change is running out."),
+]
+
 def split_clauses_for_atomic_qa(text):
-    """Break a sentence into smallest atomic factual Q&As answerable directly from the sentence."""
     qa = []
     clean = text.strip()
     if not clean:
         return qa
 
-    # 1. Dialogue detection: “quote,” said/cried/replied Speaker...
     m_dlg = re.match(r'^[\u201c"]([^\u201d"]+)[\u201d"]\s*,?\s*(said|cried|replied|asked|returned|exclaimed|observed|muttered|pursued|answered|whispered|interposed|shouted|growled)\s+([^,.!?]+)', clean, re.I)
     if m_dlg:
         quote, verb, speaker = m_dlg.group(1).strip(), m_dlg.group(2).lower(), m_dlg.group(3).strip()
-        qa.append({"q": f"Who spoke in this sentence?", "a": speaker.rstrip(".;:")})
-        qa.append({"q": f"What exact words did {speaker.rstrip('.;:')} say?", "a": f"\"{quote}\""})
+        sp = speaker.rstrip(".;:")
+        qa.append({"q": "Who spoke in this sentence?", "a": sp})
+        qa.append({"q": f"What exact words did {sp} say?", "a": f"\"{quote}\""})
         rest = clean[m_dlg.end():].strip(" ,;—-")
         if len(rest) > 12:
             qa.append({"q": "What extra action or detail happened as those words were spoken?", "a": rest})
         return qa
 
-    # 2. Pure quoted line without speaker tag
     if (clean.startswith("“") or clean.startswith('"')) and (clean.endswith("”") or clean.endswith('"')):
         qa.append({"q": "What is being stated or exclaimed in this line of dialogue?", "a": clean})
         return qa
 
-    # 3. Multi-clause sentence splitting (semicolons, colons, coordinating conjunctions)
     parts = [p.strip(" ,;:") for p in re.split(r";\s+|:\s+|\s+—\s+|\s+and\s+(?=(?:he|she|it|they|the|scrooge|marley|bob|fred|his|her|there|was|were)\b)", clean, flags=re.I) if len(p.strip()) >= 8]
     if len(parts) >= 2:
-        for idx, part in enumerate(parts[:4], 1):
-            if idx == 1:
-                qa.append({"q": "What is the first detail or event stated in this sentence?", "a": part})
-            elif idx == 2:
-                qa.append({"q": "What second detail or action follows right after?", "a": part})
-            elif idx == 3:
-                qa.append({"q": "What additional fact is added next?", "a": part})
-            else:
-                qa.append({"q": "How does the sentence conclude?", "a": part})
+        prompts = [
+            "What is the first detail or event stated in this sentence?",
+            "What second detail or action follows right after?",
+            "What additional fact is added next?",
+            "How does the sentence conclude?",
+        ]
+        for idx, part in enumerate(parts[:4]):
+            qa.append({"q": prompts[idx], "a": part})
     else:
-        # Single-clause atomic decomposition: Who/What + What happened/detail
         m_sub = re.match(r"^(Scrooge|Marley|Bob Cratchit|Bob|Fred|The Ghost|The Spirit|The Phantom|The clerk|His nephew|Mrs\. Cratchit|Tiny Tim|Mr\. Fezziwig|Belle|Fan|He|She|It|They)\b\s+(.+)", clean)
         if m_sub:
             subj, pred = m_sub.group(1), m_sub.group(2).strip()
-            qa.append({"q": f"Who or what is the focus of this sentence?", "a": subj})
+            qa.append({"q": "Who or what is the focus of this sentence?", "a": subj})
             qa.append({"q": f"What did {subj} do, feel, or experience here?", "a": f"{subj} {pred}"})
         else:
             qa.append({"q": "What exact fact or image does this sentence state?", "a": clean})
     return qa
 
+def build_description_intent_qa(text):
+    """Atomic Q&As explaining WHY Dickens chose each specific descriptive detail in this sentence."""
+    out = []
+    seen_q = set()
+    # 1. Explicit simile / metaphor breakdown
+    for m_sim in re.finditer(r"\b(as [a-z]+ as (?:a |an )?[a-z'-]+(?:\s+[a-z'-]+)?|like (?:a |an )?[a-z'-]+(?:\s+[a-z'-]+){0,2})", text, re.I):
+        ph = m_sim.group(1)
+        q = f"Why did Dickens describe it using the vivid comparison \"{ph}\"?"
+        if q not in seen_q:
+            seen_q.add(q)
+            out.append({
+                "q": q,
+                "a": f"Comparing it to \"{ph}\" lets the reader instantly picture and feel the exact texture, mood, or irony rather than reading a dry plain statement."
+            })
+    # 2. Sensory / symbolic / visual cues (up to 3 atomic details per sentence!)
+    for pat, q_tmpl, ans in DESC_CUES:
+        m = re.search(pat, text, re.I)
+        if m:
+            hit = m.group(1)
+            q = q_tmpl.format(hit=hit)
+            if q not in seen_q:
+                seen_q.add(q)
+                out.append({"q": q, "a": ans})
+        if len(out) >= 3:
+            break
+    # 3. Fallback concrete descriptive phrasing analysis (never empty!)
+    if not out:
+        # Split on comma/semicolon to pinpoint the exact descriptive detail
+        clauses = [c.strip() for c in re.split(r"[,;—:]", text) if len(c.strip()) >= 10]
+        if len(clauses) >= 2:
+            out.append({
+                "q": f"Why did Dickens include the specific opening detail \"{clauses[0][:75]}\"?",
+                "a": "To anchor the scene in concrete Victorian reality and set up the exact rhythm and mood for what follows."
+            })
+            out.append({
+                "q": f"Why did Dickens follow it with \"{clauses[1][:75]}\"?",
+                "a": "To sharpen the contrast, deepen the characterization, or move the reader's eye directly to the next beat of the scene."
+            })
+        else:
+            out.append({
+                "q": "Why did Dickens choose this exact wording and level of detail here?",
+                "a": "Dickens keeps the phrasing crisp and visual so the reader experiences the pacing and emotional weight directly inside the moment."
+            })
+    return out[:3]
+
+def infer_utterance_intent(quote, speaker_hint="", full_text=""):
+    """Analyze the speaker's underlying psychological/communicative intent for an atomic utterance."""
+    ql = quote.lower()
+    sp = speaker_hint or "the speaker"
+    t_all = full_text.lower()
+
+    if any(k in ql for k in ("humbug", "good afternoon", "nonsense", "rubbish", "fool", "idiot")):
+        return f"To dismiss the other person's warmth or argument abruptly and keep emotional walls locked tight."
+    if any(k in ql for k in ("merry christmas", "god bless", "god save", "happy new year", "hallo")):
+        return f"To express genuine goodwill, warmth, and joyful human fellowship without holding anything back."
+    if any(k in ql for k in ("prison", "workhouse", "treadmill", "poor law", "surplus population")):
+        return f"To deflect moral responsibility for the poor by hiding behind cold, legalistic excuses."
+    if any(k in ql for k in ("mercy", "spare me", "forgive", "implore", "pity", "tell me", "am i that man", "i will honour", "i am not the man")):
+        return f"To plead desperately for a second chance, showing that pride has broken down into genuine humility and repentance."
+    if any(k in ql for k in ("beware", "warning", "chain", "mankind", "business", "doom", "condemned", "three spirits")):
+        return f"To shock Scrooge awake to the spiritual consequences of selfishness before it is too late."
+    if "?" in quote:
+        if "scrooge" in sp.lower() or "scrooge" in t_all:
+            return f"To test, challenge, or urgently verify what is happening rather than accepting it blindly."
+        return f"To draw out a reaction, invite honesty, or guide the listener toward a deeper realization."
+    if "!" in quote:
+        return f"To break through hesitation with sudden, unfiltered emotion — urgency, amazement, anger, or delight."
+    if any(k in ql for k in ("yes", "no", "i do", "i don't", "i can", "i will", "certainly", "indeed")):
+        return f"To give a direct, firm stance — signaling either stubborn resistance or clear acceptance."
+    return f"To communicate {sp}'s immediate attitude and steer the conversation toward what matters most to them in this moment."
+
+def build_speaker_intent_qa(text):
+    """Atomic Q&As breaking down the speaker's (or narrator's) intent clause by clause."""
+    out = []
+    # Extract all quoted utterances in the sentence
+    quotes = re.findall(r'[\u201c"]([^\u201d"]+)[\u201d"]', text)
+    m_sp = re.search(r'\b(said|cried|replied|asked|returned|exclaimed|observed|muttered|pursued|answered|whispered|interposed|shouted|growled)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)', text)
+    speaker = m_sp.group(2) if m_sp else ""
+
+    if quotes:
+        for idx, qtxt in enumerate(quotes):
+            # Split multi-sentence / multi-beat quotes into atomic utterances!
+            beats = [b.strip() for b in re.split(r'(?<=[.!?—])\s+', qtxt.strip()) if len(b.strip()) >= 2]
+            for beat in beats[:3]:
+                who = speaker if speaker else "the speaker"
+                out.append({
+                    "q": f"What is {who}'s intent in saying \"{beat}\"?",
+                    "a": infer_utterance_intent(beat, speaker, text),
+                })
+                if len(out) >= 3:
+                    break
+            if len(out) >= 3:
+                break
+        # If there's a speech-verb/tone modifier (e.g. "caustic and cold", "trembling", "imploringly"), add an atomic tone-intent Q!
+        if m_sp:
+            verb = m_sp.group(1).lower()
+            if verb in ("cried", "exclaimed", "muttered", "whispered", "growled", "shouted", "returned"):
+                out.append({
+                    "q": f"What does the delivery verb \"{verb}\" reveal about {speaker}'s underlying intent or emotion?",
+                    "a": f"Using \"{verb}\" instead of a neutral \"said\" shows that {speaker} is speaking with heightened emotion — revealing what they feel underneath the literal words."
+                })
+    else:
+        # Pure narration -> break down the NARRATOR'S rhetorical intent atomically!
+        t = text.lower()
+        if any(k in t for k in ("mind!", "i do not mean", "you will therefore", "permit me", "repeat", "emphatically", "there is no doubt")):
+            out.append({
+                "q": "What is the narrator's intent in speaking so directly and emphatically to the reader here?",
+                "a": "The narrator acts like a lively fireside storyteller, intentionally building trust and comic rapport so the reader stays hooked."
+            })
+        else:
+            clauses = [c.strip() for c in re.split(r";\s+|:\s+|\s+—\s+", text) if len(c.strip()) >= 12]
+            if len(clauses) >= 2:
+                out.append({
+                    "q": f"What is the narrator's intent in stating \"{clauses[0][:70]}\" first?",
+                    "a": "To establish the immediate visual or factual anchor of the moment before pivoting to its deeper consequence."
+                })
+                out.append({
+                    "q": f"What is the narrator's intent in adding \"{clauses[1][:70]}\"?",
+                    "a": "To sharpen the emotional payoff, irony, or tension so the reader feels the full impact of the scene."
+                })
+            else:
+                out.append({
+                    "q": "What is the narrator's storytelling intent in this sentence?",
+                    "a": "To control the scene's pacing and steer the reader's sympathy, curiosity, or unease toward the next turning point."
+                })
+    return out[:3]
+
 def build_literary_qa(tag, text):
-    """Generate literary implication, metaphor, foreshadowing, and motivation questions."""
     if tag in SPOTLIGHT:
         return SPOTLIGHT[tag]
     lit = []
     t = text.lower()
-    # Simile / metaphor detection
     m_sim = re.search(r"\b(as [a-z]+ as (?:a |an )?[a-z'-]+(?:\s+[a-z'-]+)?|like (?:a |an )?[a-z'-]+(?:\s+[a-z'-]+){0,2})", text, re.I)
     if m_sim:
         phrase = m_sim.group(1)
         lit.append({
-            "q": f"Why does Dickens use the comparison \"{phrase}\"? What mood or deeper meaning does it create?",
-            "a": f"The vivid figurative image \"{phrase}\" turns an abstract idea into something instantly visual and memorable, sharpening the emotional tone of the scene."
+            "q": f"What deeper literary implication or metaphor is hidden in \"{phrase}\"?",
+            "a": f"The figurative image \"{phrase}\" compresses character judgment and atmosphere into one memorable picture."
         })
-    # Contrast / irony cue
     if re.search(r"\b(but|yet|however|though|although|instead)\b", t):
         lit.append({
-            "q": "What contrast or tension does this sentence highlight, and why is it important to the character's state of mind?",
-            "a": "The turning word introduces a sharp contrast between outward appearances, expectations, and deeper reality — a hallmark of Dickens' irony."
+            "q": "What contrast or irony does this sentence imply?",
+            "a": "The turning conjunction exposes a gap between outward appearance or expectation and inner moral truth."
         })
-    # Emotion / atmosphere / symbolism cues
-    if any(k in t for k in ("cold", "frost", "fog", "dark", "gloom", "shadow", "icy", "bleak")):
-        lit.append({
-            "q": "How does the weather or darkness in this sentence mirror Scrooge's inner emotional condition?",
-            "a": "Dickens uses pathetic fallacy — external cold, fog, and darkness symbolize Scrooge's frozen empathy and spiritual isolation."
-        })
-    elif any(k in t for k in ("fire", "warm", "light", "bright", "glow", "merry", "laugh", "cheerful", "bless", "christmas")):
-        lit.append({
-            "q": "What does the warmth, light, or joy in this sentence symbolize in contrast to Scrooge's world?",
-            "a": "Warmth and light represent human connection, generosity, and moral awakening — the exact forces challenging Scrooge's isolation."
-        })
-    elif any(k in t for k in ("chain", "ghost", "phantom", "spectre", "spirit", "grave", "death", "bell", "warning")):
-        lit.append({
-            "q": "What warning or foreshadowing is implied by the supernatural imagery here?",
-            "a": "The eerie detail signals that selfish choices carry inescapable moral consequences, pushing Scrooge closer to self-examination."
-        })
-    elif "?" in text or "!" in text:
-        lit.append({
-            "q": "Why does the speaker express this line with such strong emotion or questioning? What is their unspoken motive?",
-            "a": "The exclamation or question reveals the speaker's immediate emotional instinct — whether defensiveness, disbelief, urgency, or heartfelt sincerity."
-        })
-    else:
-        lit.append({
-            "q": "Why did Dickens include this specific detail here? How does it move the scene or character arc forward?",
-            "a": "Dickens layers concrete Victorian details to ground the story in reality and build momentum toward the scene's emotional turning point."
-        })
+    if not lit:
+        if any(k in t for k in ("chain", "ghost", "phantom", "spectre", "spirit", "grave", "death", "warning")):
+            lit.append({
+                "q": "What foreshadowing or moral lesson is implied by this moment?",
+                "a": "It warns that selfish indifference carries lasting consequences, foreshadowing Scrooge's need for redemption."
+            })
+        else:
+            lit.append({
+                "q": "What larger theme of A Christmas Carol does this sentence connect to?",
+                "a": "It reinforces Dickens' central contrast between cold isolation/greed and warm human solidarity."
+            })
     return lit[:2]
 
 def find_character_notes(text):
-    notes = []
-    seen = set()
+    notes, seen = [], set()
     for pat, name, desc in CHAR_CONTEXT:
         if name not in seen and re.search(pat, text, re.I):
             seen.add(name)
@@ -192,9 +328,7 @@ def find_character_notes(text):
     return notes
 
 study_staves = []
-total_lit = 0
-total_inf = 0
-total_cnotes = 0
+tot_lit = tot_desc = tot_sp = tot_inf = tot_chr = 0
 
 for st in book["staves"]:
     sn = st["stave"]
@@ -205,56 +339,50 @@ for st in book["staves"]:
         for s in blk["sentences"]:
             tag = s["fullTag"]
             lqa = split_clauses_for_atomic_qa(s["text"])
+            dqa = build_description_intent_qa(s["text"])
+            sqa = build_speaker_intent_qa(s["text"])
             iqa = build_literary_qa(tag, s["text"])
             cn  = find_character_notes(s["text"])
-            total_lit += len(lqa)
-            total_inf += len(iqa)
-            total_cnotes += len(cn)
+            tot_lit += len(lqa); tot_desc += len(dqa); tot_sp += len(sqa); tot_inf += len(iqa); tot_chr += len(cn)
             items.append({
-                "id": s["id"],
-                "tag": tag,
-                "inlineTag": s["inlineTag"],
-                "p": s["stavePara"],
-                "s": s["staveSent"],
-                "text": s["text"],
+                "id": s["id"], "tag": tag, "inlineTag": s["inlineTag"],
+                "p": s["stavePara"], "s": s["staveSent"], "text": s["text"],
                 "literalQA": lqa,
+                "descIntentQA": dqa,
+                "speakerIntentQA": sqa,
                 "literaryQA": iqa,
                 "characters": cn,
             })
-    study_staves.append({
-        "stave": sn,
-        "heading": st["heading"],
-        "title": st["title"],
-        "count": len(items),
-        "items": items,
-    })
+    study_staves.append({"stave": sn, "heading": st["heading"], "title": st["title"], "count": len(items), "items": items})
 
 out_json = os.path.join(PROJ, "data", "study_qa.json")
 json.dump({
-    "title": "A Christmas Carol — Sentence-by-Sentence Comprehension & Literary Analysis (American English)",
+    "title": "A Christmas Carol — Sentence-by-Sentence Comprehension, Description Intent, Speaker Intent & Literary Guide (American English)",
     "stats": {
         "sentences": sum(x["count"] for x in study_staves),
-        "literalQuestions": total_lit,
-        "literaryQuestions": total_inf,
-        "characterNotes": total_cnotes,
+        "literalQuestions": tot_lit,
+        "descriptionIntentQuestions": tot_desc,
+        "speakerIntentQuestions": tot_sp,
+        "literaryQuestions": tot_inf,
+        "characterNotes": tot_chr,
     },
     "staves": study_staves,
 }, open(out_json, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 print(f"Saved {out_json} ({os.path.getsize(out_json)//1024} KB)")
-print(f"Sentences: {sum(x['count'] for x in study_staves)} | Literal Qs: {total_lit} | Literary Qs: {total_inf} | Char Notes: {total_cnotes}")
+print(f"Sentences: {sum(x['count'] for x in study_staves)} | Literal: {tot_lit} | Desc-Intent: {tot_desc} | Speaker-Intent: {tot_sp} | Literary: {tot_inf} | Char Notes: {tot_chr}")
 
 STUDY_HTML = r"""<!DOCTYPE html>
 <html lang="en-US">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>A Christmas Carol — Sentence-by-Sentence Q&amp;A &amp; Literary Guide (American English)</title>
+<title>A Christmas Carol — Sentence Q&amp;A, Description &amp; Speaker Intent Guide (American English)</title>
 <style>
   :root {
     --bg: #0e1015; --surface: #151821; --card: #1b1f2b; --border: #2a3042;
     --ink: #eef0f5; --muted: #98a1b5; --gold: #e0b05c; --teal: #6cc5cf;
-    --crimson: #b84444; --ok: #4cb382; --radius: 14px;
+    --purple: #b892f5; --coral: #f08a6c; --ok: #4cb382; --radius: 14px;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -268,13 +396,13 @@ STUDY_HTML = r"""<!DOCTYPE html>
   nav a { color: var(--muted); text-decoration: none; font-size: 13px; margin-left: 12px;
     padding: 6px 10px; border-radius: 8px; }
   nav a:hover, nav a.active { color: var(--ink); background: var(--card); }
-  main { max-width: 1060px; margin: 0 auto; padding: 24px 18px 80px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 18px 80px; }
   h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 32px); }
   .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
-  .stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-  .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px;
-    border-radius: 999px; font-size: 12.5px; color: var(--gold); font-weight: 600; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 11px;
+    border-radius: 999px; font-size: 12px; color: var(--gold); font-weight: 600; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
   .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted);
     padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
   .tab-btn.active, .tab-btn:hover { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
@@ -285,7 +413,7 @@ STUDY_HTML = r"""<!DOCTYPE html>
   .toggle-btn:hover { background: var(--teal); color: #0c1218; border-color: var(--teal); }
   .pager { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; font-size: 13px; color: var(--muted); }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px 20px; margin-bottom: 14px; }
+    padding: 18px 20px; margin-bottom: 16px; }
   .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
   .tag { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
     background: rgba(224,176,92,.16); color: var(--gold); padding: 3px 9px; border-radius: 999px; }
@@ -295,13 +423,15 @@ STUDY_HTML = r"""<!DOCTYPE html>
   .quote { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.55;
     color: #fffbf2; margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--gold); }
   .sec-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    margin: 12px 0 6px; display: flex; align-items: center; gap: 6px; }
+    margin: 13px 0 6px; display: flex; align-items: center; gap: 6px; }
   .sec-title.lit { color: var(--ok); }
+  .sec-title.desc { color: var(--purple); }
+  .sec-title.spk { color: var(--coral); }
   .sec-title.inf { color: var(--teal); }
   .sec-title.chr { color: var(--gold); }
   .qa-item { background: #131620; border: 1px solid #262c3d; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; }
   .q-line { font-size: 14px; font-weight: 600; color: #eceff6; margin: 0; }
-  .a-line { font-size: 13.5px; color: #b9e6d0; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed #2b3347; display: none; }
+  .a-line { font-size: 13.5px; color: #cde8da; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed #2b3347; display: none; }
   .a-line.show { display: block; }
   .ans-btn { margin-top: 6px; background: transparent; border: 1px solid #39425a; color: var(--muted);
     font-size: 11.5px; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
@@ -315,7 +445,7 @@ STUDY_HTML = r"""<!DOCTYPE html>
 <header>
   <div class="brand">
     <span class="badge">AMERICAN ENGLISH STUDY</span>
-    <strong>A Christmas Carol — Sentence Q&amp;A &amp; Literary Guide</strong>
+    <strong>A Christmas Carol — Complete Sentence Q&amp;A &amp; Intent Guide</strong>
   </div>
   <nav>
     <a href="../index.html">← Web Reader</a>
@@ -325,8 +455,8 @@ STUDY_HTML = r"""<!DOCTYPE html>
   </nav>
 </header>
 <main>
-  <h1>Sentence-by-Sentence Comprehension &amp; Literary Analysis</h1>
-  <p class="sub">Every single sentence of <em>A Christmas Carol</em> (1843) with identical numbering (<code>S#-P#-S#</code>), broken into atomic literal questions (answerable directly from the text), deeper literary &amp; metaphor questions, and contextual character notes in American English.</p>
+  <h1>Sentence-by-Sentence Comprehension, Description Intent &amp; Speaker Intent</h1>
+  <p class="sub">All 1,753 sentences of <em>A Christmas Carol</em> (1843) with identical numbering (<code>S#-P#-S#</code>) — featuring atomic literal checks, <strong>why Dickens described each detail that way</strong>, <strong>each speaker/narrator's exact intent</strong>, literary implications, and character context in American English.</p>
 
   <div class="stats-row" id="statsRow">Loading 1,753 sentences…</div>
 
@@ -336,7 +466,7 @@ STUDY_HTML = r"""<!DOCTYPE html>
     <button class="tab-btn" data-stave="3">Stave III</button>
     <button class="tab-btn" data-stave="4">Stave IV</button>
     <button class="tab-btn" data-stave="5">Stave V</button>
-    <input class="search" id="searchInput" placeholder="Filter by tag (e.g. S1-P1-S1, P12) or keyword (e.g. door-nail, Marley)..." />
+    <input class="search" id="searchInput" placeholder="Search tag (S1-P1-S1, P12) or keyword (humbug, fog, Marley)..." />
     <button class="toggle-btn" id="toggleAllBtn">👁 Show All Answers</button>
   </div>
 
@@ -367,10 +497,12 @@ async function init() {
   DATA = await res.json();
   const s = DATA.stats;
   document.getElementById("statsRow").innerHTML = `
-    <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences (100%)</span>
-    <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Atomic Literal Questions</span>
-    <span class="stat-pill">💡 ${s.literaryQuestions.toLocaleString()} Literary &amp; Metaphor Questions</span>
-    <span class="stat-pill">🎭 ${s.characterNotes.toLocaleString()} Character Context Notes</span>
+    <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences</span>
+    <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Literal Checks</span>
+    <span class="stat-pill">🎨 ${s.descriptionIntentQuestions.toLocaleString()} Description-Intent Qs</span>
+    <span class="stat-pill">🗣️ ${s.speakerIntentQuestions.toLocaleString()} Speaker-Intent Qs</span>
+    <span class="stat-pill">💡 ${s.literaryQuestions.toLocaleString()} Literary Qs</span>
+    <span class="stat-pill">🎭 ${s.characterNotes.toLocaleString()} Character Notes</span>
   `;
   render();
 }
@@ -387,6 +519,15 @@ function getFiltered() {
   );
 }
 
+function qaBlock(arr, icon, ansLabel) {
+  return (arr || []).map(q => `
+    <div class="qa-item">
+      <p class="q-line">${icon} ${q.q}</p>
+      <p class="a-line ${showAll ? "show" : ""}"><strong>${ansLabel}:</strong> ${q.a}</p>
+      <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle" : "Show Answer"}</button>
+    </div>`).join("");
+}
+
 function render() {
   if (!DATA) return;
   const items = getFiltered();
@@ -399,18 +540,6 @@ function render() {
 
   document.getElementById("list").innerHTML = slice.map(it => {
     const readerUrl = `../index.html?stave=${activeStave}&p=${it.p}&s=${it.s}`;
-    const litHtml = it.literalQA.map(q => `
-      <div class="qa-item">
-        <p class="q-line">Q: ${q.q}</p>
-        <p class="a-line ${showAll ? "show" : ""}"><strong>Model Answer:</strong> ${q.a}</p>
-        <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle Answer" : "Show Answer"}</button>
-      </div>`).join("");
-    const infHtml = it.literaryQA.map(q => `
-      <div class="qa-item">
-        <p class="q-line">💡 ${q.q}</p>
-        <p class="a-line ${showAll ? "show" : ""}"><strong>Literary Insight:</strong> ${q.a}</p>
-        <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle Insight" : "Show Insight"}</button>
-      </div>`).join("");
     const chrHtml = it.characters.length ? `
       <div class="sec-title chr">🎭 Characters &amp; Allusions in This Sentence</div>
       ${it.characters.map(c => `<div class="char-box"><strong>${c.name}:</strong> ${c.note}</div>`).join("")}` : "";
@@ -420,10 +549,14 @@ function render() {
         <a class="reader-link" href="${readerUrl}">▶ Open in Karaoke Reader</a>
       </div>
       <p class="quote">${it.text}</p>
-      <div class="sec-title lit">✅ Atomic Comprehension Check (Answerable Directly from Text)</div>
-      ${litHtml}
-      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Inference</div>
-      ${infHtml}
+      <div class="sec-title lit">✅ Atomic Literal Check (Answer Directly from Text)</div>
+      ${qaBlock(it.literalQA, "Q:", "Model Answer")}
+      <div class="sec-title desc">🎨 Why Dickens Described It This Way (Atomic Description Intent)</div>
+      ${qaBlock(it.descIntentQA, "🎨", "Why This Description")}
+      <div class="sec-title spk">🗣️ Speaker / Narrator Intent (Atomic Utterance Intent)</div>
+      ${qaBlock(it.speakerIntentQA, "🗣️", "Speaker Intent")}
+      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Theme</div>
+      ${qaBlock(it.literaryQA, "💡", "Literary Insight")}
       ${chrHtml}
     </article>`;
   }).join("");
@@ -458,4 +591,4 @@ init();
 
 with open(os.path.join(STUDY_DIR, "index.html"), "w", encoding="utf-8") as f:
     f.write(STUDY_HTML)
-print("Generated study/index.html:", len(STUDY_HTML)//1024, "KB")
+print("Updated study/index.html:", len(STUDY_HTML)//1024, "KB")

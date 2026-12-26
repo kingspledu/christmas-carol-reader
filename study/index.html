@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>A Christmas Carol — Sentence-by-Sentence Q&amp;A &amp; Literary Guide (American English)</title>
+<title>A Christmas Carol — Sentence Q&amp;A, Description &amp; Speaker Intent Guide (American English)</title>
 <style>
   :root {
     --bg: #0e1015; --surface: #151821; --card: #1b1f2b; --border: #2a3042;
     --ink: #eef0f5; --muted: #98a1b5; --gold: #e0b05c; --teal: #6cc5cf;
-    --crimson: #b84444; --ok: #4cb382; --radius: 14px;
+    --purple: #b892f5; --coral: #f08a6c; --ok: #4cb382; --radius: 14px;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -22,13 +22,13 @@
   nav a { color: var(--muted); text-decoration: none; font-size: 13px; margin-left: 12px;
     padding: 6px 10px; border-radius: 8px; }
   nav a:hover, nav a.active { color: var(--ink); background: var(--card); }
-  main { max-width: 1060px; margin: 0 auto; padding: 24px 18px 80px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 24px 18px 80px; }
   h1 { margin: 0 0 6px; font-size: clamp(22px, 3vw, 32px); }
   .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
-  .stats-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-  .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 12px;
-    border-radius: 999px; font-size: 12.5px; color: var(--gold); font-weight: 600; }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .stat-pill { background: var(--surface); border: 1px solid var(--border); padding: 6px 11px;
+    border-radius: 999px; font-size: 12px; color: var(--gold); font-weight: 600; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
   .tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--muted);
     padding: 8px 14px; border-radius: 999px; font-size: 13px; cursor: pointer; }
   .tab-btn.active, .tab-btn:hover { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 700; }
@@ -39,7 +39,7 @@
   .toggle-btn:hover { background: var(--teal); color: #0c1218; border-color: var(--teal); }
   .pager { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; font-size: 13px; color: var(--muted); }
   .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px 20px; margin-bottom: 14px; }
+    padding: 18px 20px; margin-bottom: 16px; }
   .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
   .tag { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
     background: rgba(224,176,92,.16); color: var(--gold); padding: 3px 9px; border-radius: 999px; }
@@ -49,13 +49,15 @@
   .quote { font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.55;
     color: #fffbf2; margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--gold); }
   .sec-title { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-    margin: 12px 0 6px; display: flex; align-items: center; gap: 6px; }
+    margin: 13px 0 6px; display: flex; align-items: center; gap: 6px; }
   .sec-title.lit { color: var(--ok); }
+  .sec-title.desc { color: var(--purple); }
+  .sec-title.spk { color: var(--coral); }
   .sec-title.inf { color: var(--teal); }
   .sec-title.chr { color: var(--gold); }
   .qa-item { background: #131620; border: 1px solid #262c3d; border-radius: 10px; padding: 10px 12px; margin-bottom: 7px; }
   .q-line { font-size: 14px; font-weight: 600; color: #eceff6; margin: 0; }
-  .a-line { font-size: 13.5px; color: #b9e6d0; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed #2b3347; display: none; }
+  .a-line { font-size: 13.5px; color: #cde8da; margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed #2b3347; display: none; }
   .a-line.show { display: block; }
   .ans-btn { margin-top: 6px; background: transparent; border: 1px solid #39425a; color: var(--muted);
     font-size: 11.5px; padding: 3px 8px; border-radius: 6px; cursor: pointer; }
@@ -69,7 +71,7 @@
 <header>
   <div class="brand">
     <span class="badge">AMERICAN ENGLISH STUDY</span>
-    <strong>A Christmas Carol — Sentence Q&amp;A &amp; Literary Guide</strong>
+    <strong>A Christmas Carol — Complete Sentence Q&amp;A &amp; Intent Guide</strong>
   </div>
   <nav>
     <a href="../index.html">← Web Reader</a>
@@ -79,8 +81,8 @@
   </nav>
 </header>
 <main>
-  <h1>Sentence-by-Sentence Comprehension &amp; Literary Analysis</h1>
-  <p class="sub">Every single sentence of <em>A Christmas Carol</em> (1843) with identical numbering (<code>S#-P#-S#</code>), broken into atomic literal questions (answerable directly from the text), deeper literary &amp; metaphor questions, and contextual character notes in American English.</p>
+  <h1>Sentence-by-Sentence Comprehension, Description Intent &amp; Speaker Intent</h1>
+  <p class="sub">All 1,753 sentences of <em>A Christmas Carol</em> (1843) with identical numbering (<code>S#-P#-S#</code>) — featuring atomic literal checks, <strong>why Dickens described each detail that way</strong>, <strong>each speaker/narrator's exact intent</strong>, literary implications, and character context in American English.</p>
 
   <div class="stats-row" id="statsRow">Loading 1,753 sentences…</div>
 
@@ -90,7 +92,7 @@
     <button class="tab-btn" data-stave="3">Stave III</button>
     <button class="tab-btn" data-stave="4">Stave IV</button>
     <button class="tab-btn" data-stave="5">Stave V</button>
-    <input class="search" id="searchInput" placeholder="Filter by tag (e.g. S1-P1-S1, P12) or keyword (e.g. door-nail, Marley)..." />
+    <input class="search" id="searchInput" placeholder="Search tag (S1-P1-S1, P12) or keyword (humbug, fog, Marley)..." />
     <button class="toggle-btn" id="toggleAllBtn">👁 Show All Answers</button>
   </div>
 
@@ -121,10 +123,12 @@ async function init() {
   DATA = await res.json();
   const s = DATA.stats;
   document.getElementById("statsRow").innerHTML = `
-    <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences (100%)</span>
-    <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Atomic Literal Questions</span>
-    <span class="stat-pill">💡 ${s.literaryQuestions.toLocaleString()} Literary &amp; Metaphor Questions</span>
-    <span class="stat-pill">🎭 ${s.characterNotes.toLocaleString()} Character Context Notes</span>
+    <span class="stat-pill">📖 ${s.sentences.toLocaleString()} Sentences</span>
+    <span class="stat-pill">✅ ${s.literalQuestions.toLocaleString()} Literal Checks</span>
+    <span class="stat-pill">🎨 ${s.descriptionIntentQuestions.toLocaleString()} Description-Intent Qs</span>
+    <span class="stat-pill">🗣️ ${s.speakerIntentQuestions.toLocaleString()} Speaker-Intent Qs</span>
+    <span class="stat-pill">💡 ${s.literaryQuestions.toLocaleString()} Literary Qs</span>
+    <span class="stat-pill">🎭 ${s.characterNotes.toLocaleString()} Character Notes</span>
   `;
   render();
 }
@@ -141,6 +145,15 @@ function getFiltered() {
   );
 }
 
+function qaBlock(arr, icon, ansLabel) {
+  return (arr || []).map(q => `
+    <div class="qa-item">
+      <p class="q-line">${icon} ${q.q}</p>
+      <p class="a-line ${showAll ? "show" : ""}"><strong>${ansLabel}:</strong> ${q.a}</p>
+      <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle" : "Show Answer"}</button>
+    </div>`).join("");
+}
+
 function render() {
   if (!DATA) return;
   const items = getFiltered();
@@ -153,18 +166,6 @@ function render() {
 
   document.getElementById("list").innerHTML = slice.map(it => {
     const readerUrl = `../index.html?stave=${activeStave}&p=${it.p}&s=${it.s}`;
-    const litHtml = it.literalQA.map(q => `
-      <div class="qa-item">
-        <p class="q-line">Q: ${q.q}</p>
-        <p class="a-line ${showAll ? "show" : ""}"><strong>Model Answer:</strong> ${q.a}</p>
-        <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle Answer" : "Show Answer"}</button>
-      </div>`).join("");
-    const infHtml = it.literaryQA.map(q => `
-      <div class="qa-item">
-        <p class="q-line">💡 ${q.q}</p>
-        <p class="a-line ${showAll ? "show" : ""}"><strong>Literary Insight:</strong> ${q.a}</p>
-        <button class="ans-btn" onclick="this.previousElementSibling.classList.toggle('show')">${showAll ? "Toggle Insight" : "Show Insight"}</button>
-      </div>`).join("");
     const chrHtml = it.characters.length ? `
       <div class="sec-title chr">🎭 Characters &amp; Allusions in This Sentence</div>
       ${it.characters.map(c => `<div class="char-box"><strong>${c.name}:</strong> ${c.note}</div>`).join("")}` : "";
@@ -174,10 +175,14 @@ function render() {
         <a class="reader-link" href="${readerUrl}">▶ Open in Karaoke Reader</a>
       </div>
       <p class="quote">${it.text}</p>
-      <div class="sec-title lit">✅ Atomic Comprehension Check (Answerable Directly from Text)</div>
-      ${litHtml}
-      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Inference</div>
-      ${infHtml}
+      <div class="sec-title lit">✅ Atomic Literal Check (Answer Directly from Text)</div>
+      ${qaBlock(it.literalQA, "Q:", "Model Answer")}
+      <div class="sec-title desc">🎨 Why Dickens Described It This Way (Atomic Description Intent)</div>
+      ${qaBlock(it.descIntentQA, "🎨", "Why This Description")}
+      <div class="sec-title spk">🗣️ Speaker / Narrator Intent (Atomic Utterance Intent)</div>
+      ${qaBlock(it.speakerIntentQA, "🗣️", "Speaker Intent")}
+      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Theme</div>
+      ${qaBlock(it.literaryQA, "💡", "Literary Insight")}
       ${chrHtml}
     </article>`;
   }).join("");
