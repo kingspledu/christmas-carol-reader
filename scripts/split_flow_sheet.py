@@ -32,7 +32,9 @@ def find_center_divider(is_white, axis, lo_frac=0.44, hi_frac=0.56):
     if best_val < 0.75:
         # Fallback to exact midpoint
         return n // 2, n // 2
-    idxs = np.where(window >= max(0.85, best_val - 0.08))[0] + lo
+    idxs = np.where(window >= max(0.70, best_val - 0.08))[0] + lo
+    if len(idxs) == 0:
+        return n // 2, n // 2
     return int(idxs[0]), int(idxs[-1])
 
 def trim_white_border(im, white_thresh=240, max_trim=220):
