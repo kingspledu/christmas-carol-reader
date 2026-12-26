@@ -64,13 +64,40 @@
     transform-origin: center center; transition: opacity .35s ease; will-change: transform;
   }
   .scene-hud {
-    position: absolute; left: 10px; right: 10px; bottom: 10px;
-    background: linear-gradient(transparent, rgba(0,0,0,.82));
-    padding: 18px 12px 10px; border-radius: 0 0 10px 10px;
+    position: absolute; left: 10px; right: 10px; bottom: 8px;
+    background: linear-gradient(transparent, rgba(0,0,0,.78));
+    padding: 10px 12px 6px; border-radius: 0 0 10px 10px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font-size: 11.5px; color: #dcdcdc; display: flex; flex-wrap: wrap; gap: 6px;
+    font-size: 11px; color: #dcdcdc; display: flex; flex-wrap: wrap; gap: 6px;
     align-items: center; justify-content: space-between; pointer-events: none;
   }
+  /* Cinema-grade Korean Subtitle Overlay on the 1:1 Illustration */
+  .ko-sub-wrap {
+    position: absolute; left: 14px; right: 14px; bottom: 44px;
+    display: flex; justify-content: center; pointer-events: none; z-index: 12;
+    transition: opacity .2s ease;
+  }
+  .ko-sub-wrap.hidden { opacity: 0; }
+  .ko-sub-box {
+    background: rgba(8, 10, 14, 0.80);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 224, 150, 0.22);
+    color: #fffdf7;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: clamp(14px, 1.55vw, 20px);
+    font-weight: 500;
+    line-height: 1.48;
+    letter-spacing: -0.01em;
+    text-align: center;
+    padding: 9px 16px;
+    border-radius: 12px;
+    max-width: 94%;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.9);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    word-break: keep-all;
+  }
+  .ko-sub-box:empty { display: none; }
   .hud-pill {
     background: rgba(20,22,28,0.82); border: 1px solid rgba(212,163,89,.4);
     color: var(--accent); padding: 2px 8px; border-radius: 999px; font-weight: 600;
@@ -203,6 +230,7 @@
     </select>
     <button id="fontMinus" title="Smaller text">A−</button>
     <button id="fontPlus" title="Larger text (up to 70pt)">A+</button>
+    <button id="subToggleBtn" class="active" title="Toggle Korean Subtitles on Illustration">🇰🇷 자막 ON</button>
     <input class="jump-input" id="jumpInput" placeholder="e.g. P12-S38" title="Jump to Paragraph/Sentence (e.g. P12-S38 or S2-P4-S9)" />
   </div>
   <div class="bar-group">
@@ -219,6 +247,9 @@
       <img id="sceneImg" src="assets/enhanced/bookcover.jpg" alt="Scene illustration" />
     </div>
     <div class="zoom-badge" id="zoomBadge">1.0×</div>
+    <div class="ko-sub-wrap" id="koSubWrap">
+      <div class="ko-sub-box" id="koSubBox"></div>
+    </div>
     <div class="scene-hud">
       <span class="hud-pill" id="hudScene">READY</span>
       <span class="hud-pill" id="hudLoc">1843 First Edition</span>
@@ -276,7 +307,8 @@
 </div>
 
 <script>
-let book = null, audioManifest = null, staveScenes = {}, vocabEntries = [], vocabWordIdx = -1;
+let book = null, audioManifest = null, staveScenes = {}, koSubs = {}, vocabEntries = [], vocabWordIdx = -1;
+let showKoSub = localStorage.getItem("cc_ko_sub") !== "off";
 let currentStave = 1, activeSentId = null, activeWordEl = null;
 let wordNodes = [], wordTimes = [], storyStartSec = 0;
 let fontPx = 22, rafId = null;
@@ -298,6 +330,9 @@ const sceneImg = document.getElementById("sceneImg");
 const hudScene = document.getElementById("hudScene");
 const hudLoc = document.getElementById("hudLoc");
 const hudAngle = document.getElementById("hudAngle");
+const koSubWrap = document.getElementById("koSubWrap");
+const koSubBox = document.getElementById("koSubBox");
+const subToggleBtn = document.getElementById("subToggleBtn");
 const textPane = document.getElementById("textPane");
 const textContent = document.getElementById("textContent");
 const syncStatus = document.getElementById("syncStatus");
@@ -322,6 +357,7 @@ async function init() {
   document.documentElement.style.setProperty("--vocab-scale", savedScale);
   document.getElementById("vcScale").value = savedScale;
   document.getElementById("vcScaleLbl").textContent = savedScale + "×";
+  applySubToggleUI();
   await Promise.all([1, 2, 3, 4, 5].map(async n => {
     try {
       const sRes = await fetch(`flow/stave${n}/scenes.json`);
@@ -546,13 +582,47 @@ async function loadStave(num) {
     } catch (e) {}
   }
 
+  // Load Korean subtitle map for this Stave (lightweight per-Stave JSON)
+  loadKoSubs(currentStave);
+
   textPane.scrollTop = 0;
   hudScene.textContent = `STAVE ${currentStave}`;
   hudLoc.textContent = st.title;
   hudAngle.textContent = "LibriVox Full-Cast Dramatic Reading";
 }
 
+function applySubToggleUI() {
+  koSubWrap.classList.toggle("hidden", !showKoSub);
+  subToggleBtn.classList.toggle("active", showKoSub);
+  subToggleBtn.textContent = showKoSub ? "🇰🇷 자막 ON" : "🇰🇷 자막 OFF";
+}
+
+subToggleBtn.addEventListener("click", () => {
+  showKoSub = !showKoSub;
+  localStorage.setItem("cc_ko_sub", showKoSub ? "on" : "off");
+  applySubToggleUI();
+});
+
+async function loadKoSubs(staveNum) {
+  try {
+    const r = await fetch(`data/ko_stave${staveNum}.json?v=1`);
+    if (r.ok) {
+      const m = await r.json();
+      Object.assign(koSubs, m);
+      if (activeSentId && koSubs[activeSentId]) {
+        koSubBox.textContent = koSubs[activeSentId];
+      } else {
+        const firstSent = textContent.querySelector(".sent");
+        if (firstSent && koSubs[firstSent.dataset.sid]) {
+          koSubBox.textContent = koSubs[firstSent.dataset.sid];
+        }
+      }
+    }
+  } catch (e) {}
+}
+
 function trySetSceneImage(sid) {
+  koSubBox.textContent = koSubs[sid] || "";
   const sc = staveScenes[sid];
   if (sc) {
     hudScene.textContent = `${sid.toUpperCase()} · #${sc.sentenceIndex}`;
