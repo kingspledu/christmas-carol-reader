@@ -276,7 +276,7 @@
 </div>
 
 <script>
-let book = null, audioManifest = null, stave1Scenes = {}, vocabEntries = [], vocabWordIdx = -1;
+let book = null, audioManifest = null, staveScenes = {}, vocabEntries = [], vocabWordIdx = -1;
 let currentStave = 1, activeSentId = null, activeWordEl = null;
 let wordNodes = [], wordTimes = [], storyStartSec = 0;
 let fontPx = 22, rafId = null;
@@ -322,13 +322,15 @@ async function init() {
   document.documentElement.style.setProperty("--vocab-scale", savedScale);
   document.getElementById("vcScale").value = savedScale;
   document.getElementById("vcScaleLbl").textContent = savedScale + "×";
-  try {
-    const sRes = await fetch("flow/stave1/scenes.json");
-    if (sRes.ok) {
-      const sd = await sRes.json();
-      sd.scenes.forEach(sc => stave1Scenes[sc.id] = sc);
-    }
-  } catch (e) {}
+  await Promise.all([1, 2, 3, 4, 5].map(async n => {
+    try {
+      const sRes = await fetch(`flow/stave${n}/scenes.json`);
+      if (sRes.ok) {
+        const sd = await sRes.json();
+        (sd.scenes || []).forEach(sc => staveScenes[sc.id] = sc);
+      }
+    } catch (e) {}
+  }));
   await loadStave(1);
   handleQueryJump();
 }
@@ -551,7 +553,7 @@ async function loadStave(num) {
 }
 
 function trySetSceneImage(sid) {
-  const sc = stave1Scenes[sid];
+  const sc = staveScenes[sid];
   if (sc) {
     hudScene.textContent = `${sid.toUpperCase()} · #${sc.sentenceIndex}`;
     hudLoc.textContent = `${sc.locationId} ${sc.locationName}`;

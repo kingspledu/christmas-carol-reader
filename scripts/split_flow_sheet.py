@@ -35,7 +35,7 @@ def find_center_divider(is_white, axis, lo_frac=0.44, hi_frac=0.56):
     idxs = np.where(window >= max(0.85, best_val - 0.08))[0] + lo
     return int(idxs[0]), int(idxs[-1])
 
-def trim_white_border(im, white_thresh=240, max_trim=24):
+def trim_white_border(im, white_thresh=240, max_trim=220):
     arr = np.array(im)
     is_white = np.all(arr >= white_thresh, axis=2)
     h, w = is_white.shape
