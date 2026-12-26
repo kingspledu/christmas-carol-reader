@@ -117,7 +117,7 @@
 <script>
 const STATS = {"sentences": 1753, "literalQuestions": 2811, "descriptionIntentQuestions": 2541, "speakerIntentQuestions": 2097, "literaryQuestions": 1766, "characterNotes": 880};
 const STAVE_CACHE = {};
-const DATA_VER = "v3";
+const DATA_VER = "v4";
 let activeStave = 1, page = 0, showAll = true;
 const PER_PAGE = 25;
 
@@ -201,7 +201,7 @@ function render() {
   document.getElementById("list").innerHTML = slice.map(it => {
     const readerUrl = `../index.html?stave=${activeStave}&p=${it.p}&s=${it.s}`;
     const chrHtml = (it.characters || []).length ? `
-      <div class="sec-title chr">🎭 Characters &amp; Allusions in This Sentence</div>
+      <div class="sec-title chr">🎭 People &amp; Stories in This Sentence</div>
       ${it.characters.map(c => `<div class="char-box"><strong>${c.name}:</strong> ${c.note}</div>`).join("")}` : "";
     return `<article class="card">
       <div class="card-top">
@@ -209,14 +209,14 @@ function render() {
         <a class="reader-link" href="${readerUrl}">▶ Open in Karaoke Reader</a>
       </div>
       <p class="quote">${it.text}</p>
-      <div class="sec-title lit">✅ Atomic Literal Check (Answer Directly from Text)</div>
-      ${qaBlock(it.literalQA, "Q:", "Model Answer")}
-      <div class="sec-title desc">🎨 Why Dickens Described It This Way (Atomic Description Intent)</div>
-      ${qaBlock(it.descIntentQA, "🎨", "Why This Description")}
-      <div class="sec-title spk">🗣️ Speaker / Narrator Intent (Atomic Utterance Intent)</div>
-      ${qaBlock(it.speakerIntentQA, "🗣️", "Speaker Intent")}
-      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Theme</div>
-      ${qaBlock(it.literaryQA, "💡", "Literary Insight")}
+      <div class="sec-title lit">✅ Check What Happened (Easy Answer from the Text)</div>
+      ${qaBlock(it.literalQA, "Q:", "Answer")}
+      <div class="sec-title desc">🎨 Why the Writer Described It This Way</div>
+      ${qaBlock(it.descIntentQA, "🎨", "Answer")}
+      <div class="sec-title spk">🗣️ Why the Speaker or Storyteller Said This</div>
+      ${qaBlock(it.speakerIntentQA, "🗣️", "Answer")}
+      <div class="sec-title inf">💡 Hidden Meaning &amp; Big Idea</div>
+      ${qaBlock(it.literaryQA, "💡", "Answer")}
       ${chrHtml}
     </article>`;
   }).join("");

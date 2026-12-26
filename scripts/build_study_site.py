@@ -12,113 +12,113 @@ os.makedirs(STUDY_DIR, exist_ok=True)
 
 book = json.load(open(BOOK_PATH, encoding="utf-8"))
 
-# Contextual American English character & allusion encyclopedia
+# Kid-friendly (Grades 1-3 American English) character & story notes
 CHAR_CONTEXT = [
     (r"\bScrooge\b|\bEbenezer\b", "Ebenezer Scrooge",
-     "The protagonist — a wealthy, cold-hearted London moneylender who begins the story isolated by greed and undergoes a complete moral awakening."),
+     "The main character. He is a rich, grumpy old man who only cares about money at first, then learns to be kind."),
     (r"\bMarley\b|\bJacob\b", "Jacob Marley",
-     "Scrooge's late business partner who died seven years earlier on Christmas Eve; his shackled ghost returns to warn Scrooge to change his ways."),
+     "Scrooge's old business partner who died seven years ago. His ghost comes back in heavy chains to warn Scrooge."),
     (r"\bCratchit\b|\bBob\b|\bclerk\b", "Bob Cratchit",
-     "Scrooge's underpaid, humble, devoted office clerk who supports a large, loving family in Camden Town despite harsh poverty."),
+     "Scrooge's kind office helper. He gets very little pay, but he loves his family very much."),
     (r"\bFred\b|\bnephew\b", "Fred (Scrooge's Nephew)",
-     "The cheerful son of Scrooge's late sister Fan; he embodies unconditional warmth, generosity, and persistent family love."),
-    (r"\bHamlet\b", "Hamlet (Literary Allusion)",
-     "The prince in Shakespeare's tragedy 'Hamlet' — Dickens jokes that just as we must know Hamlet's father is dead for his ghost to amaze us, we must be 100% sure Marley is dead."),
-    (r"\bDunstan\b", "Saint Dunstan (Folklore Allusion)",
-     "A 10th-century English archbishop famous in legend for pinching the Devil's nose with red-hot blacksmith tongs."),
+     "Scrooge's cheerful nephew. He is always warm, happy, and kind to his grumpy uncle."),
+    (r"\bHamlet\b", "Hamlet (Famous Story)",
+     "A prince from a famous play with a ghost. The writer jokes that we must be sure Marley is dead, just like Hamlet's dad."),
+    (r"\bDunstan\b", "Saint Dunstan (Old Folktale)",
+     "A famous man from an old story who pinched the Devil's nose with hot tongs."),
     (r"\bFan\b", "Fan (Scrooge's Little Sister)",
-     "Scrooge's deeply affectionate younger sister (Fred's mother), who once rescued young Ebenezer from his lonely boarding school."),
+     "Scrooge's sweet little sister and Fred's mom. Long ago, she brought young Scrooge home from his lonely school."),
     (r"\bFezziwig\b", "Mr. Fezziwig",
-     "Scrooge's joyful, generous former master during his apprenticeship — proof that an employer can create immense happiness with modest means."),
+     "Scrooge's fun and kind old boss. He threw happy Christmas parties and showed that money is not everything."),
     (r"\bWilkins\b", "Dick Wilkins",
-     "Young Scrooge's upbeat fellow apprentice at Fezziwig's warehouse who adored Ebenezer."),
+     "Young Scrooge's friendly coworker at Mr. Fezziwig's shop."),
     (r"\bBelle\b", "Belle",
-     "Young Scrooge's former fiancée, who sorrowfully broke off their engagement when she realized money had replaced her in his heart."),
+     "The woman young Scrooge once loved. She left him because he started loving money more than her."),
     (r"\bTiny Tim\b|\bTim\b", "Tiny Tim Cratchit",
-     "Bob Cratchit's frail, crippled youngest son who walks with a wooden crutch yet radiates boundless gratitude and hope ('God bless us, every one!')."),
+     "Bob Cratchit's small, sick youngest son. He uses a crutch, yet he is always thankful and says, 'God bless us, every one!'"),
     (r"\bMrs\.\s*Cratchit\b", "Mrs. Cratchit",
-     "Bob's spirited, hardworking wife who dresses her worn gown in cheap ribbons and fiercely loves her family."),
+     "Bob's hardworking, loving wife. She works hard to make Christmas special for her kids."),
     (r"\bMartha\b", "Martha Cratchit",
-     "The eldest Cratchit daughter, working long hours as a milliner's apprentice to help feed the family."),
+     "The oldest Cratchit daughter. She works long hours at a hat shop to help her family."),
     (r"\bPeter\b", "Peter Cratchit",
-     "The eldest Cratchit son, proudly wearing his father's oversized starched shirt collar on Christmas Day."),
+     "The oldest Cratchit son. He proudly wears his dad's big shirt collar on Christmas Day."),
     (r"\bBelinda\b", "Belinda Cratchit",
-     "One of the younger Cratchit daughters helping prepare the Christmas goose and pudding."),
+     "One of the younger Cratchit girls. She helps cook the Christmas dinner."),
     (r"\bTopper\b", "Topper",
-     "Fred's witty, playful bachelor friend who joins the Christmas parlor games and secretly admires the plump sister."),
+     "Fred's funny friend who plays games at Fred's Christmas party."),
     (r"\bplump sister\b", "The Plump Sister",
-     "Fred's wife's charming sister in a lace tucker, a lively guest at Fred's Christmas night party."),
+     "The cheerful sister of Fred's wife. She is a fun guest at Fred's Christmas party."),
     (r"\bniece\b", "Fred's Wife (Scrooge's Niece)",
-     "Fred's graceful, musically gifted wife who warmly hosts Christmas night and plays the harp."),
-    (r"\bIgnorance\b|\bWant\b", "Ignorance & Want (Allegorical Figures)",
-     "Two starved, feral children hidden beneath the Ghost of Christmas Present's robe, representing society's neglect of education and poverty."),
+     "Fred's kind wife. She welcomes guests to Christmas dinner and plays the harp."),
+    (r"\bIgnorance\b|\bWant\b", "Ignorance & Want",
+     "Two hungry, sad kids under the Spirit's robe. They stand for people who have no school and no food."),
     (r"\bOld Joe\b|\bJoe\b", "Old Joe",
-     "A shady London slum pawnshop dealer who buys stolen belongings stripped from Scrooge's unattended deathbed."),
+     "A mean shopkeeper who buys stolen things in a dark part of town."),
     (r"\bDilber\b|\bcharwoman\b", "Mrs. Dilber",
-     "Scrooge's charwoman (housecleaner) who, in the grim future vision, loots his bed-curtains and blankets after his lonely death."),
+     "Scrooge's housecleaner. In the scary future, she takes Scrooge's things after he dies alone."),
     (r"\bCaroline\b", "Caroline & Her Husband",
-     "A poor young couple deeply in debt to Scrooge; in the future vision, his death brings them bittersweet relief because a new creditor might show mercy."),
-    (r"\bAli Baba\b|\bOrson\b|\bValentine\b", "Storybook Figures (Allusion)",
-     "Characters from 'The Arabian Nights' and old chivalric tales that comforted lonely young Scrooge during his solitary school holidays."),
-    (r"\bGhost\b|\bSpirit\b|\bPhantom\b|\bSpectre\b", "Supernatural Spirit",
-     "One of the spectral visitors guiding Scrooge through memory, empathy, and consequence to save his soul."),
+     "A poor young couple who owe Scrooge money. They hope a new lender will be kinder to them."),
+    (r"\bAli Baba\b|\bOrson\b|\bValentine\b", "Storybook Friends",
+     "Heroes from old adventure books that kept lonely young Scrooge company at school."),
+    (r"\bGhost\b|\bSpirit\b|\bPhantom\b|\bSpectre\b", "A Christmas Spirit",
+     "A magical visitor who shows Scrooge his past, present, or future to help him change."),
 ]
 
 SPOTLIGHT = {
     "S1-P1-S1": [
-        {"q": "Why does Dickens open the entire novella with such a blunt, short sentence ('Marley was dead: to begin with')?",
-         "a": "To grab the reader's attention immediately and establish an undeniable factual foundation so Marley's supernatural return later feels shocking and real."},
+        {"q": "Why does the story start with such a short line ('Marley was dead: to begin with')?",
+         "a": "It grabs our attention fast and makes sure we know Marley is really dead before his ghost shows up."},
     ],
     "S1-P1-S2": [
-        {"q": "Why does the narrator insist there is 'no doubt whatever'?",
-         "a": "Dickens is playfully preparing us for a ghost story: if there were any doubt that Marley was dead, the ghost's appearance wouldn't be miraculous."},
+        {"q": "Why does the storyteller say there is 'no doubt whatever'?",
+         "a": "If we did not know Marley was dead, seeing his ghost later would not feel spooky or amazing."},
     ],
     "S1-P2-S1": [
-        {"q": "What does the idiom 'as dead as a door-nail' add to the tone of the opening?",
-         "a": "It adds lively, conversational humor and shows the narrator's witty, personal storytelling voice right from the first page."},
+        {"q": "Why does the storyteller use the funny phrase 'as dead as a door-nail'?",
+         "a": "It makes the story sound playful and friendly, like someone telling a fun ghost story to us."},
     ],
     "S1-P5-S1": [
-        {"q": "What does calling Scrooge 'a squeezing, wrenching, grasping, scraping, clutching, covetous, old sinner' imply about his daily life?",
-         "a": "The rapid-fire list of seven harsh verbs shows that greed isn't just a flaw for Scrooge — it consumes every physical and moral action he takes."},
+        {"q": "Why does the writer use seven mean words in a row to describe Scrooge?",
+         "a": "It shows that Scrooge is super greedy all the time, not just once in a while."},
     ],
     "S1-P5-S2": [
-        {"q": "What do the two similes 'hard and sharp as flint' and 'solitary as an oyster' suggest about Scrooge's inner nature?",
-         "a": "'Flint' suggests coldness that resists human warmth yet hides a buried spark, while 'oyster' hints that a precious pearl (his buried goodness) might still be locked inside his hard shell."},
+        {"q": "What do 'hard as flint' and 'alone as an oyster' tell us about Scrooge?",
+         "a": "He is hard and closed up on the outside, like a shell. Still, a good heart might be hiding inside."},
     ],
 }
 
-# Descriptive imagery cues -> atomic "Why did Dickens describe it this way?" explanations
+# Kid-friendly (Grades 1-3) "Why did the writer describe it this way?" cues
 DESC_CUES = [
     (r"\b(cold|frosty|icy|frozen|bleak|biting|chill|shiver|winter)\b",
-     "Why does Dickens emphasize the cold/frosty imagery ('{hit}') here?",
-     "To physically mirror Scrooge's emotional frigidity and make the reader feel the harsh, uncharitable atmosphere of Victorian winter."),
+     "Why does the writer mention the cold ('{hit}') here?",
+     "The cold weather matches Scrooge's cold heart. It helps us feel how chilly and unfriendly it is."),
     (r"\b(fog|mist|dark|darkness|gloom|gloomy|shadow|shadows|dim|dismal|murky|black)\b",
-     "Why does Dickens describe the scene with dark/foggy imagery ('{hit}')?",
-     "To create suspense, moral blindness, and eerie isolation — showing a world cut off from clarity and human warmth."),
+     "Why does the writer describe it as dark or foggy ('{hit}')?",
+     "The dark and fog make the scene feel spooky and lonely."),
     (r"\b(fire|flame|blaze|glow|bright|light|luminous|warm|warmth|candle|hearth|sunlight)\b",
-     "Why does Dickens highlight light or warmth ('{hit}') in this description?",
-     "To symbolize hope, compassion, truth, or the comforting presence of human fellowship pushing back against the darkness."),
+     "Why does the writer show light or warmth ('{hit}') here?",
+     "Light and warmth show hope, kindness, and happy people together."),
     (r"\b(chain|chains|fettered|padlock|cash-box|ledger|iron|steel|heavy|weight)\b",
-     "Why does Dickens describe heavy metal or financial objects ('{hit}') here?",
-     "To turn abstract greed and materialism into a visible, crushing physical burden that traps the soul."),
+     "Why does the writer describe heavy metal or money things ('{hit}')?",
+     "It shows how being too greedy feels like carrying a heavy weight that traps you."),
     (r"\b(transparent|ghostly|spectral|pale|livid|ghastly|horrible|dreadful|hollow)\b",
-     "Why does Dickens use eerie physical description ('{hit}') here?",
-     "To heighten supernatural terror and show how spiritual emptiness leaves a haunting, unnatural trace."),
+     "Why does the writer use spooky words like '{hit}' here?",
+     "It makes the ghost feel scary and shows that something is not right."),
     (r"\b(pointed|shrivelled|shriveled|wiry|thin|gaunt|pinched|stiff|hard|sharp|covetous|squeezing|grasping)\b",
-     "Why does Dickens describe the character's appearance/manner as '{hit}'?",
-     "To make Scrooge's inner stinginess immediately visible on his body — as if years of greed literally sculpted his face and posture."),
+     "Why does the writer describe the person as '{hit}'?",
+     "It lets us see Scrooge's mean, tight-fisted ways right on his face and body."),
     (r"\b(merry|cheerful|jovial|laugh|laughing|smile|smiling|happy|joy|glowing|rosy|hearty|feast|pudding|turkey|goose)\b",
-     "Why does Dickens use warm, festive description ('{hit}') here?",
-     "To celebrate genuine human joy and abundance, contrasting starkly with Scrooge's bleak, penny-pinching isolation."),
+     "Why does the writer use happy, festive words like '{hit}'?",
+     "It shows real joy and sharing. This is the opposite of Scrooge's lonely life."),
     (r"\b(poor|ragged|meagre|crutch|tiny|frail|pale|threadbare|patched|humble|starved|wretched)\b",
-     "Why does Dickens include this detail of poverty or fragility ('{hit}')?",
-     "To stir the reader's empathy and expose the cruel gap between Victorian wealth and the quiet dignity of struggling families."),
+     "Why does the writer add this detail about being poor or weak ('{hit}')?",
+     "It helps us care about people who are having a hard time."),
     (r"\b(trembling|shook|shuddered|knees|clutched|weeping|tears|sobbing|faltered)\b",
-     "Why does Dickens describe this physical reaction ('{hit}') instead of just naming the emotion?",
-     "Showing the involuntary bodily reaction makes the character's fear, grief, or awakening feel raw, immediate, and undeniable."),
+     "Why does the writer show this body action ('{hit}') instead of just saying 'scared' or 'sad'?",
+     "Seeing someone shake or cry makes their feelings feel real and strong."),
     (r"\b(bell|bells|clock|chime|toll|midnight|stroke|hour)\b",
-     "Why does Dickens draw attention to sound or time ('{hit}') here?",
-     "To build dramatic countdown tension and remind both Scrooge and the reader that time to change is running out."),
+     "Why does the writer mention the sound or time ('{hit}') here?",
+     "It builds excitement and reminds Scrooge that time is running out."),
 ]
 
 def split_clauses_for_atomic_qa(text):
@@ -132,23 +132,23 @@ def split_clauses_for_atomic_qa(text):
         quote, verb, speaker = m_dlg.group(1).strip(), m_dlg.group(2).lower(), m_dlg.group(3).strip()
         sp = speaker.rstrip(".;:")
         qa.append({"q": "Who spoke in this sentence?", "a": sp})
-        qa.append({"q": f"What exact words did {sp} say?", "a": f"\"{quote}\""})
+        qa.append({"q": f"What did {sp} say?", "a": f"\"{quote}\""})
         rest = clean[m_dlg.end():].strip(" ,;—-")
         if len(rest) > 12:
-            qa.append({"q": "What extra action or detail happened as those words were spoken?", "a": rest})
+            qa.append({"q": "What else happened when they spoke?", "a": rest})
         return qa
 
     if (clean.startswith("“") or clean.startswith('"')) and (clean.endswith("”") or clean.endswith('"')):
-        qa.append({"q": "What is being stated or exclaimed in this line of dialogue?", "a": clean})
+        qa.append({"q": "What is the speaker saying here?", "a": clean})
         return qa
 
     parts = [p.strip(" ,;:") for p in re.split(r";\s+|:\s+|\s+—\s+|\s+and\s+(?=(?:he|she|it|they|the|scrooge|marley|bob|fred|his|her|there|was|were)\b)", clean, flags=re.I) if len(p.strip()) >= 8]
     if len(parts) >= 2:
         prompts = [
-            "What is the first detail or event stated in this sentence?",
-            "What second detail or action follows right after?",
-            "What additional fact is added next?",
-            "How does the sentence conclude?",
+            "What happens first in this sentence?",
+            "What happens next?",
+            "What else is told next?",
+            "How does the sentence end?",
         ]
         for idx, part in enumerate(parts[:4]):
             qa.append({"q": prompts[idx], "a": part})
@@ -156,10 +156,10 @@ def split_clauses_for_atomic_qa(text):
         m_sub = re.match(r"^(Scrooge|Marley|Bob Cratchit|Bob|Fred|The Ghost|The Spirit|The Phantom|The clerk|His nephew|Mrs\. Cratchit|Tiny Tim|Mr\. Fezziwig|Belle|Fan|He|She|It|They)\b\s+(.+)", clean)
         if m_sub:
             subj, pred = m_sub.group(1), m_sub.group(2).strip()
-            qa.append({"q": "Who or what is the focus of this sentence?", "a": subj})
-            qa.append({"q": f"What did {subj} do, feel, or experience here?", "a": f"{subj} {pred}"})
+            qa.append({"q": "Who or what is this sentence about?", "a": subj})
+            qa.append({"q": f"What did {subj} do or feel here?", "a": f"{subj} {pred}"})
         else:
-            qa.append({"q": "What exact fact or image does this sentence state?", "a": clean})
+            qa.append({"q": "What does this sentence tell us?", "a": clean})
     return qa
 
 def build_description_intent_qa(text):
@@ -169,12 +169,12 @@ def build_description_intent_qa(text):
     # 1. Explicit simile / metaphor breakdown
     for m_sim in re.finditer(r"\b(as [a-z]+ as (?:a |an )?[a-z'-]+(?:\s+[a-z'-]+)?|like (?:a |an )?[a-z'-]+(?:\s+[a-z'-]+){0,2})", text, re.I):
         ph = m_sim.group(1)
-        q = f"Why did Dickens describe it using the vivid comparison \"{ph}\"?"
+        q = f"Why did the writer compare it to \"{ph}\"?"
         if q not in seen_q:
             seen_q.add(q)
             out.append({
                 "q": q,
-                "a": f"Comparing it to \"{ph}\" lets the reader instantly picture and feel the exact texture, mood, or irony rather than reading a dry plain statement."
+                "a": f"Saying \"{ph}\" helps us see a clear, fun picture in our heads."
             })
     # 2. Sensory / symbolic / visual cues (up to 3 atomic details per sentence!)
     for pat, q_tmpl, ans in DESC_CUES:
@@ -189,103 +189,98 @@ def build_description_intent_qa(text):
             break
     # 3. Fallback concrete descriptive phrasing analysis (never empty!)
     if not out:
-        # Split on comma/semicolon to pinpoint the exact descriptive detail
         clauses = [c.strip() for c in re.split(r"[,;—:]", text) if len(c.strip()) >= 10]
         if len(clauses) >= 2:
             out.append({
-                "q": f"Why did Dickens include the specific opening detail \"{clauses[0][:75]}\"?",
-                "a": "To anchor the scene in concrete Victorian reality and set up the exact rhythm and mood for what follows."
+                "q": f"Why did the writer start with \"{clauses[0][:75]}\"?",
+                "a": "It helps us picture the scene right away and sets the mood."
             })
             out.append({
-                "q": f"Why did Dickens follow it with \"{clauses[1][:75]}\"?",
-                "a": "To sharpen the contrast, deepen the characterization, or move the reader's eye directly to the next beat of the scene."
+                "q": f"Why did the writer add \"{clauses[1][:75]}\" next?",
+                "a": "It adds a clear detail so we can see what happens next."
             })
         else:
             out.append({
-                "q": "Why did Dickens choose this exact wording and level of detail here?",
-                "a": "Dickens keeps the phrasing crisp and visual so the reader experiences the pacing and emotional weight directly inside the moment."
+                "q": "Why did the writer describe this part this way?",
+                "a": "The short, clear words help us picture the moment like a movie."
             })
     return out[:3]
 
 def infer_utterance_intent(quote, speaker_hint="", full_text=""):
-    """Analyze the speaker's underlying psychological/communicative intent for an atomic utterance."""
+    """Analyze the speaker's intent in simple, Grade 1-3 American English."""
     ql = quote.lower()
     sp = speaker_hint or "the speaker"
     t_all = full_text.lower()
 
     if any(k in ql for k in ("humbug", "good afternoon", "nonsense", "rubbish", "fool", "idiot")):
-        return f"To dismiss the other person's warmth or argument abruptly and keep emotional walls locked tight."
+        return "To stop the talk fast and push the other person away."
     if any(k in ql for k in ("merry christmas", "god bless", "god save", "happy new year", "hallo")):
-        return f"To express genuine goodwill, warmth, and joyful human fellowship without holding anything back."
+        return "To share real warmth, love, and holiday cheer."
     if any(k in ql for k in ("prison", "workhouse", "treadmill", "poor law", "surplus population")):
-        return f"To deflect moral responsibility for the poor by hiding behind cold, legalistic excuses."
+        return "To make a cold excuse so he does not have to help poor people."
     if any(k in ql for k in ("mercy", "spare me", "forgive", "implore", "pity", "tell me", "am i that man", "i will honour", "i am not the man")):
-        return f"To plead desperately for a second chance, showing that pride has broken down into genuine humility and repentance."
+        return "To beg for another chance and show he truly wants to be good."
     if any(k in ql for k in ("beware", "warning", "chain", "mankind", "business", "doom", "condemned", "three spirits")):
-        return f"To shock Scrooge awake to the spiritual consequences of selfishness before it is too late."
+        return "To warn Scrooge to change his mean ways before it is too late."
     if "?" in quote:
         if "scrooge" in sp.lower() or "scrooge" in t_all:
-            return f"To test, challenge, or urgently verify what is happening rather than accepting it blindly."
-        return f"To draw out a reaction, invite honesty, or guide the listener toward a deeper realization."
+            return "To check what is really going on because he is not sure yet."
+        return "To get an honest answer and help the listener think."
     if "!" in quote:
-        return f"To break through hesitation with sudden, unfiltered emotion — urgency, amazement, anger, or delight."
+        return "To show a big, sudden feeling like surprise, anger, or joy."
     if any(k in ql for k in ("yes", "no", "i do", "i don't", "i can", "i will", "certainly", "indeed")):
-        return f"To give a direct, firm stance — signaling either stubborn resistance or clear acceptance."
-    return f"To communicate {sp}'s immediate attitude and steer the conversation toward what matters most to them in this moment."
+        return "To give a clear, firm answer so there is no doubt."
+    return f"To share what {sp} is thinking and feeling right now."
 
 def build_speaker_intent_qa(text):
-    """Atomic Q&As breaking down the speaker's (or narrator's) intent clause by clause."""
+    """Atomic Q&As breaking down the speaker's (or narrator's) intent in simple Grade 1-3 English."""
     out = []
-    # Extract all quoted utterances in the sentence
     quotes = re.findall(r'[\u201c"]([^\u201d"]+)[\u201d"]', text)
     m_sp = re.search(r'\b(said|cried|replied|asked|returned|exclaimed|observed|muttered|pursued|answered|whispered|interposed|shouted|growled)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)', text)
     speaker = m_sp.group(2) if m_sp else ""
 
     if quotes:
         for idx, qtxt in enumerate(quotes):
-            # Split multi-sentence / multi-beat quotes into atomic utterances!
             beats = [b.strip() for b in re.split(r'(?<=[.!?—])\s+', qtxt.strip()) if len(b.strip()) >= 2]
             for beat in beats[:3]:
                 who = speaker if speaker else "the speaker"
                 out.append({
-                    "q": f"What is {who}'s intent in saying \"{beat}\"?",
+                    "q": f"Why did {who} say \"{beat}\"?",
                     "a": infer_utterance_intent(beat, speaker, text),
                 })
                 if len(out) >= 3:
                     break
             if len(out) >= 3:
                 break
-        # If there's a speech-verb/tone modifier (e.g. "caustic and cold", "trembling", "imploringly"), add an atomic tone-intent Q!
         if m_sp:
             verb = m_sp.group(1).lower()
             if verb in ("cried", "exclaimed", "muttered", "whispered", "growled", "shouted", "returned"):
                 out.append({
-                    "q": f"What does the delivery verb \"{verb}\" reveal about {speaker}'s underlying intent or emotion?",
-                    "a": f"Using \"{verb}\" instead of a neutral \"said\" shows that {speaker} is speaking with heightened emotion — revealing what they feel underneath the literal words."
+                    "q": f"What does the word \"{verb}\" show about how {speaker} feels?",
+                    "a": f"The word \"{verb}\" shows {speaker} has strong feelings right now, not just a calm voice."
                 })
     else:
-        # Pure narration -> break down the NARRATOR'S rhetorical intent atomically!
         t = text.lower()
         if any(k in t for k in ("mind!", "i do not mean", "you will therefore", "permit me", "repeat", "emphatically", "there is no doubt")):
             out.append({
-                "q": "What is the narrator's intent in speaking so directly and emphatically to the reader here?",
-                "a": "The narrator acts like a lively fireside storyteller, intentionally building trust and comic rapport so the reader stays hooked."
+                "q": "Why does the storyteller talk straight to us here?",
+                "a": "To sound like a friendly storyteller and keep us hooked on the story."
             })
         else:
             clauses = [c.strip() for c in re.split(r";\s+|:\s+|\s+—\s+", text) if len(c.strip()) >= 12]
             if len(clauses) >= 2:
                 out.append({
-                    "q": f"What is the narrator's intent in stating \"{clauses[0][:70]}\" first?",
-                    "a": "To establish the immediate visual or factual anchor of the moment before pivoting to its deeper consequence."
+                    "q": f"Why does the storyteller tell us \"{clauses[0][:70]}\" first?",
+                    "a": "To show us what is happening first so the next part makes sense."
                 })
                 out.append({
-                    "q": f"What is the narrator's intent in adding \"{clauses[1][:70]}\"?",
-                    "a": "To sharpen the emotional payoff, irony, or tension so the reader feels the full impact of the scene."
+                    "q": f"Why does the storyteller add \"{clauses[1][:70]}\"?",
+                    "a": "To make the feeling stronger and keep the story moving."
                 })
             else:
                 out.append({
-                    "q": "What is the narrator's storytelling intent in this sentence?",
-                    "a": "To control the scene's pacing and steer the reader's sympathy, curiosity, or unease toward the next turning point."
+                    "q": "Why does the storyteller tell us this sentence?",
+                    "a": "To help us see what happens next and care about the characters."
                 })
     return out[:3]
 
@@ -298,24 +293,24 @@ def build_literary_qa(tag, text):
     if m_sim:
         phrase = m_sim.group(1)
         lit.append({
-            "q": f"What deeper literary implication or metaphor is hidden in \"{phrase}\"?",
-            "a": f"The figurative image \"{phrase}\" compresses character judgment and atmosphere into one memorable picture."
+            "q": f"What does the comparison \"{phrase}\" help us understand?",
+            "a": f"Comparing it to \"{phrase}\" paints a clear picture in our minds."
         })
     if re.search(r"\b(but|yet|however|though|although|instead)\b", t):
         lit.append({
-            "q": "What contrast or irony does this sentence imply?",
-            "a": "The turning conjunction exposes a gap between outward appearance or expectation and inner moral truth."
+            "q": "What surprise or difference does this sentence show?",
+            "a": "It shows that things are not what we might expect, or two things are very different."
         })
     if not lit:
         if any(k in t for k in ("chain", "ghost", "phantom", "spectre", "spirit", "grave", "death", "warning")):
             lit.append({
-                "q": "What foreshadowing or moral lesson is implied by this moment?",
-                "a": "It warns that selfish indifference carries lasting consequences, foreshadowing Scrooge's need for redemption."
+                "q": "What lesson or warning is hidden in this moment?",
+                "a": "It warns that being selfish brings sadness, so Scrooge needs to change."
             })
         else:
             lit.append({
-                "q": "What larger theme of A Christmas Carol does this sentence connect to?",
-                "a": "It reinforces Dickens' central contrast between cold isolation/greed and warm human solidarity."
+                "q": "What big idea of the story does this sentence connect to?",
+                "a": "It reminds us that being warm and kind is much better than being cold and greedy."
             })
     return lit[:2]
 
@@ -499,7 +494,7 @@ STUDY_HTML = r"""<!DOCTYPE html>
 <script>
 const STATS = __STATS_JSON__;
 const STAVE_CACHE = {};
-const DATA_VER = "v3";
+const DATA_VER = "v4";
 let activeStave = 1, page = 0, showAll = true;
 const PER_PAGE = 25;
 
@@ -583,7 +578,7 @@ function render() {
   document.getElementById("list").innerHTML = slice.map(it => {
     const readerUrl = `../index.html?stave=${activeStave}&p=${it.p}&s=${it.s}`;
     const chrHtml = (it.characters || []).length ? `
-      <div class="sec-title chr">🎭 Characters &amp; Allusions in This Sentence</div>
+      <div class="sec-title chr">🎭 People &amp; Stories in This Sentence</div>
       ${it.characters.map(c => `<div class="char-box"><strong>${c.name}:</strong> ${c.note}</div>`).join("")}` : "";
     return `<article class="card">
       <div class="card-top">
@@ -591,14 +586,14 @@ function render() {
         <a class="reader-link" href="${readerUrl}">▶ Open in Karaoke Reader</a>
       </div>
       <p class="quote">${it.text}</p>
-      <div class="sec-title lit">✅ Atomic Literal Check (Answer Directly from Text)</div>
-      ${qaBlock(it.literalQA, "Q:", "Model Answer")}
-      <div class="sec-title desc">🎨 Why Dickens Described It This Way (Atomic Description Intent)</div>
-      ${qaBlock(it.descIntentQA, "🎨", "Why This Description")}
-      <div class="sec-title spk">🗣️ Speaker / Narrator Intent (Atomic Utterance Intent)</div>
-      ${qaBlock(it.speakerIntentQA, "🗣️", "Speaker Intent")}
-      <div class="sec-title inf">💡 Literary Implication, Metaphor &amp; Theme</div>
-      ${qaBlock(it.literaryQA, "💡", "Literary Insight")}
+      <div class="sec-title lit">✅ Check What Happened (Easy Answer from the Text)</div>
+      ${qaBlock(it.literalQA, "Q:", "Answer")}
+      <div class="sec-title desc">🎨 Why the Writer Described It This Way</div>
+      ${qaBlock(it.descIntentQA, "🎨", "Answer")}
+      <div class="sec-title spk">🗣️ Why the Speaker or Storyteller Said This</div>
+      ${qaBlock(it.speakerIntentQA, "🗣️", "Answer")}
+      <div class="sec-title inf">💡 Hidden Meaning &amp; Big Idea</div>
+      ${qaBlock(it.literaryQA, "💡", "Answer")}
       ${chrHtml}
     </article>`;
   }).join("");
